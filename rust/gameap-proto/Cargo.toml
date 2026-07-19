@@ -1,0 +1,13 @@
+[package]
+name = "gameap-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Protobuf message types for the GameAP panel and plugin system"
+keywords = ["gameap", "protobuf", "prost"]
+categories = ["api-bindings"]
+
+[dependencies]
+prost = { workspace = true }
+prost-types = { workspace = true }

@@ -1,0 +1,17 @@
+# Rust
+rust/target/
+Cargo.lock.orig
+
+# Node
+node_modules/
+js/dist/
+assemblyscript/build/
+
+# Build artifacts
+*.wasm
+*.wat
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

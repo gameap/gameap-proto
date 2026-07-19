@@ -1,0 +1,86 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # GitHub release
+  id-token: write # npm --provenance
+
+jobs:
+  verify:
+    name: Verify versions match the tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/set-version.sh --check "$GITHUB_REF_NAME"
+
+  publish-crates:
+    name: Publish to crates.io
+    needs: verify
+    runs-on: ubuntu-latest
+    env:
+      CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.94.0
+          targets: wasm32-wasip1
+      - name: Publish gameap-proto and gameap-plugin-sdk
+        if: env.CARGO_REGISTRY_TOKEN != ''
+        run: cargo publish --workspace
+        working-directory: rust
+      - name: Skipped
+        if: env.CARGO_REGISTRY_TOKEN == ''
+        run: echo "::warning::CARGO_REGISTRY_TOKEN is not set — crates.io publish skipped"
+
+  publish-npm:
+    name: Publish to npm
+    needs: verify
+    runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+      - name: Publish @gameap/proto
+        if: env.NODE_AUTH_TOKEN != ''
+        run: |
+          npm ci
+          npm run build
+          npm publish --access public --provenance
+        working-directory: js
+      - name: Publish @gameap/proto-as
+        if: env.NODE_AUTH_TOKEN != ''
+        run: |
+          npm ci
+          npm publish --access public --provenance
+        working-directory: assemblyscript
+      - name: Skipped
+        if: env.NODE_AUTH_TOKEN == ''
+        run: echo "::warning::NPM_TOKEN is not set — npm publish skipped"
+
+  github-release:
+    name: GitHub release with example wasm
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.94.0
+          targets: wasm32-wasip1
+      - name: Build example plugin
+        run: cargo build -p server-logger --target wasm32-wasip1 --release
+        working-directory: rust
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp rust/target/wasm32-wasip1/release/server_logger.wasm server-logger-rust.wasm
+          gh release create "$GITHUB_REF_NAME" --generate-notes server-logger-rust.wasm

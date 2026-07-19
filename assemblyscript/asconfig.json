@@ -1,0 +1,13 @@
+{
+  "targets": {
+    "check": {
+      "outFile": "build/check.wasm",
+      "optimizeLevel": 0,
+      "shrinkLevel": 0,
+      "noEmit": true
+    }
+  },
+  "options": {
+    "bindings": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@gameap/proto-as",
+  "version": "0.1.0",
+  "description": "Protobuf message types for the GameAP panel and plugin system (AssemblyScript, as-proto)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gameap/gameap-proto.git",
+    "directory": "assemblyscript"
+  },
+  "keywords": [
+    "gameap",
+    "protobuf",
+    "assemblyscript",
+    "wasm"
+  ],
+  "files": [
+    "assembly"
+  ],
+  "scripts": {
+    "check": "asc assembly/index.ts --target check --disableWarning 235"
+  },
+  "dependencies": {
+    "as-proto": "1.3.0"
+  },
+  "devDependencies": {
+    "as-proto-gen": "1.3.0",
+    "assemblyscript": "0.28.19"
+  }
+}

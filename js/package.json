@@ -1,0 +1,42 @@
+{
+  "name": "@gameap/proto",
+  "version": "0.1.0",
+  "description": "Protobuf message types for the GameAP panel and plugin system (protobuf-es)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gameap/gameap-proto.git",
+    "directory": "js"
+  },
+  "keywords": [
+    "gameap",
+    "protobuf",
+    "protobuf-es"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": "./dist/gen/pkg/*"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p .",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.12.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

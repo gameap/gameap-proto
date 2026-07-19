@@ -1,0 +1,25 @@
+version: v2
+clean: true
+plugins:
+  # Rust message types (prost). Services get no generated code on purpose:
+  # the plugin ABI glue is hand-written in rust/gameap-plugin-sdk, and the
+  # panel<->daemon gRPC services are out of scope for plugins.
+  - remote: buf.build/community/neoeinstein-prost:v0.5.0
+    out: rust/gameap-proto/src/gen
+
+  # TypeScript message types (protobuf-es v2).
+  - remote: buf.build/bufbuild/es:v2.12.1
+    out: js/src/gen
+    opt:
+      - target=ts
+      - import_extension=js
+
+  # AssemblyScript message types (as-proto). The generator is an npm binary installed
+  # in assemblyscript/node_modules (run `npm ci` there before generating). as-proto has
+  # no built-in well-known-type support, so Timestamp/Duration/Any are generated as
+  # ordinary message classes via include_wkt.
+  - local: assemblyscript/node_modules/.bin/as-proto-gen
+    out: assemblyscript/assembly/proto
+    strategy: all
+    include_imports: true
+    include_wkt: true

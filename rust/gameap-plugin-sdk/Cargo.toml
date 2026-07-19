@@ -1,0 +1,19 @@
+[package]
+name = "gameap-plugin-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "SDK for writing GameAP panel plugins in Rust (WASM)"
+keywords = ["gameap", "plugin", "wasm", "wasi"]
+categories = ["api-bindings", "wasm"]
+
+[dependencies]
+gameap-proto = { workspace = true }
+prost = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+dlmalloc = { version = "0.2", features = ["global"] }
+
+[package.metadata.docs.rs]
+targets = ["wasm32-wasip1"]

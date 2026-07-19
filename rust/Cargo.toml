@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["gameap-proto", "gameap-plugin-sdk", "examples/server-logger"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/gameap/gameap-proto"
+
+[workspace.dependencies]
+prost = "0.14"
+prost-types = "0.14"
+gameap-proto = { path = "gameap-proto", version = "=0.1.0" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+codegen-units = 1

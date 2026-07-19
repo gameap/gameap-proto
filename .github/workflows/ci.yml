@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  BUF_VERSION: v1.72.0
+
+jobs:
+  proto-drift:
+    name: Proto mirror drift check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The upstream repo is public. If it ever goes private, replace the plain clone
+      # with an authenticated one using a GAMEAP_API_TOKEN secret.
+      - name: Clone upstream gameap-api
+        env:
+          BRANCH: ${{ vars.GAMEAP_API_BRANCH || 'main' }}
+        run: git clone --depth 1 --branch "$BRANCH" https://github.com/gameap/gameap.git "$RUNNER_TEMP/gameap-api"
+      - name: Sync and compare
+        run: |
+          GAMEAP_API_DIR="$RUNNER_TEMP/gameap-api" scripts/sync-protos.sh
+          if ! git diff --exit-code proto/; then
+            echo "::error::proto/ mirror differs from gameap-api — run scripts/sync-protos.sh and commit the result"
+            exit 1
+          fi
+
+  buf:
+    name: Buf lint & breaking
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Lint
+        run: go run github.com/bufbuild/buf/cmd/buf@${{ env.BUF_VERSION }} lint
+      - name: Breaking changes
+        if: github.event_name == 'pull_request'
+        run: go run github.com/bufbuild/buf/cmd/buf@${{ env.BUF_VERSION }} breaking --against '.git#branch=origin/main'
+
+  codegen-fresh:
+    name: Generated code is fresh
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install as-proto-gen
+        run: npm ci
+        working-directory: assemblyscript
+      - name: Regenerate
+        run: go run github.com/bufbuild/buf/cmd/buf@${{ env.BUF_VERSION }} generate
+      - name: Compare
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::generated code is stale — run 'make generate' and commit the result"
+            exit 1
+          fi
+
+  rust:
+    name: Rust build, tests & ABI e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.94.0
+          targets: wasm32-wasip1
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - name: Format
+        run: cargo fmt --all --check
+        working-directory: rust
+      - name: Clippy (native)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+        working-directory: rust
+      - name: Clippy (wasm)
+        run: cargo clippy -p gameap-plugin-sdk --target wasm32-wasip1 -- -D warnings
+        working-directory: rust
+      - name: Unit tests
+        run: cargo test --workspace
+        working-directory: rust
+      - name: Build example plugin (wasm)
+        run: cargo build -p server-logger --target wasm32-wasip1 --release
+        working-directory: rust
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: ABI e2e (wazero mini-host)
+        run: go test ./...
+        working-directory: test/e2e
+      - uses: actions/upload-artifact@v4
+        with:
+          name: server-logger-rust.wasm
+          path: rust/target/wasm32-wasip1/release/server_logger.wasm
+
+  js:
+    name: JS package (@gameap/proto)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - run: npm ci
+        working-directory: js
+      - run: npm run build
+        working-directory: js
+
+  assemblyscript:
+    name: AssemblyScript package (@gameap/proto-as)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: assemblyscript/package-lock.json
+      - run: npm ci
+        working-directory: assemblyscript
+      - run: npm run check
+        working-directory: assemblyscript
