@@ -12,6 +12,7 @@ import { MkdirParams } from "./MkdirParams";
 import { TouchParams } from "./TouchParams";
 import { StatParams } from "./StatParams";
 import { ExistsParams } from "./ExistsParams";
+import { HashParams } from "./HashParams";
 import { FileOperationType } from "./FileOperationType";
 
 export class FileOperationRequest {
@@ -93,6 +94,14 @@ export class FileOperationRequest {
       ExistsParams.encode(existsParams, writer);
       writer.ldelim();
     }
+
+    const hashParams = message.hashParams;
+    if (hashParams !== null) {
+      writer.uint32(98);
+      writer.fork();
+      HashParams.encode(hashParams, writer);
+      writer.ldelim();
+    }
   }
 
   static decode(reader: Reader, length: i32): FileOperationRequest {
@@ -146,6 +155,10 @@ export class FileOperationRequest {
           message.existsParams = ExistsParams.decode(reader, reader.uint32());
           break;
 
+        case 12:
+          message.hashParams = HashParams.decode(reader, reader.uint32());
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -166,6 +179,7 @@ export class FileOperationRequest {
   touchParams: TouchParams | null;
   statParams: StatParams | null;
   existsParams: ExistsParams | null;
+  hashParams: HashParams | null;
 
   constructor(
     operation: FileOperationType = 0,
@@ -178,7 +192,8 @@ export class FileOperationRequest {
     mkdirParams: MkdirParams | null = null,
     touchParams: TouchParams | null = null,
     statParams: StatParams | null = null,
-    existsParams: ExistsParams | null = null
+    existsParams: ExistsParams | null = null,
+    hashParams: HashParams | null = null
   ) {
     this.operation = operation;
     this.requestId = requestId;
@@ -191,5 +206,6 @@ export class FileOperationRequest {
     this.touchParams = touchParams;
     this.statParams = statParams;
     this.existsParams = existsParams;
+    this.hashParams = hashParams;
   }
 }

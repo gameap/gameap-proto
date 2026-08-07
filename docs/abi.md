@@ -90,6 +90,7 @@ signature `(ptr: u32, size: u32) -> u64`:
 
 | Module | Functions |
 |---|---|
+| `gameap-authz` | `can`, `can_one_of`, `can_for_entity`, `can_any_for_entity`, `get_user_roles` |
 | `gameap-log` | `log` |
 | `gameap-cache` | `get`, `set`, `delete` |
 | `gameap-crypto` | `random_uint64`, `random_string`, `argon2_hash`, `argon2_verify` |

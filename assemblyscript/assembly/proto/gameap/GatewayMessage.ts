@@ -22,6 +22,8 @@ import { FileListRequest } from "./FileListRequest";
 import { FileUploadTask } from "./FileUploadTask";
 import { FileOperationRequest } from "./FileOperationRequest";
 import { FileDownloadTask } from "./FileDownloadTask";
+import { ArchiveRequest } from "./ArchiveRequest";
+import { ArchiveCancel } from "./ArchiveCancel";
 import { StatusRequest } from "./StatusRequest";
 import { HTTPProxyRequest } from "./HTTPProxyRequest";
 import { ServerTaskSnapshot } from "./ServerTaskSnapshot";
@@ -186,6 +188,22 @@ export class GatewayMessage {
       writer.ldelim();
     }
 
+    const archive = message.archive;
+    if (archive !== null) {
+      writer.uint32(530);
+      writer.fork();
+      ArchiveRequest.encode(archive, writer);
+      writer.ldelim();
+    }
+
+    const archiveCancel = message.archiveCancel;
+    if (archiveCancel !== null) {
+      writer.uint32(538);
+      writer.fork();
+      ArchiveCancel.encode(archiveCancel, writer);
+      writer.ldelim();
+    }
+
     const statusRequest = message.statusRequest;
     if (statusRequest !== null) {
       writer.uint32(562);
@@ -346,6 +364,14 @@ export class GatewayMessage {
           );
           break;
 
+        case 66:
+          message.archive = ArchiveRequest.decode(reader, reader.uint32());
+          break;
+
+        case 67:
+          message.archiveCancel = ArchiveCancel.decode(reader, reader.uint32());
+          break;
+
         case 70:
           message.statusRequest = StatusRequest.decode(reader, reader.uint32());
           break;
@@ -411,6 +437,8 @@ export class GatewayMessage {
   fileUploadTask: FileUploadTask | null;
   fileOperation: FileOperationRequest | null;
   fileDownloadTask: FileDownloadTask | null;
+  archive: ArchiveRequest | null;
+  archiveCancel: ArchiveCancel | null;
   statusRequest: StatusRequest | null;
   httpProxy: HTTPProxyRequest | null;
   serverTaskSnapshot: ServerTaskSnapshot | null;
@@ -439,6 +467,8 @@ export class GatewayMessage {
     fileUploadTask: FileUploadTask | null = null,
     fileOperation: FileOperationRequest | null = null,
     fileDownloadTask: FileDownloadTask | null = null,
+    archive: ArchiveRequest | null = null,
+    archiveCancel: ArchiveCancel | null = null,
     statusRequest: StatusRequest | null = null,
     httpProxy: HTTPProxyRequest | null = null,
     serverTaskSnapshot: ServerTaskSnapshot | null = null,
@@ -466,6 +496,8 @@ export class GatewayMessage {
     this.fileUploadTask = fileUploadTask;
     this.fileOperation = fileOperation;
     this.fileDownloadTask = fileDownloadTask;
+    this.archive = archive;
+    this.archiveCancel = archiveCancel;
     this.statusRequest = statusRequest;
     this.httpProxy = httpProxy;
     this.serverTaskSnapshot = serverTaskSnapshot;

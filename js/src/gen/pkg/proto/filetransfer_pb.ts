@@ -4,15 +4,15 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
+import type { Duration, Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_duration, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file pkg/proto/filetransfer.proto.
  */
 export const file_pkg_proto_filetransfer: GenFile = /*@__PURE__*/
-  fileDesc("Chxwa2cvcHJvdG8vZmlsZXRyYW5zZmVyLnByb3RvEgZnYW1lYXAiRQoLVXBsb2FkQ2h1bmsSKAoIbWV0YWRhdGEYASABKAsyFi5nYW1lYXAuVXBsb2FkTWV0YWRhdGESDAoEZGF0YRgCIAEoDCKTAQoOVXBsb2FkTWV0YWRhdGESEwoLdHJhbnNmZXJfaWQYASABKAkSDAoEcGF0aBgCIAEoCRISCgp0b3RhbF9zaXplGAMgASgDEhcKD2NoZWNrc3VtX3NoYTI1NhgEIAEoCRIMCgRtb2RlGAUgASgFEhMKC2NyZWF0ZV9kaXJzGAYgASgIEg4KBm9mZnNldBgHIAEoAyJeCgxVcGxvYWRSZXN1bHQSDwoHc3VjY2VzcxgBIAEoCBINCgVlcnJvchgCIAEoCRIVCg1ieXRlc193cml0dGVuGAMgASgDEhcKD2NoZWNrc3VtX3NoYTI1NhgEIAEoCSI/Cg9Eb3dubG9hZFJlcXVlc3QSDAoEcGF0aBgBIAEoCRIOCgZvZmZzZXQYAiABKAMSDgoGbGVuZ3RoGAMgASgDImwKDURvd25sb2FkQ2h1bmsSDAoEZGF0YRgBIAEoDBIOCgZvZmZzZXQYAiABKAMSEgoKdG90YWxfc2l6ZRgDIAEoAxIXCg9jaGVja3N1bV9zaGEyNTYYBCABKAkSEAoIaXNfZmluYWwYBSABKAgi+QMKFEZpbGVPcGVyYXRpb25SZXF1ZXN0EiwKCW9wZXJhdGlvbhgBIAEoDjIZLmdhbWVhcC5GaWxlT3BlcmF0aW9uVHlwZRISCgpyZXF1ZXN0X2lkGAIgASgJEi0KDWRlbGV0ZV9wYXJhbXMYAyABKAsyFC5nYW1lYXAuRGVsZXRlUGFyYW1zSAASKQoLbW92ZV9wYXJhbXMYBCABKAsyEi5nYW1lYXAuTW92ZVBhcmFtc0gAEikKC2NvcHlfcGFyYW1zGAUgASgLMhIuZ2FtZWFwLkNvcHlQYXJhbXNIABIrCgxjaG1vZF9wYXJhbXMYBiABKAsyEy5nYW1lYXAuQ2htb2RQYXJhbXNIABIrCgxjaG93bl9wYXJhbXMYByABKAsyEy5nYW1lYXAuQ2hvd25QYXJhbXNIABIrCgxta2Rpcl9wYXJhbXMYCCABKAsyEy5nYW1lYXAuTWtkaXJQYXJhbXNIABIrCgx0b3VjaF9wYXJhbXMYCSABKAsyEy5nYW1lYXAuVG91Y2hQYXJhbXNIABIpCgtzdGF0X3BhcmFtcxgKIAEoCzISLmdhbWVhcC5TdGF0UGFyYW1zSAASLQoNZXhpc3RzX3BhcmFtcxgLIAEoCzIULmdhbWVhcC5FeGlzdHNQYXJhbXNIAEIMCgpwYXJhbWV0ZXJzIi8KDERlbGV0ZVBhcmFtcxIMCgRwYXRoGAEgASgJEhEKCXJlY3Vyc2l2ZRgCIAEoCCIxCgpNb3ZlUGFyYW1zEg4KBnNvdXJjZRgBIAEoCRITCgtkZXN0aW5hdGlvbhgCIAEoCSJECgpDb3B5UGFyYW1zEg4KBnNvdXJjZRgBIAEoCRITCgtkZXN0aW5hdGlvbhgCIAEoCRIRCglyZWN1cnNpdmUYAyABKAgiKQoLQ2htb2RQYXJhbXMSDAoEcGF0aBgBIAEoCRIMCgRtb2RlGAIgASgFIjUKC0Nob3duUGFyYW1zEgwKBHBhdGgYASABKAkSCwoDdWlkGAIgASgFEgsKA2dpZBgDIAEoBSJ2CgtNa2RpclBhcmFtcxIMCgRwYXRoGAEgASgJEhEKCXJlY3Vyc2l2ZRgCIAEoCBIMCgRtb2RlGAMgASgFEhIKCm93bmVyX3VzZXIYBCABKAkSEQoJb3duZXJfdWlkGAUgASgFEhEKCW93bmVyX2dpZBgGIAEoBSIbCgtUb3VjaFBhcmFtcxIMCgRwYXRoGAEgASgJIhoKClN0YXRQYXJhbXMSDAoEcGF0aBgBIAEoCSIcCgxFeGlzdHNQYXJhbXMSDAoEcGF0aBgBIAEoCSKvAQoVRmlsZU9wZXJhdGlvblJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSDQoFZXJyb3IYAiABKAkSEgoKcmVxdWVzdF9pZBgFIAEoCRIpCgtzdGF0X3Jlc3VsdBgGIAEoCzISLmdhbWVhcC5TdGF0UmVzdWx0SAASLQoNZXhpc3RzX3Jlc3VsdBgHIAEoCzIULmdhbWVhcC5FeGlzdHNSZXN1bHRIAEIICgZyZXN1bHQiLAoKU3RhdFJlc3VsdBIeCgRzdGF0GAEgASgLMhAuZ2FtZWFwLkZpbGVTdGF0Ih4KDEV4aXN0c1Jlc3VsdBIOCgZleGlzdHMYASABKAgiywMKCEZpbGVTdGF0EgwKBG5hbWUYASABKAkSDAoEcGF0aBgCIAEoCRIMCgRzaXplGAMgASgEEhYKDmFsbG9jYXRlZF9zaXplGAQgASgEEgwKBG1vZGUYBSABKA0SCwoDdWlkGAYgASgNEgsKA2dpZBgHIAEoDRIvCgttb2RpZmllZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLYWNjZXNzZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCmNoYW5nZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCmNyZWF0ZWRfYXQYCyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh4KBHR5cGUYDCABKA4yEC5nYW1lYXAuRmlsZVR5cGUSLAoGeGF0dHJzGA0gAygLMhwuZ2FtZWFwLkZpbGVTdGF0LlhhdHRyc0VudHJ5EhYKDnN5bWxpbmtfdGFyZ2V0GA4gASgJGi0KC1hhdHRyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoDDoCOAEiZwoUTGlzdERpcmVjdG9yeVJlcXVlc3QSDAoEcGF0aBgBIAEoCRIRCglyZWN1cnNpdmUYAiABKAgSDwoHcGF0dGVybhgDIAEoCRINCgVsaW1pdBgEIAEoBRIOCgZvZmZzZXQYBSABKAUibQoVTGlzdERpcmVjdG9yeVJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSDQoFZXJyb3IYAiABKAkSHwoFZmlsZXMYAyADKAsyEC5nYW1lYXAuRmlsZVN0YXQSEwoLdG90YWxfY291bnQYBCABKAUqzQEKCEZpbGVUeXBlEhkKFUZJTEVfVFlQRV9VTlNQRUNJRklFRBAAEhUKEUZJTEVfVFlQRV9SRUdVTEFSEAESFwoTRklMRV9UWVBFX0RJUkVDVE9SWRACEhUKEUZJTEVfVFlQRV9TWU1MSU5LEAMSFAoQRklMRV9UWVBFX1NPQ0tFVBAEEhIKDkZJTEVfVFlQRV9GSUZPEAUSGgoWRklMRV9UWVBFX0JMT0NLX0RFVklDRRAGEhkKFUZJTEVfVFlQRV9DSEFSX0RFVklDRRAHKs4CChFGaWxlT3BlcmF0aW9uVHlwZRIjCh9GSUxFX09QRVJBVElPTl9UWVBFX1VOU1BFQ0lGSUVEEAASHgoaRklMRV9PUEVSQVRJT05fVFlQRV9ERUxFVEUQARIcChhGSUxFX09QRVJBVElPTl9UWVBFX01PVkUQAhIcChhGSUxFX09QRVJBVElPTl9UWVBFX0NPUFkQAxIdChlGSUxFX09QRVJBVElPTl9UWVBFX0NITU9EEAQSHQoZRklMRV9PUEVSQVRJT05fVFlQRV9DSE9XThAFEh0KGUZJTEVfT1BFUkFUSU9OX1RZUEVfTUtESVIQBhIdChlGSUxFX09QRVJBVElPTl9UWVBFX1RPVUNIEAcSHAoYRklMRV9PUEVSQVRJT05fVFlQRV9TVEFUEAgSHgoaRklMRV9PUEVSQVRJT05fVFlQRV9FWElTVFMQCTKuAgoTRmlsZVRyYW5zZmVyU2VydmljZRI5CgpVcGxvYWRGaWxlEhMuZ2FtZWFwLlVwbG9hZENodW5rGhQuZ2FtZWFwLlVwbG9hZFJlc3VsdCgBEkAKDERvd25sb2FkRmlsZRIXLmdhbWVhcC5Eb3dubG9hZFJlcXVlc3QaFS5nYW1lYXAuRG93bmxvYWRDaHVuazABEkwKDUZpbGVPcGVyYXRpb24SHC5nYW1lYXAuRmlsZU9wZXJhdGlvblJlcXVlc3QaHS5nYW1lYXAuRmlsZU9wZXJhdGlvblJlc3BvbnNlEkwKDUxpc3REaXJlY3RvcnkSHC5nYW1lYXAuTGlzdERpcmVjdG9yeVJlcXVlc3QaHS5nYW1lYXAuTGlzdERpcmVjdG9yeVJlc3BvbnNlQiRaImdpdGh1Yi5jb20vZ2FtZWFwL2dhbWVhcC9wa2cvcHJvdG9iBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("Chxwa2cvcHJvdG8vZmlsZXRyYW5zZmVyLnByb3RvEgZnYW1lYXAiRQoLVXBsb2FkQ2h1bmsSKAoIbWV0YWRhdGEYASABKAsyFi5nYW1lYXAuVXBsb2FkTWV0YWRhdGESDAoEZGF0YRgCIAEoDCKTAQoOVXBsb2FkTWV0YWRhdGESEwoLdHJhbnNmZXJfaWQYASABKAkSDAoEcGF0aBgCIAEoCRISCgp0b3RhbF9zaXplGAMgASgDEhcKD2NoZWNrc3VtX3NoYTI1NhgEIAEoCRIMCgRtb2RlGAUgASgFEhMKC2NyZWF0ZV9kaXJzGAYgASgIEg4KBm9mZnNldBgHIAEoAyJeCgxVcGxvYWRSZXN1bHQSDwoHc3VjY2VzcxgBIAEoCBINCgVlcnJvchgCIAEoCRIVCg1ieXRlc193cml0dGVuGAMgASgDEhcKD2NoZWNrc3VtX3NoYTI1NhgEIAEoCSI/Cg9Eb3dubG9hZFJlcXVlc3QSDAoEcGF0aBgBIAEoCRIOCgZvZmZzZXQYAiABKAMSDgoGbGVuZ3RoGAMgASgDImwKDURvd25sb2FkQ2h1bmsSDAoEZGF0YRgBIAEoDBIOCgZvZmZzZXQYAiABKAMSEgoKdG90YWxfc2l6ZRgDIAEoAxIXCg9jaGVja3N1bV9zaGEyNTYYBCABKAkSEAoIaXNfZmluYWwYBSABKAgipAQKFEZpbGVPcGVyYXRpb25SZXF1ZXN0EiwKCW9wZXJhdGlvbhgBIAEoDjIZLmdhbWVhcC5GaWxlT3BlcmF0aW9uVHlwZRISCgpyZXF1ZXN0X2lkGAIgASgJEi0KDWRlbGV0ZV9wYXJhbXMYAyABKAsyFC5nYW1lYXAuRGVsZXRlUGFyYW1zSAASKQoLbW92ZV9wYXJhbXMYBCABKAsyEi5nYW1lYXAuTW92ZVBhcmFtc0gAEikKC2NvcHlfcGFyYW1zGAUgASgLMhIuZ2FtZWFwLkNvcHlQYXJhbXNIABIrCgxjaG1vZF9wYXJhbXMYBiABKAsyEy5nYW1lYXAuQ2htb2RQYXJhbXNIABIrCgxjaG93bl9wYXJhbXMYByABKAsyEy5nYW1lYXAuQ2hvd25QYXJhbXNIABIrCgxta2Rpcl9wYXJhbXMYCCABKAsyEy5nYW1lYXAuTWtkaXJQYXJhbXNIABIrCgx0b3VjaF9wYXJhbXMYCSABKAsyEy5nYW1lYXAuVG91Y2hQYXJhbXNIABIpCgtzdGF0X3BhcmFtcxgKIAEoCzISLmdhbWVhcC5TdGF0UGFyYW1zSAASLQoNZXhpc3RzX3BhcmFtcxgLIAEoCzIULmdhbWVhcC5FeGlzdHNQYXJhbXNIABIpCgtoYXNoX3BhcmFtcxgMIAEoCzISLmdhbWVhcC5IYXNoUGFyYW1zSABCDAoKcGFyYW1ldGVycyIvCgxEZWxldGVQYXJhbXMSDAoEcGF0aBgBIAEoCRIRCglyZWN1cnNpdmUYAiABKAgiMQoKTW92ZVBhcmFtcxIOCgZzb3VyY2UYASABKAkSEwoLZGVzdGluYXRpb24YAiABKAkiRAoKQ29weVBhcmFtcxIOCgZzb3VyY2UYASABKAkSEwoLZGVzdGluYXRpb24YAiABKAkSEQoJcmVjdXJzaXZlGAMgASgIIikKC0NobW9kUGFyYW1zEgwKBHBhdGgYASABKAkSDAoEbW9kZRgCIAEoBSI1CgtDaG93blBhcmFtcxIMCgRwYXRoGAEgASgJEgsKA3VpZBgCIAEoBRILCgNnaWQYAyABKAUidgoLTWtkaXJQYXJhbXMSDAoEcGF0aBgBIAEoCRIRCglyZWN1cnNpdmUYAiABKAgSDAoEbW9kZRgDIAEoBRISCgpvd25lcl91c2VyGAQgASgJEhEKCW93bmVyX3VpZBgFIAEoBRIRCglvd25lcl9naWQYBiABKAUiGwoLVG91Y2hQYXJhbXMSDAoEcGF0aBgBIAEoCSIaCgpTdGF0UGFyYW1zEgwKBHBhdGgYASABKAkiHAoMRXhpc3RzUGFyYW1zEgwKBHBhdGgYASABKAkiRQoKSGFzaFBhcmFtcxINCgVwYXRocxgBIAMoCRIoCglhbGdvcml0aG0YAiABKA4yFS5nYW1lYXAuSGFzaEFsZ29yaXRobSLaAQoVRmlsZU9wZXJhdGlvblJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSDQoFZXJyb3IYAiABKAkSEgoKcmVxdWVzdF9pZBgFIAEoCRIpCgtzdGF0X3Jlc3VsdBgGIAEoCzISLmdhbWVhcC5TdGF0UmVzdWx0SAASLQoNZXhpc3RzX3Jlc3VsdBgHIAEoCzIULmdhbWVhcC5FeGlzdHNSZXN1bHRIABIpCgtoYXNoX3Jlc3VsdBgIIAEoCzISLmdhbWVhcC5IYXNoUmVzdWx0SABCCAoGcmVzdWx0IiwKClN0YXRSZXN1bHQSHgoEc3RhdBgBIAEoCzIQLmdhbWVhcC5GaWxlU3RhdCIeCgxFeGlzdHNSZXN1bHQSDgoGZXhpc3RzGAEgASgIIkMKCEZpbGVIYXNoEgwKBHBhdGgYASABKAkSDAoEaGFzaBgCIAEoCRIMCgRzaXplGAMgASgEEg0KBWVycm9yGAQgASgJIlgKCkhhc2hSZXN1bHQSKAoJYWxnb3JpdGhtGAEgASgOMhUuZ2FtZWFwLkhhc2hBbGdvcml0aG0SIAoGaGFzaGVzGAIgAygLMhAuZ2FtZWFwLkZpbGVIYXNoIssDCghGaWxlU3RhdBIMCgRuYW1lGAEgASgJEgwKBHBhdGgYAiABKAkSDAoEc2l6ZRgDIAEoBBIWCg5hbGxvY2F0ZWRfc2l6ZRgEIAEoBBIMCgRtb2RlGAUgASgNEgsKA3VpZBgGIAEoDRILCgNnaWQYByABKA0SLwoLbW9kaWZpZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KC2FjY2Vzc2VkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgpjaGFuZ2VkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgpjcmVhdGVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIeCgR0eXBlGAwgASgOMhAuZ2FtZWFwLkZpbGVUeXBlEiwKBnhhdHRycxgNIAMoCzIcLmdhbWVhcC5GaWxlU3RhdC5YYXR0cnNFbnRyeRIWCg5zeW1saW5rX3RhcmdldBgOIAEoCRotCgtYYXR0cnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAw6AjgBImcKFExpc3REaXJlY3RvcnlSZXF1ZXN0EgwKBHBhdGgYASABKAkSEQoJcmVjdXJzaXZlGAIgASgIEg8KB3BhdHRlcm4YAyABKAkSDQoFbGltaXQYBCABKAUSDgoGb2Zmc2V0GAUgASgFIm0KFUxpc3REaXJlY3RvcnlSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEg0KBWVycm9yGAIgASgJEh8KBWZpbGVzGAMgAygLMhAuZ2FtZWFwLkZpbGVTdGF0EhMKC3RvdGFsX2NvdW50GAQgASgFIvMBCg5BcmNoaXZlUmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEi8KB2V4dHJhY3QYAiABKAsyHC5nYW1lYXAuRXh0cmFjdEFyY2hpdmVQYXJhbXNIABItCgZjcmVhdGUYAyABKAsyGy5nYW1lYXAuQ3JlYXRlQXJjaGl2ZVBhcmFtc0gAEjQKEXByb2dyZXNzX2ludGVydmFsGAQgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uEioKB3RpbWVvdXQYBSABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25CCwoJb3BlcmF0aW9uIs4CChRFeHRyYWN0QXJjaGl2ZVBhcmFtcxIUCgxhcmNoaXZlX3BhdGgYASABKAkSEwoLZGVzdGluYXRpb24YAiABKAkSJQoGZm9ybWF0GAMgASgOMhUuZ2FtZWFwLkFyY2hpdmVGb3JtYXQSGgoSY3JlYXRlX2Rlc3RpbmF0aW9uGAQgASgIEjYKD2NvbmZsaWN0X3BvbGljeRgFIAEoDjIdLmdhbWVhcC5BcmNoaXZlQ29uZmxpY3RQb2xpY3kSHAoUcHJlc2VydmVfcGVybWlzc2lvbnMYBiABKAgSDAoEbW9kZRgHIAEoBRISCgpvd25lcl91c2VyGAggASgJEhEKCW93bmVyX3VpZBgJIAEoBRIRCglvd25lcl9naWQYCiABKAUSFwoPbWF4X3RvdGFsX2J5dGVzGAsgASgEEhEKCW1heF9maWxlcxgMIAEoDSLMAgoTQ3JlYXRlQXJjaGl2ZVBhcmFtcxIUCgxhcmNoaXZlX3BhdGgYASABKAkSJQoGZm9ybWF0GAIgASgOMhUuZ2FtZWFwLkFyY2hpdmVGb3JtYXQSEQoJYmFzZV9wYXRoGAMgASgJEg8KB3NvdXJjZXMYBCADKAkSHgoRY29tcHJlc3Npb25fbGV2ZWwYBSABKAVIAIgBARIXCg9mb2xsb3dfc3ltbGlua3MYBiABKAgSEQoJb3ZlcndyaXRlGAcgASgIEgwKBG1vZGUYCCABKAUSEgoKb3duZXJfdXNlchgJIAEoCRIRCglvd25lcl91aWQYCiABKAUSEQoJb3duZXJfZ2lkGAsgASgFEhcKD21heF90b3RhbF9ieXRlcxgMIAEoBBIRCgltYXhfZmlsZXMYDSABKA1CFAoSX2NvbXByZXNzaW9uX2xldmVsIpgBCg9BcmNoaXZlUHJvZ3Jlc3MSEgoKcmVxdWVzdF9pZBgBIAEoCRIXCg9maWxlc19wcm9jZXNzZWQYAiABKA0SEwoLZmlsZXNfdG90YWwYAyABKA0SFwoPYnl0ZXNfcHJvY2Vzc2VkGAQgASgEEhMKC2J5dGVzX3RvdGFsGAUgASgEEhUKDWN1cnJlbnRfZW50cnkYBiABKAki3AEKD0FyY2hpdmVSZXNwb25zZRISCgpyZXF1ZXN0X2lkGAEgASgJEg8KB3N1Y2Nlc3MYAiABKAgSDQoFZXJyb3IYAyABKAkSFwoPZmlsZXNfcHJvY2Vzc2VkGAQgASgNEhcKD2J5dGVzX3Byb2Nlc3NlZBgFIAEoBBIUCgxhcmNoaXZlX3NpemUYBiABKAQSDwoHc2tpcHBlZBgHIAMoCRIVCg1za2lwcGVkX2NvdW50GAggASgNEiUKBmZvcm1hdBgJIAEoDjIVLmdhbWVhcC5BcmNoaXZlRm9ybWF0IjMKDUFyY2hpdmVDYW5jZWwSEgoKcmVxdWVzdF9pZBgBIAEoCRIOCgZyZWFzb24YAiABKAkqzQEKCEZpbGVUeXBlEhkKFUZJTEVfVFlQRV9VTlNQRUNJRklFRBAAEhUKEUZJTEVfVFlQRV9SRUdVTEFSEAESFwoTRklMRV9UWVBFX0RJUkVDVE9SWRACEhUKEUZJTEVfVFlQRV9TWU1MSU5LEAMSFAoQRklMRV9UWVBFX1NPQ0tFVBAEEhIKDkZJTEVfVFlQRV9GSUZPEAUSGgoWRklMRV9UWVBFX0JMT0NLX0RFVklDRRAGEhkKFUZJTEVfVFlQRV9DSEFSX0RFVklDRRAHKuwCChFGaWxlT3BlcmF0aW9uVHlwZRIjCh9GSUxFX09QRVJBVElPTl9UWVBFX1VOU1BFQ0lGSUVEEAASHgoaRklMRV9PUEVSQVRJT05fVFlQRV9ERUxFVEUQARIcChhGSUxFX09QRVJBVElPTl9UWVBFX01PVkUQAhIcChhGSUxFX09QRVJBVElPTl9UWVBFX0NPUFkQAxIdChlGSUxFX09QRVJBVElPTl9UWVBFX0NITU9EEAQSHQoZRklMRV9PUEVSQVRJT05fVFlQRV9DSE9XThAFEh0KGUZJTEVfT1BFUkFUSU9OX1RZUEVfTUtESVIQBhIdChlGSUxFX09QRVJBVElPTl9UWVBFX1RPVUNIEAcSHAoYRklMRV9PUEVSQVRJT05fVFlQRV9TVEFUEAgSHgoaRklMRV9PUEVSQVRJT05fVFlQRV9FWElTVFMQCRIcChhGSUxFX09QRVJBVElPTl9UWVBFX0hBU0gQCirKAQoNSGFzaEFsZ29yaXRobRIeChpIQVNIX0FMR09SSVRITV9VTlNQRUNJRklFRBAAEhYKEkhBU0hfQUxHT1JJVEhNX01ENRABEhcKE0hBU0hfQUxHT1JJVEhNX1NIQTEQAhIZChVIQVNIX0FMR09SSVRITV9TSEEyNTYQAxIZChVIQVNIX0FMR09SSVRITV9TSEE1MTIQBBIYChRIQVNIX0FMR09SSVRITV9DUkMzMhAFEhgKFEhBU0hfQUxHT1JJVEhNX0NSQzY0EAYq3AIKDUFyY2hpdmVGb3JtYXQSHgoaQVJDSElWRV9GT1JNQVRfVU5TUEVDSUZJRUQQABIWChJBUkNISVZFX0ZPUk1BVF9aSVAQARIWChJBUkNISVZFX0ZPUk1BVF9UQVIQAhIZChVBUkNISVZFX0ZPUk1BVF9UQVJfR1oQAxIaChZBUkNISVZFX0ZPUk1BVF9UQVJfQloyEAQSGQoVQVJDSElWRV9GT1JNQVRfVEFSX1haEAUSGwoXQVJDSElWRV9GT1JNQVRfVEFSX1pTVEQQBhIVChFBUkNISVZFX0ZPUk1BVF9HWhAHEhYKEkFSQ0hJVkVfRk9STUFUX0JaMhAIEhUKEUFSQ0hJVkVfRk9STUFUX1haEAkSFwoTQVJDSElWRV9GT1JNQVRfWlNURBAKEhUKEUFSQ0hJVkVfRk9STUFUXzdaEAsSFgoSQVJDSElWRV9GT1JNQVRfUkFSEAwqrAEKFUFyY2hpdmVDb25mbGljdFBvbGljeRInCiNBUkNISVZFX0NPTkZMSUNUX1BPTElDWV9VTlNQRUNJRklFRBAAEiEKHUFSQ0hJVkVfQ09ORkxJQ1RfUE9MSUNZX0VSUk9SEAESIAocQVJDSElWRV9DT05GTElDVF9QT0xJQ1lfU0tJUBACEiUKIUFSQ0hJVkVfQ09ORkxJQ1RfUE9MSUNZX09WRVJXUklURRADMq4CChNGaWxlVHJhbnNmZXJTZXJ2aWNlEjkKClVwbG9hZEZpbGUSEy5nYW1lYXAuVXBsb2FkQ2h1bmsaFC5nYW1lYXAuVXBsb2FkUmVzdWx0KAESQAoMRG93bmxvYWRGaWxlEhcuZ2FtZWFwLkRvd25sb2FkUmVxdWVzdBoVLmdhbWVhcC5Eb3dubG9hZENodW5rMAESTAoNRmlsZU9wZXJhdGlvbhIcLmdhbWVhcC5GaWxlT3BlcmF0aW9uUmVxdWVzdBodLmdhbWVhcC5GaWxlT3BlcmF0aW9uUmVzcG9uc2USTAoNTGlzdERpcmVjdG9yeRIcLmdhbWVhcC5MaXN0RGlyZWN0b3J5UmVxdWVzdBodLmdhbWVhcC5MaXN0RGlyZWN0b3J5UmVzcG9uc2VCJFoiZ2l0aHViLmNvbS9nYW1lYXAvZ2FtZWFwL3BrZy9wcm90b2IGcHJvdG8z", [file_google_protobuf_duration, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message gameap.UploadChunk
@@ -250,6 +250,12 @@ export type FileOperationRequest = Message<"gameap.FileOperationRequest"> & {
      */
     value: ExistsParams;
     case: "existsParams";
+  } | {
+    /**
+     * @generated from field: gameap.HashParams hash_params = 12;
+     */
+    value: HashParams;
+    case: "hashParams";
   } | { case: undefined; value?: undefined };
 };
 
@@ -474,6 +480,30 @@ export const ExistsParamsSchema: GenMessage<ExistsParams> = /*@__PURE__*/
   messageDesc(file_pkg_proto_filetransfer, 14);
 
 /**
+ * Directories are not expanded: a directory in paths yields a per-file error.
+ *
+ * @generated from message gameap.HashParams
+ */
+export type HashParams = Message<"gameap.HashParams"> & {
+  /**
+   * @generated from field: repeated string paths = 1;
+   */
+  paths: string[];
+
+  /**
+   * @generated from field: gameap.HashAlgorithm algorithm = 2;
+   */
+  algorithm: HashAlgorithm;
+};
+
+/**
+ * Describes the message gameap.HashParams.
+ * Use `create(HashParamsSchema)` to create a new message.
+ */
+export const HashParamsSchema: GenMessage<HashParams> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 15);
+
+/**
  * @generated from message gameap.FileOperationResponse
  */
 export type FileOperationResponse = Message<"gameap.FileOperationResponse"> & {
@@ -507,6 +537,12 @@ export type FileOperationResponse = Message<"gameap.FileOperationResponse"> & {
      */
     value: ExistsResult;
     case: "existsResult";
+  } | {
+    /**
+     * @generated from field: gameap.HashResult hash_result = 8;
+     */
+    value: HashResult;
+    case: "hashResult";
   } | { case: undefined; value?: undefined };
 };
 
@@ -515,7 +551,7 @@ export type FileOperationResponse = Message<"gameap.FileOperationResponse"> & {
  * Use `create(FileOperationResponseSchema)` to create a new message.
  */
 export const FileOperationResponseSchema: GenMessage<FileOperationResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_proto_filetransfer, 15);
+  messageDesc(file_pkg_proto_filetransfer, 16);
 
 /**
  * @generated from message gameap.StatResult
@@ -532,7 +568,7 @@ export type StatResult = Message<"gameap.StatResult"> & {
  * Use `create(StatResultSchema)` to create a new message.
  */
 export const StatResultSchema: GenMessage<StatResult> = /*@__PURE__*/
-  messageDesc(file_pkg_proto_filetransfer, 16);
+  messageDesc(file_pkg_proto_filetransfer, 17);
 
 /**
  * @generated from message gameap.ExistsResult
@@ -549,7 +585,65 @@ export type ExistsResult = Message<"gameap.ExistsResult"> & {
  * Use `create(ExistsResultSchema)` to create a new message.
  */
 export const ExistsResultSchema: GenMessage<ExistsResult> = /*@__PURE__*/
-  messageDesc(file_pkg_proto_filetransfer, 17);
+  messageDesc(file_pkg_proto_filetransfer, 18);
+
+/**
+ * A per-file failure is reported in error, the whole operation still succeeds.
+ *
+ * @generated from message gameap.FileHash
+ */
+export type FileHash = Message<"gameap.FileHash"> & {
+  /**
+   * @generated from field: string path = 1;
+   */
+  path: string;
+
+  /**
+   * lowercase hex, empty when error is set
+   *
+   * @generated from field: string hash = 2;
+   */
+  hash: string;
+
+  /**
+   * @generated from field: uint64 size = 3;
+   */
+  size: bigint;
+
+  /**
+   * @generated from field: string error = 4;
+   */
+  error: string;
+};
+
+/**
+ * Describes the message gameap.FileHash.
+ * Use `create(FileHashSchema)` to create a new message.
+ */
+export const FileHashSchema: GenMessage<FileHash> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 19);
+
+/**
+ * @generated from message gameap.HashResult
+ */
+export type HashResult = Message<"gameap.HashResult"> & {
+  /**
+   * @generated from field: gameap.HashAlgorithm algorithm = 1;
+   */
+  algorithm: HashAlgorithm;
+
+  /**
+   * @generated from field: repeated gameap.FileHash hashes = 2;
+   */
+  hashes: FileHash[];
+};
+
+/**
+ * Describes the message gameap.HashResult.
+ * Use `create(HashResultSchema)` to create a new message.
+ */
+export const HashResultSchema: GenMessage<HashResult> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 20);
 
 /**
  * @generated from message gameap.FileStat
@@ -631,7 +725,7 @@ export type FileStat = Message<"gameap.FileStat"> & {
  * Use `create(FileStatSchema)` to create a new message.
  */
 export const FileStatSchema: GenMessage<FileStat> = /*@__PURE__*/
-  messageDesc(file_pkg_proto_filetransfer, 18);
+  messageDesc(file_pkg_proto_filetransfer, 21);
 
 /**
  * @generated from message gameap.ListDirectoryRequest
@@ -668,7 +762,7 @@ export type ListDirectoryRequest = Message<"gameap.ListDirectoryRequest"> & {
  * Use `create(ListDirectoryRequestSchema)` to create a new message.
  */
 export const ListDirectoryRequestSchema: GenMessage<ListDirectoryRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_proto_filetransfer, 19);
+  messageDesc(file_pkg_proto_filetransfer, 22);
 
 /**
  * @generated from message gameap.ListDirectoryResponse
@@ -700,7 +794,354 @@ export type ListDirectoryResponse = Message<"gameap.ListDirectoryResponse"> & {
  * Use `create(ListDirectoryResponseSchema)` to create a new message.
  */
 export const ListDirectoryResponseSchema: GenMessage<ListDirectoryResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_proto_filetransfer, 20);
+  messageDesc(file_pkg_proto_filetransfer, 23);
+
+/**
+ * Long-running operation: the daemon reports ArchiveProgress until it answers
+ * with a single final ArchiveResponse carrying the same request_id.
+ *
+ * @generated from message gameap.ArchiveRequest
+ */
+export type ArchiveRequest = Message<"gameap.ArchiveRequest"> & {
+  /**
+   * @generated from field: string request_id = 1;
+   */
+  requestId: string;
+
+  /**
+   * @generated from oneof gameap.ArchiveRequest.operation
+   */
+  operation: {
+    /**
+     * @generated from field: gameap.ExtractArchiveParams extract = 2;
+     */
+    value: ExtractArchiveParams;
+    case: "extract";
+  } | {
+    /**
+     * @generated from field: gameap.CreateArchiveParams create = 3;
+     */
+    value: CreateArchiveParams;
+    case: "create";
+  } | { case: undefined; value?: undefined };
+
+  /**
+   * 0 = daemon default
+   *
+   * @generated from field: google.protobuf.Duration progress_interval = 4;
+   */
+  progressInterval?: Duration | undefined;
+
+  /**
+   * 0 = daemon default
+   *
+   * @generated from field: google.protobuf.Duration timeout = 5;
+   */
+  timeout?: Duration | undefined;
+};
+
+/**
+ * Describes the message gameap.ArchiveRequest.
+ * Use `create(ArchiveRequestSchema)` to create a new message.
+ */
+export const ArchiveRequestSchema: GenMessage<ArchiveRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 24);
+
+/**
+ * Entries resolving outside destination must be rejected by the daemon.
+ *
+ * @generated from message gameap.ExtractArchiveParams
+ */
+export type ExtractArchiveParams = Message<"gameap.ExtractArchiveParams"> & {
+  /**
+   * @generated from field: string archive_path = 1;
+   */
+  archivePath: string;
+
+  /**
+   * @generated from field: string destination = 2;
+   */
+  destination: string;
+
+  /**
+   * @generated from field: gameap.ArchiveFormat format = 3;
+   */
+  format: ArchiveFormat;
+
+  /**
+   * @generated from field: bool create_destination = 4;
+   */
+  createDestination: boolean;
+
+  /**
+   * @generated from field: gameap.ArchiveConflictPolicy conflict_policy = 5;
+   */
+  conflictPolicy: ArchiveConflictPolicy;
+
+  /**
+   * @generated from field: bool preserve_permissions = 6;
+   */
+  preservePermissions: boolean;
+
+  /**
+   * applied when preserve_permissions is false
+   *
+   * @generated from field: int32 mode = 7;
+   */
+  mode: number;
+
+  /**
+   * @generated from field: string owner_user = 8;
+   */
+  ownerUser: string;
+
+  /**
+   * @generated from field: int32 owner_uid = 9;
+   */
+  ownerUid: number;
+
+  /**
+   * @generated from field: int32 owner_gid = 10;
+   */
+  ownerGid: number;
+
+  /**
+   * uncompressed payload limit, guards decompression bombs, 0 = daemon default
+   *
+   * @generated from field: uint64 max_total_bytes = 11;
+   */
+  maxTotalBytes: bigint;
+
+  /**
+   * 0 = daemon default
+   *
+   * @generated from field: uint32 max_files = 12;
+   */
+  maxFiles: number;
+};
+
+/**
+ * Describes the message gameap.ExtractArchiveParams.
+ * Use `create(ExtractArchiveParamsSchema)` to create a new message.
+ */
+export const ExtractArchiveParamsSchema: GenMessage<ExtractArchiveParams> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 25);
+
+/**
+ * Entry names are stored relative to base_path.
+ *
+ * @generated from message gameap.CreateArchiveParams
+ */
+export type CreateArchiveParams = Message<"gameap.CreateArchiveParams"> & {
+  /**
+   * @generated from field: string archive_path = 1;
+   */
+  archivePath: string;
+
+  /**
+   * Extraction-only values (ARCHIVE_FORMAT_7Z, ARCHIVE_FORMAT_RAR) are rejected here.
+   *
+   * @generated from field: gameap.ArchiveFormat format = 2;
+   */
+  format: ArchiveFormat;
+
+  /**
+   * @generated from field: string base_path = 3;
+   */
+  basePath: string;
+
+  /**
+   * @generated from field: repeated string sources = 4;
+   */
+  sources: string[];
+
+  /**
+   * unset = format default, 0 = store, 1..9
+   *
+   * @generated from field: optional int32 compression_level = 5;
+   */
+  compressionLevel?: number | undefined;
+
+  /**
+   * @generated from field: bool follow_symlinks = 6;
+   */
+  followSymlinks: boolean;
+
+  /**
+   * @generated from field: bool overwrite = 7;
+   */
+  overwrite: boolean;
+
+  /**
+   * @generated from field: int32 mode = 8;
+   */
+  mode: number;
+
+  /**
+   * @generated from field: string owner_user = 9;
+   */
+  ownerUser: string;
+
+  /**
+   * @generated from field: int32 owner_uid = 10;
+   */
+  ownerUid: number;
+
+  /**
+   * @generated from field: int32 owner_gid = 11;
+   */
+  ownerGid: number;
+
+  /**
+   * @generated from field: uint64 max_total_bytes = 12;
+   */
+  maxTotalBytes: bigint;
+
+  /**
+   * @generated from field: uint32 max_files = 13;
+   */
+  maxFiles: number;
+};
+
+/**
+ * Describes the message gameap.CreateArchiveParams.
+ * Use `create(CreateArchiveParamsSchema)` to create a new message.
+ */
+export const CreateArchiveParamsSchema: GenMessage<CreateArchiveParams> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 26);
+
+/**
+ * @generated from message gameap.ArchiveProgress
+ */
+export type ArchiveProgress = Message<"gameap.ArchiveProgress"> & {
+  /**
+   * @generated from field: string request_id = 1;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: uint32 files_processed = 2;
+   */
+  filesProcessed: number;
+
+  /**
+   * 0 when unknown
+   *
+   * @generated from field: uint32 files_total = 3;
+   */
+  filesTotal: number;
+
+  /**
+   * uncompressed payload
+   *
+   * @generated from field: uint64 bytes_processed = 4;
+   */
+  bytesProcessed: bigint;
+
+  /**
+   * 0 when unknown
+   *
+   * @generated from field: uint64 bytes_total = 5;
+   */
+  bytesTotal: bigint;
+
+  /**
+   * @generated from field: string current_entry = 6;
+   */
+  currentEntry: string;
+};
+
+/**
+ * Describes the message gameap.ArchiveProgress.
+ * Use `create(ArchiveProgressSchema)` to create a new message.
+ */
+export const ArchiveProgressSchema: GenMessage<ArchiveProgress> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 27);
+
+/**
+ * @generated from message gameap.ArchiveResponse
+ */
+export type ArchiveResponse = Message<"gameap.ArchiveResponse"> & {
+  /**
+   * @generated from field: string request_id = 1;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: bool success = 2;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: string error = 3;
+   */
+  error: string;
+
+  /**
+   * @generated from field: uint32 files_processed = 4;
+   */
+  filesProcessed: number;
+
+  /**
+   * @generated from field: uint64 bytes_processed = 5;
+   */
+  bytesProcessed: bigint;
+
+  /**
+   * created archive when packing, source archive when extracting
+   *
+   * @generated from field: uint64 archive_size = 6;
+   */
+  archiveSize: bigint;
+
+  /**
+   * may be truncated by the daemon
+   *
+   * @generated from field: repeated string skipped = 7;
+   */
+  skipped: string[];
+
+  /**
+   * @generated from field: uint32 skipped_count = 8;
+   */
+  skippedCount: number;
+
+  /**
+   * format the daemon actually used
+   *
+   * @generated from field: gameap.ArchiveFormat format = 9;
+   */
+  format: ArchiveFormat;
+};
+
+/**
+ * Describes the message gameap.ArchiveResponse.
+ * Use `create(ArchiveResponseSchema)` to create a new message.
+ */
+export const ArchiveResponseSchema: GenMessage<ArchiveResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 28);
+
+/**
+ * @generated from message gameap.ArchiveCancel
+ */
+export type ArchiveCancel = Message<"gameap.ArchiveCancel"> & {
+  /**
+   * @generated from field: string request_id = 1;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 2;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message gameap.ArchiveCancel.
+ * Use `create(ArchiveCancelSchema)` to create a new message.
+ */
+export const ArchiveCancelSchema: GenMessage<ArchiveCancel> = /*@__PURE__*/
+  messageDesc(file_pkg_proto_filetransfer, 29);
 
 /**
  * @generated from enum gameap.FileType
@@ -806,6 +1247,11 @@ export enum FileOperationType {
    * @generated from enum value: FILE_OPERATION_TYPE_EXISTS = 9;
    */
   EXISTS = 9,
+
+  /**
+   * @generated from enum value: FILE_OPERATION_TYPE_HASH = 10;
+   */
+  HASH = 10,
 }
 
 /**
@@ -813,6 +1259,176 @@ export enum FileOperationType {
  */
 export const FileOperationTypeSchema: GenEnum<FileOperationType> = /*@__PURE__*/
   enumDesc(file_pkg_proto_filetransfer, 1);
+
+/**
+ * @generated from enum gameap.HashAlgorithm
+ */
+export enum HashAlgorithm {
+  /**
+   * @generated from enum value: HASH_ALGORITHM_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_MD5 = 1;
+   */
+  MD5 = 1,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_SHA1 = 2;
+   */
+  SHA1 = 2,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_SHA256 = 3;
+   */
+  SHA256 = 3,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_SHA512 = 4;
+   */
+  SHA512 = 4,
+
+  /**
+   * IEEE polynomial
+   *
+   * @generated from enum value: HASH_ALGORITHM_CRC32 = 5;
+   */
+  CRC32 = 5,
+
+  /**
+   * ECMA-182 polynomial
+   *
+   * @generated from enum value: HASH_ALGORITHM_CRC64 = 6;
+   */
+  CRC64 = 6,
+}
+
+/**
+ * Describes the enum gameap.HashAlgorithm.
+ */
+export const HashAlgorithmSchema: GenEnum<HashAlgorithm> = /*@__PURE__*/
+  enumDesc(file_pkg_proto_filetransfer, 2);
+
+/**
+ * Every listed format is expected to be supported; a daemon that cannot handle
+ * the requested one answers with an error instead.
+ *
+ * @generated from enum gameap.ArchiveFormat
+ */
+export enum ArchiveFormat {
+  /**
+   * Extracting resolves the format by magic bytes or extension, creating
+   * resolves it by the target file extension.
+   *
+   * @generated from enum value: ARCHIVE_FORMAT_UNSPECIFIED = 0;
+   */
+  ARCHIVE_FORMAT_UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_ZIP = 1;
+   */
+  ARCHIVE_FORMAT_ZIP = 1,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR = 2;
+   */
+  ARCHIVE_FORMAT_TAR = 2,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_GZ = 3;
+   */
+  ARCHIVE_FORMAT_TAR_GZ = 3,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_BZ2 = 4;
+   */
+  ARCHIVE_FORMAT_TAR_BZ2 = 4,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_XZ = 5;
+   */
+  ARCHIVE_FORMAT_TAR_XZ = 5,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_ZSTD = 6;
+   */
+  ARCHIVE_FORMAT_TAR_ZSTD = 6,
+
+  /**
+   * Single-file stream compression, carries no directory structure.
+   *
+   * @generated from enum value: ARCHIVE_FORMAT_GZ = 7;
+   */
+  ARCHIVE_FORMAT_GZ = 7,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_BZ2 = 8;
+   */
+  ARCHIVE_FORMAT_BZ2 = 8,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_XZ = 9;
+   */
+  ARCHIVE_FORMAT_XZ = 9,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_ZSTD = 10;
+   */
+  ARCHIVE_FORMAT_ZSTD = 10,
+
+  /**
+   * Extraction only: creating these is not supported, requesting one in
+   * CreateArchiveParams is answered with an error.
+   *
+   * @generated from enum value: ARCHIVE_FORMAT_7Z = 11;
+   */
+  ARCHIVE_FORMAT_7Z = 11,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_RAR = 12;
+   */
+  ARCHIVE_FORMAT_RAR = 12,
+}
+
+/**
+ * Describes the enum gameap.ArchiveFormat.
+ */
+export const ArchiveFormatSchema: GenEnum<ArchiveFormat> = /*@__PURE__*/
+  enumDesc(file_pkg_proto_filetransfer, 3);
+
+/**
+ * @generated from enum gameap.ArchiveConflictPolicy
+ */
+export enum ArchiveConflictPolicy {
+  /**
+   * same as ERROR
+   *
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_ERROR = 1;
+   */
+  ERROR = 1,
+
+  /**
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_SKIP = 2;
+   */
+  SKIP = 2,
+
+  /**
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_OVERWRITE = 3;
+   */
+  OVERWRITE = 3,
+}
+
+/**
+ * Describes the enum gameap.ArchiveConflictPolicy.
+ */
+export const ArchiveConflictPolicySchema: GenEnum<ArchiveConflictPolicy> = /*@__PURE__*/
+  enumDesc(file_pkg_proto_filetransfer, 4);
 
 /**
  * @generated from service gameap.FileTransferService

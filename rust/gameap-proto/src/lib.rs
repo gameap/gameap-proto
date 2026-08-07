@@ -17,6 +17,9 @@ pub mod gameap {
         include!("gen/gameap/plugin/gameap.plugin.rs");
 
         pub mod sdk {
+            pub mod authz {
+                include!("gen/gameap/plugin/sdk/authz/gameap.plugin.sdk.authz.rs");
+            }
             pub mod cache {
                 include!("gen/gameap/plugin/sdk/cache/gameap.plugin.sdk.cache.rs");
             }
@@ -41,6 +44,9 @@ pub mod gameap {
             pub mod log {
                 include!("gen/gameap/plugin/sdk/log/gameap.plugin.sdk.log.rs");
             }
+            pub mod net {
+                include!("gen/gameap/plugin/sdk/net/gameap.plugin.sdk.net.rs");
+            }
             pub mod nodecmd {
                 include!("gen/gameap/plugin/sdk/nodecmd/gameap.plugin.sdk.nodecmd.rs");
             }
@@ -49,6 +55,15 @@ pub mod gameap {
             }
             pub mod nodes {
                 include!("gen/gameap/plugin/sdk/nodes/gameap.plugin.sdk.nodes.rs");
+            }
+            pub mod protocol {
+                include!("gen/gameap/plugin/sdk/protocol/gameap.plugin.sdk.protocol.rs");
+            }
+            pub mod rbac {
+                include!("gen/gameap/plugin/sdk/rbac/gameap.plugin.sdk.rbac.rs");
+            }
+            pub mod scheduler {
+                include!("gen/gameap/plugin/sdk/scheduler/gameap.plugin.sdk.scheduler.rs");
             }
             pub mod servercontrol {
                 include!("gen/gameap/plugin/sdk/servercontrol/gameap.plugin.sdk.servercontrol.rs");

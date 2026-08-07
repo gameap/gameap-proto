@@ -4,6 +4,7 @@
 //! (entity not found, operation rejected, …) are carried inside the response messages —
 //! check their `success` / `error` / `found` fields.
 
+pub mod authz;
 pub mod cache;
 pub mod crypto;
 pub mod daemontasks;

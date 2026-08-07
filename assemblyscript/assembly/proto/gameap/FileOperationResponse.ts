@@ -5,6 +5,7 @@
 import { Writer, Reader } from "as-proto/assembly";
 import { StatResult } from "./StatResult";
 import { ExistsResult } from "./ExistsResult";
+import { HashResult } from "./HashResult";
 
 export class FileOperationResponse {
   static encode(message: FileOperationResponse, writer: Writer): void {
@@ -30,6 +31,14 @@ export class FileOperationResponse {
       writer.uint32(58);
       writer.fork();
       ExistsResult.encode(existsResult, writer);
+      writer.ldelim();
+    }
+
+    const hashResult = message.hashResult;
+    if (hashResult !== null) {
+      writer.uint32(66);
+      writer.fork();
+      HashResult.encode(hashResult, writer);
       writer.ldelim();
     }
   }
@@ -61,6 +70,10 @@ export class FileOperationResponse {
           message.existsResult = ExistsResult.decode(reader, reader.uint32());
           break;
 
+        case 8:
+          message.hashResult = HashResult.decode(reader, reader.uint32());
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -75,18 +88,21 @@ export class FileOperationResponse {
   requestId: string;
   statResult: StatResult | null;
   existsResult: ExistsResult | null;
+  hashResult: HashResult | null;
 
   constructor(
     success: bool = false,
     error: string = "",
     requestId: string = "",
     statResult: StatResult | null = null,
-    existsResult: ExistsResult | null = null
+    existsResult: ExistsResult | null = null,
+    hashResult: HashResult | null = null
   ) {
     this.success = success;
     this.error = error;
     this.requestId = requestId;
     this.statResult = statResult;
     this.existsResult = existsResult;
+    this.hashResult = hashResult;
   }
 }

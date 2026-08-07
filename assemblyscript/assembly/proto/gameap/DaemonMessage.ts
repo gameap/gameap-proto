@@ -19,6 +19,8 @@ import { FileReadResponse } from "./FileReadResponse";
 import { FileWriteResponse } from "./FileWriteResponse";
 import { FileListResponse } from "./FileListResponse";
 import { FileOperationResponse } from "./FileOperationResponse";
+import { ArchiveProgress } from "./ArchiveProgress";
+import { ArchiveResponse } from "./ArchiveResponse";
 import { StatusResponse } from "./StatusResponse";
 import { HTTPProxyResponse } from "./HTTPProxyResponse";
 import { ServerTaskExecutionStarted } from "./ServerTaskExecutionStarted";
@@ -156,6 +158,22 @@ export class DaemonMessage {
       writer.uint32(506);
       writer.fork();
       FileOperationResponse.encode(fileOperationResponse, writer);
+      writer.ldelim();
+    }
+
+    const archiveProgress = message.archiveProgress;
+    if (archiveProgress !== null) {
+      writer.uint32(514);
+      writer.fork();
+      ArchiveProgress.encode(archiveProgress, writer);
+      writer.ldelim();
+    }
+
+    const archiveResponse = message.archiveResponse;
+    if (archiveResponse !== null) {
+      writer.uint32(522);
+      writer.fork();
+      ArchiveResponse.encode(archiveResponse, writer);
       writer.ldelim();
     }
 
@@ -304,6 +322,20 @@ export class DaemonMessage {
           );
           break;
 
+        case 64:
+          message.archiveProgress = ArchiveProgress.decode(
+            reader,
+            reader.uint32()
+          );
+          break;
+
+        case 65:
+          message.archiveResponse = ArchiveResponse.decode(
+            reader,
+            reader.uint32()
+          );
+          break;
+
         case 70:
           message.statusResponse = StatusResponse.decode(
             reader,
@@ -368,6 +400,8 @@ export class DaemonMessage {
   fileWriteResponse: FileWriteResponse | null;
   fileListResponse: FileListResponse | null;
   fileOperationResponse: FileOperationResponse | null;
+  archiveProgress: ArchiveProgress | null;
+  archiveResponse: ArchiveResponse | null;
   statusResponse: StatusResponse | null;
   httpProxyResponse: HTTPProxyResponse | null;
   serverTaskExecutionStarted: ServerTaskExecutionStarted | null;
@@ -393,6 +427,8 @@ export class DaemonMessage {
     fileWriteResponse: FileWriteResponse | null = null,
     fileListResponse: FileListResponse | null = null,
     fileOperationResponse: FileOperationResponse | null = null,
+    archiveProgress: ArchiveProgress | null = null,
+    archiveResponse: ArchiveResponse | null = null,
     statusResponse: StatusResponse | null = null,
     httpProxyResponse: HTTPProxyResponse | null = null,
     serverTaskExecutionStarted: ServerTaskExecutionStarted | null = null,
@@ -417,6 +453,8 @@ export class DaemonMessage {
     this.fileWriteResponse = fileWriteResponse;
     this.fileListResponse = fileListResponse;
     this.fileOperationResponse = fileOperationResponse;
+    this.archiveProgress = archiveProgress;
+    this.archiveResponse = archiveResponse;
     this.statusResponse = statusResponse;
     this.httpProxyResponse = httpProxyResponse;
     this.serverTaskExecutionStarted = serverTaskExecutionStarted;

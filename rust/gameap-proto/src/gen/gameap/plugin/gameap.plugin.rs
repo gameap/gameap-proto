@@ -244,6 +244,27 @@ pub struct GetServerAbilitiesResponse {
     #[prost(message, repeated, tag="1")]
     pub abilities: ::prost::alloc::vec::Vec<ServerAbility>,
 }
+/// Static assets (translations + frontend files) a plugin contributes.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct AssetFile {
+    /// Slash-separated, unrooted path (e.g. "es.json", "assets/plugin/app.js").
+    #[prost(string, tag="1")]
+    pub path: ::prost::alloc::string::String,
+    #[prost(bytes="vec", tag="2")]
+    pub content: ::prost::alloc::vec::Vec<u8>,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetAssetsRequest {
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetAssetsResponse {
+    /// Translation files, merged over the built-in i18n FS and served at /lang/.
+    #[prost(message, repeated, tag="1")]
+    pub i18n_files: ::prost::alloc::vec::Vec<AssetFile>,
+    /// Frontend static files, merged over the built-in SPA FS and served at /.
+    #[prost(message, repeated, tag="2")]
+    pub frontend_files: ::prost::alloc::vec::Vec<AssetFile>,
+}
 // ===============================
 // Events
 // ===============================
