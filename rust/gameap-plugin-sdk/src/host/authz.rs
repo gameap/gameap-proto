@@ -40,6 +40,8 @@ pub fn can_any_for_entity(req: &pb::CanForEntityRequest) -> Result<pb::CanRespon
 }
 
 /// Returns the names of the roles assigned to the user.
-pub fn get_user_roles(req: &pb::GetUserRolesRequest) -> Result<pb::GetUserRolesResponse, HostError> {
+pub fn get_user_roles(
+    req: &pb::GetUserRolesRequest,
+) -> Result<pb::GetUserRolesResponse, HostError> {
     unsafe { host_call(sys::get_user_roles, req) }
 }
