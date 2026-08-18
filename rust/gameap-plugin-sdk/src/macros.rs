@@ -112,3 +112,246 @@ macro_rules! register_plugin {
         }
     };
 }
+
+/// Registers a [`ScheduledTaskHandler`](crate::ScheduledTaskHandler) implementation and
+/// emits its wasm entry points: `scheduled_task_handler_api_version` and
+/// `scheduled_task_handler_handle_scheduled_task`.
+///
+/// The panel decides whether a plugin supports scheduled tasks by the presence of
+/// the latter export, so invoke this macro only when the plugin actually registers
+/// tasks through [`host::scheduler`](crate::host::scheduler).
+///
+/// ```ignore
+/// register_scheduled_task_handler!(MyPlugin);                       // MyPlugin: Default
+/// register_scheduled_task_handler!(MyPlugin, MyPlugin::new("cfg")); // custom constructor
+/// ```
+///
+/// The handler gets its own lazily created instance, independent of the
+/// [`register_plugin!`] one; everything expands inside a `#[cfg(target_arch = "wasm32")]`
+/// module, so the plugin crate still compiles natively.
+#[macro_export]
+macro_rules! register_scheduled_task_handler {
+    ($ty:ty) => {
+        $crate::register_scheduled_task_handler!($ty, <$ty as ::core::default::Default>::default());
+    };
+    ($ty:ty, $init:expr) => {
+        #[cfg(target_arch = "wasm32")]
+        mod __gameap_scheduled_task_handler_exports {
+            use super::*;
+
+            struct HandlerCell(::core::cell::UnsafeCell<::core::option::Option<$ty>>);
+            // SAFETY: wasm runs single-threaded and the host serializes plugin calls.
+            unsafe impl ::core::marker::Sync for HandlerCell {}
+
+            static HANDLER: HandlerCell =
+                HandlerCell(::core::cell::UnsafeCell::new(::core::option::Option::None));
+
+            fn with_handler<R>(f: impl ::core::ops::FnOnce(&mut $ty) -> R) -> R {
+                // SAFETY: single-threaded and non-reentrant — the host never calls into
+                // the plugin while a plugin call is in flight.
+                let slot = unsafe { &mut *HANDLER.0.get() };
+                let handler = slot.get_or_insert_with(|| {
+                    ::std::panic::set_hook(::std::boxed::Box::new(|info| {
+                        $crate::host::log::error(::std::format!("plugin panic: {info}"));
+                    }));
+                    $init
+                });
+                f(handler)
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn scheduled_task_handler_api_version() -> u64 {
+                1
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn scheduled_task_handler_handle_scheduled_task(
+                ptr: u32,
+                size: u32,
+            ) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_handler(|h| $crate::ScheduledTaskHandler::handle_scheduled_task(h, req))
+                })
+            }
+        }
+    };
+}
+
+/// Registers a [`ProtocolService`](crate::ProtocolService) implementation and emits
+/// its wasm entry points: `protocol_service_api_version` and the seven
+/// `protocol_service_*` functions.
+///
+/// The panel decides whether a plugin serves RCON/Query protocols by the presence
+/// of these exports, so invoke this macro only from plugins that register
+/// protocols. Methods not overridden fall back to the
+/// [`ProtocolService`](crate::ProtocolService) defaults.
+///
+/// ```ignore
+/// register_protocol_service!(MyPlugin);                       // MyPlugin: Default
+/// register_protocol_service!(MyPlugin, MyPlugin::new("cfg")); // custom constructor
+/// ```
+///
+/// The service gets its own lazily created instance, independent of the
+/// [`register_plugin!`] one; everything expands inside a `#[cfg(target_arch = "wasm32")]`
+/// module, so the plugin crate still compiles natively.
+#[macro_export]
+macro_rules! register_protocol_service {
+    ($ty:ty) => {
+        $crate::register_protocol_service!($ty, <$ty as ::core::default::Default>::default());
+    };
+    ($ty:ty, $init:expr) => {
+        #[cfg(target_arch = "wasm32")]
+        mod __gameap_protocol_service_exports {
+            use super::*;
+
+            struct ServiceCell(::core::cell::UnsafeCell<::core::option::Option<$ty>>);
+            // SAFETY: wasm runs single-threaded and the host serializes plugin calls.
+            unsafe impl ::core::marker::Sync for ServiceCell {}
+
+            static SERVICE: ServiceCell =
+                ServiceCell(::core::cell::UnsafeCell::new(::core::option::Option::None));
+
+            fn with_service<R>(f: impl ::core::ops::FnOnce(&mut $ty) -> R) -> R {
+                // SAFETY: single-threaded and non-reentrant — the host never calls into
+                // the plugin while a plugin call is in flight.
+                let slot = unsafe { &mut *SERVICE.0.get() };
+                let service = slot.get_or_insert_with(|| {
+                    ::std::panic::set_hook(::std::boxed::Box::new(|info| {
+                        $crate::host::log::error(::std::format!("plugin panic: {info}"));
+                    }));
+                    $init
+                });
+                f(service)
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_api_version() -> u64 {
+                1
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_get_rcon_protocols(ptr: u32, size: u32) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_service(|s| $crate::ProtocolService::get_rcon_protocols(s, req))
+                })
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_get_query_protocols(ptr: u32, size: u32) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_service(|s| $crate::ProtocolService::get_query_protocols(s, req))
+                })
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_rcon_open(ptr: u32, size: u32) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_service(|s| $crate::ProtocolService::rcon_open(s, req))
+                })
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_rcon_execute(ptr: u32, size: u32) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_service(|s| $crate::ProtocolService::rcon_execute(s, req))
+                })
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_rcon_close(ptr: u32, size: u32) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_service(|s| $crate::ProtocolService::rcon_close(s, req))
+                })
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_query_server(ptr: u32, size: u32) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_service(|s| $crate::ProtocolService::query_server(s, req))
+                })
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn protocol_service_parse_players(ptr: u32, size: u32) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_service(|s| $crate::ProtocolService::parse_players(s, req))
+                })
+            }
+        }
+    };
+}
+
+/// Registers an [`ArchiveEventsHandler`](crate::ArchiveEventsHandler) implementation
+/// and emits its wasm entry points: `archive_events_handler_api_version`,
+/// `archive_events_handler_handle_archive_progress` and
+/// `archive_events_handler_handle_archive_completed`.
+///
+/// The panel decides whether a plugin receives archive progress/completion events
+/// by the presence of the handler exports, so invoke this macro only from plugins
+/// that start archive operations with progress reporting.
+///
+/// ```ignore
+/// register_archive_events_handler!(MyPlugin);                       // MyPlugin: Default
+/// register_archive_events_handler!(MyPlugin, MyPlugin::new("cfg")); // custom constructor
+/// ```
+///
+/// The handler gets its own lazily created instance, independent of the
+/// [`register_plugin!`] one; everything expands inside a `#[cfg(target_arch = "wasm32")]`
+/// module, so the plugin crate still compiles natively.
+#[macro_export]
+macro_rules! register_archive_events_handler {
+    ($ty:ty) => {
+        $crate::register_archive_events_handler!($ty, <$ty as ::core::default::Default>::default());
+    };
+    ($ty:ty, $init:expr) => {
+        #[cfg(target_arch = "wasm32")]
+        mod __gameap_archive_events_handler_exports {
+            use super::*;
+
+            struct HandlerCell(::core::cell::UnsafeCell<::core::option::Option<$ty>>);
+            // SAFETY: wasm runs single-threaded and the host serializes plugin calls.
+            unsafe impl ::core::marker::Sync for HandlerCell {}
+
+            static HANDLER: HandlerCell =
+                HandlerCell(::core::cell::UnsafeCell::new(::core::option::Option::None));
+
+            fn with_handler<R>(f: impl ::core::ops::FnOnce(&mut $ty) -> R) -> R {
+                // SAFETY: single-threaded and non-reentrant — the host never calls into
+                // the plugin while a plugin call is in flight.
+                let slot = unsafe { &mut *HANDLER.0.get() };
+                let handler = slot.get_or_insert_with(|| {
+                    ::std::panic::set_hook(::std::boxed::Box::new(|info| {
+                        $crate::host::log::error(::std::format!("plugin panic: {info}"));
+                    }));
+                    $init
+                });
+                f(handler)
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn archive_events_handler_api_version() -> u64 {
+                1
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn archive_events_handler_handle_archive_progress(
+                ptr: u32,
+                size: u32,
+            ) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_handler(|h| $crate::ArchiveEventsHandler::handle_archive_progress(h, req))
+                })
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn archive_events_handler_handle_archive_completed(
+                ptr: u32,
+                size: u32,
+            ) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_handler(|h| $crate::ArchiveEventsHandler::handle_archive_completed(h, req))
+                })
+            }
+        }
+    };
+}

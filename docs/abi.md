@@ -96,6 +96,7 @@ signature `(ptr: u32, size: u32) -> u64`:
 | `gameap-crypto` | `random_uint64`, `random_string`, `argon2_hash`, `argon2_verify` |
 | `gameap-http` | `fetch` |
 | `gameap-storage` | `get`, `set`, `delete`, `list` |
+| `gameap-secrets` | `get`, `set`, `delete`, `list_keys` |
 | `gameap-servercontrol` | `start_server`, `stop_server`, `restart_server`, `update_server`, `install_server`, `reinstall_server` |
 | `gameap-servers` | `find_servers`, `get_server`, `save_server`, `delete_server` |
 | `gameap-users` | `find_users`, `get_user` |

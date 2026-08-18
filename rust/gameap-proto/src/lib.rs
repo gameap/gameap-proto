@@ -65,6 +65,9 @@ pub mod gameap {
             pub mod scheduler {
                 include!("gen/gameap/plugin/sdk/scheduler/gameap.plugin.sdk.scheduler.rs");
             }
+            pub mod secrets {
+                include!("gen/gameap/plugin/sdk/secrets/gameap.plugin.sdk.secrets.rs");
+            }
             pub mod servercontrol {
                 include!("gen/gameap/plugin/sdk/servercontrol/gameap.plugin.sdk.servercontrol.rs");
             }
