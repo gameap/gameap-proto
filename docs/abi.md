@@ -44,6 +44,22 @@ guest implements, `gameap.plugin.sdk.*` defines the host services the guest may 
 \* — the host tolerates the absence of `get_frontend_bundle` and `get_server_abilities`,
 but SDKs should export all of them.
 
+### Optional guest exports
+
+A plugin may export handlers for the callback services of the SDK modules it
+uses. The host detects support by the presence of the export and never delivers
+those events into a plugin without it, so a module that does not need them
+simply omits them.
+
+| Export | Signature | Purpose |
+|---|---|---|
+| `scheduled_task_handler_handle_scheduled_task` | `(u32, u32) -> u64` | `HandleScheduledTaskRequest -> HandleScheduledTaskResponse` (`gameap-scheduler`) |
+| `archive_events_handler_handle_archive_progress` | `(u32, u32) -> u64` | `HandleArchiveProgressRequest -> HandleArchiveProgressResponse` (`gameap-nodefs`) |
+| `archive_events_handler_handle_archive_completed` | `(u32, u32) -> u64` | `HandleArchiveCompletedRequest -> HandleArchiveCompletedResponse` (`gameap-nodefs`) |
+| `ssh_exec_events_handler_handle_exec_completed` | `(u32, u32) -> u64` | `HandleExecCompletedRequest -> HandleExecCompletedResponse` (`gameap-ssh`) |
+
+Each callback service also exports `<service>_api_version` returning `1`.
+
 ## Calling convention
 
 Every call passes one protobuf message in and one out.
@@ -100,13 +116,17 @@ signature `(ptr: u32, size: u32) -> u64`:
 | `gameap-servercontrol` | `start_server`, `stop_server`, `restart_server`, `update_server`, `install_server`, `reinstall_server` |
 | `gameap-servers` | `find_servers`, `get_server`, `save_server`, `delete_server` |
 | `gameap-users` | `find_users`, `get_user` |
-| `gameap-nodes` | `find_nodes`, `get_node` |
+| `gameap-nodes` | `find_nodes`, `get_node`, `update_node`, `delete_node`, `create_setup_key`, `get_setup_key`, `revoke_setup_key` |
 | `gameap-games` | `find_games`, `get_game` |
 | `gameap-gamemods` | `find_game_mods`, `get_game_mod` |
 | `gameap-daemontasks` | `find_daemon_tasks`, `create_daemon_task` |
 | `gameap-serversettings` | `find_server_settings`, `save_server_setting` |
 | `gameap-nodefs` | `read_dir`, `mk_dir`, `copy`, `move`, `download`, `upload`, `remove`, `get_file_info`, `chmod` |
 | `gameap-nodecmd` | `execute_command` |
+| `gameap-net` | `send`, `recv`, `close` |
+| `gameap-rbac` | see `proto/pkg/plugin/sdk/rbac` |
+| `gameap-scheduler` | `add_task`, `remove_task`, `list_tasks` |
+| `gameap-ssh` | `generate_key_pair`, `connect`, `disconnect`, `exec`, `start_exec`, `get_exec_operation`, `cancel_exec`, `write_file`, `read_file` |
 
 Request/response message types for each function are the RPCs of the corresponding
 `gameap.plugin.sdk.<name>` service in [`proto/pkg/plugin/sdk/`](../proto/pkg/plugin/sdk).

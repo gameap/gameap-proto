@@ -2,8 +2,8 @@
 // @generated from file pkg/plugin/sdk/nodes/nodes.proto (package gameap.plugin.sdk.nodes, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { Pagination, Sorting } from "../common/common_pb.js";
 import { file_pkg_plugin_sdk_common_common } from "../common/common_pb.js";
 import type { Node } from "../../../proto/node_pb.js";
@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file pkg/plugin/sdk/nodes/nodes.proto.
  */
 export const file_pkg_plugin_sdk_nodes_nodes: GenFile = /*@__PURE__*/
-  fileDesc("CiBwa2cvcGx1Z2luL3Nkay9ub2Rlcy9ub2Rlcy5wcm90bxIXZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMi2QEKEEZpbmROb2Rlc1JlcXVlc3QSOAoGZmlsdGVyGAEgASgLMiMuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuTm9kZUZpbHRlckgAiAEBEjIKB3NvcnRpbmcYAiADKAsyIS5nYW1lYXAucGx1Z2luLnNkay5jb21tb24uU29ydGluZxI9CgpwYWdpbmF0aW9uGAMgASgLMiQuZ2FtZWFwLnBsdWdpbi5zZGsuY29tbW9uLlBhZ2luYXRpb25IAYgBAUIJCgdfZmlsdGVyQg0KC19wYWdpbmF0aW9uIlMKCk5vZGVGaWx0ZXISCwoDaWRzGAEgAygEEhQKB2VuYWJsZWQYAiABKAhIAIgBARIPCgJvcxgDIAEoCUgBiAEBQgoKCF9lbmFibGVkQgUKA19vcyI/ChFGaW5kTm9kZXNSZXNwb25zZRIbCgVub2RlcxgBIAMoCzIMLmdhbWVhcC5Ob2RlEg0KBXRvdGFsGAIgASgFIhwKDkdldE5vZGVSZXF1ZXN0EgoKAmlkGAEgASgEIkoKD0dldE5vZGVSZXNwb25zZRIfCgRub2RlGAEgASgLMgwuZ2FtZWFwLk5vZGVIAIgBARINCgVmb3VuZBgCIAEoCEIHCgVfbm9kZTLQAQoMTm9kZXNTZXJ2aWNlEmIKCUZpbmROb2RlcxIpLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVzLkZpbmROb2Rlc1JlcXVlc3QaKi5nYW1lYXAucGx1Z2luLnNkay5ub2Rlcy5GaW5kTm9kZXNSZXNwb25zZRJcCgdHZXROb2RlEicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuR2V0Tm9kZVJlcXVlc3QaKC5nYW1lYXAucGx1Z2luLnNkay5ub2Rlcy5HZXROb2RlUmVzcG9uc2VCL1otZ2l0aHViLmNvbS9nYW1lYXAvZ2FtZWFwL3BrZy9wbHVnaW4vc2RrL25vZGVzYgZwcm90bzM", [file_pkg_plugin_sdk_common_common, file_pkg_proto_node]);
+  fileDesc("CiBwa2cvcGx1Z2luL3Nkay9ub2Rlcy9ub2Rlcy5wcm90bxIXZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMi2QEKEEZpbmROb2Rlc1JlcXVlc3QSOAoGZmlsdGVyGAEgASgLMiMuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuTm9kZUZpbHRlckgAiAEBEjIKB3NvcnRpbmcYAiADKAsyIS5nYW1lYXAucGx1Z2luLnNkay5jb21tb24uU29ydGluZxI9CgpwYWdpbmF0aW9uGAMgASgLMiQuZ2FtZWFwLnBsdWdpbi5zZGsuY29tbW9uLlBhZ2luYXRpb25IAYgBAUIJCgdfZmlsdGVyQg0KC19wYWdpbmF0aW9uIlMKCk5vZGVGaWx0ZXISCwoDaWRzGAEgAygEEhQKB2VuYWJsZWQYAiABKAhIAIgBARIPCgJvcxgDIAEoCUgBiAEBQgoKCF9lbmFibGVkQgUKA19vcyI/ChFGaW5kTm9kZXNSZXNwb25zZRIbCgVub2RlcxgBIAMoCzIMLmdhbWVhcC5Ob2RlEg0KBXRvdGFsGAIgASgFIhwKDkdldE5vZGVSZXF1ZXN0EgoKAmlkGAEgASgEIkoKD0dldE5vZGVSZXNwb25zZRIfCgRub2RlGAEgASgLMgwuZ2FtZWFwLk5vZGVIAIgBARINCgVmb3VuZBgCIAEoCEIHCgVfbm9kZSKhAwoRVXBkYXRlTm9kZVJlcXVlc3QSCgoCaWQYASABKAQSFAoHZW5hYmxlZBgCIAEoCEgAiAEBEhEKBG5hbWUYAyABKAlIAYgBARIVCghsb2NhdGlvbhgEIAEoCUgCiAEBEhUKCHByb3ZpZGVyGAUgASgJSAOIAQESFgoJd29ya19wYXRoGAYgASgJSASIAQESGgoNc3RlYW1jbWRfcGF0aBgHIAEoCUgFiAEBEgsKA2lwcxgIIAMoCRJKCghtZXRhZGF0YRgJIAMoCzI4LmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVzLlVwZGF0ZU5vZGVSZXF1ZXN0Lk1ldGFkYXRhRW50cnkSHAoUcmVtb3ZlX21ldGFkYXRhX2tleXMYCiADKAkaLwoNTWV0YWRhdGFFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgoKCF9lbmFibGVkQgcKBV9uYW1lQgsKCV9sb2NhdGlvbkILCglfcHJvdmlkZXJCDAoKX3dvcmtfcGF0aEIQCg5fc3RlYW1jbWRfcGF0aCJtChJVcGRhdGVOb2RlUmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBEh8KBG5vZGUYAyABKAsyDC5nYW1lYXAuTm9kZUgBiAEBQggKBl9lcnJvckIHCgVfbm9kZSIfChFEZWxldGVOb2RlUmVxdWVzdBIKCgJpZBgBIAEoBCJDChJEZWxldGVOb2RlUmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciLeAgoLTm9kZVByZXNldHMSFAoHZW5hYmxlZBgBIAEoCEgAiAEBEhEKBG5hbWUYAiABKAlIAYgBARIVCghsb2NhdGlvbhgDIAEoCUgCiAEBEhUKCHByb3ZpZGVyGAQgASgJSAOIAQESFgoJd29ya19wYXRoGAUgASgJSASIAQESGgoNc3RlYW1jbWRfcGF0aBgGIAEoCUgFiAEBEkQKCG1ldGFkYXRhGAcgAygLMjIuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuTm9kZVByZXNldHMuTWV0YWRhdGFFbnRyeRovCg1NZXRhZGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX2VuYWJsZWRCBwoFX25hbWVCCwoJX2xvY2F0aW9uQgsKCV9wcm92aWRlckIMCgpfd29ya19wYXRoQhAKDl9zdGVhbWNtZF9wYXRoImYKFEluc3RhbGxTY3JpcHRPcHRpb25zEhMKBmNvbmZpZxgBIAEoCUgAiAEBEg4KBmdpdGh1YhgCIAEoCBITCgZicmFuY2gYAyABKAlIAYgBAUIJCgdfY29uZmlnQgkKB19icmFuY2giqwIKFUNyZWF0ZVNldHVwS2V5UmVxdWVzdBI6CgdwcmVzZXRzGAEgASgLMiQuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuTm9kZVByZXNldHNIAIgBARITCgt0dGxfc2Vjb25kcxgCIAEoDRIZCgxjb25uZWN0X2hvc3QYAyABKAlIAYgBARIZCgxjb25uZWN0X3BvcnQYBCABKA1IAogBARJKCg5pbnN0YWxsX3NjcmlwdBgFIAEoCzItLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVzLkluc3RhbGxTY3JpcHRPcHRpb25zSAOIAQFCCgoIX3ByZXNldHNCDwoNX2Nvbm5lY3RfaG9zdEIPCg1fY29ubmVjdF9wb3J0QhEKD19pbnN0YWxsX3NjcmlwdCLZAQoWQ3JlYXRlU2V0dXBLZXlSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQESEQoJc2V0dXBfa2V5GAMgASgJEhEKCXRpY2tldF9pZBgEIAEoCRITCgtjb25uZWN0X3VybBgFIAEoCRIWCg5pbnN0YWxsX3NjcmlwdBgGIAEoCRIXCg9pbnN0YWxsX2NvbW1hbmQYByABKAkSEgoKZXhwaXJlc19hdBgIIAEoAxIQCgh3YXJuaW5ncxgJIAMoCUIICgZfZXJyb3IiJwoSR2V0U2V0dXBLZXlSZXF1ZXN0EhEKCXRpY2tldF9pZBgBIAEoCSLXAQoTR2V0U2V0dXBLZXlSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQESDQoFZm91bmQYAyABKAgSNwoGc3RhdHVzGAQgASgOMicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuU2V0dXBLZXlTdGF0dXMSFAoHbm9kZV9pZBgFIAEoBEgBiAEBEhIKCmV4cGlyZXNfYXQYBiABKAMSEwoLZW5yb2xsZWRfYXQYByABKANCCAoGX2Vycm9yQgoKCF9ub2RlX2lkIioKFVJldm9rZVNldHVwS2V5UmVxdWVzdBIRCgl0aWNrZXRfaWQYASABKAkiRwoWUmV2b2tlU2V0dXBLZXlSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQFCCAoGX2Vycm9yKm8KDlNldHVwS2V5U3RhdHVzEiAKHFNFVFVQX0tFWV9TVEFUVVNfVU5TUEVDSUZJRUQQABIcChhTRVRVUF9LRVlfU1RBVFVTX1BFTkRJTkcQARIdChlTRVRVUF9LRVlfU1RBVFVTX0VOUk9MTEVEEAIy7gUKDE5vZGVzU2VydmljZRJiCglGaW5kTm9kZXMSKS5nYW1lYXAucGx1Z2luLnNkay5ub2Rlcy5GaW5kTm9kZXNSZXF1ZXN0GiouZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuRmluZE5vZGVzUmVzcG9uc2USXAoHR2V0Tm9kZRInLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVzLkdldE5vZGVSZXF1ZXN0GiguZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuR2V0Tm9kZVJlc3BvbnNlEmUKClVwZGF0ZU5vZGUSKi5nYW1lYXAucGx1Z2luLnNkay5ub2Rlcy5VcGRhdGVOb2RlUmVxdWVzdBorLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVzLlVwZGF0ZU5vZGVSZXNwb25zZRJlCgpEZWxldGVOb2RlEiouZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuRGVsZXRlTm9kZVJlcXVlc3QaKy5nYW1lYXAucGx1Z2luLnNkay5ub2Rlcy5EZWxldGVOb2RlUmVzcG9uc2UScQoOQ3JlYXRlU2V0dXBLZXkSLi5nYW1lYXAucGx1Z2luLnNkay5ub2Rlcy5DcmVhdGVTZXR1cEtleVJlcXVlc3QaLy5nYW1lYXAucGx1Z2luLnNkay5ub2Rlcy5DcmVhdGVTZXR1cEtleVJlc3BvbnNlEmgKC0dldFNldHVwS2V5EisuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuR2V0U2V0dXBLZXlSZXF1ZXN0GiwuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZXMuR2V0U2V0dXBLZXlSZXNwb25zZRJxCg5SZXZva2VTZXR1cEtleRIuLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVzLlJldm9rZVNldHVwS2V5UmVxdWVzdBovLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVzLlJldm9rZVNldHVwS2V5UmVzcG9uc2VCL1otZ2l0aHViLmNvbS9nYW1lYXAvZ2FtZWFwL3BrZy9wbHVnaW4vc2RrL25vZGVzYgZwcm90bzM", [file_pkg_plugin_sdk_common_common, file_pkg_proto_node]);
 
 /**
  * @generated from message gameap.plugin.sdk.nodes.FindNodesRequest
@@ -58,6 +58,9 @@ export type NodeFilter = Message<"gameap.plugin.sdk.nodes.NodeFilter"> & {
   enabled?: boolean | undefined;
 
   /**
+   * os is normalized the way the panel normalizes it elsewhere, so "ubuntu"
+   * and "debian" both select linux nodes.
+   *
    * @generated from field: optional string os = 3;
    */
   os?: string | undefined;
@@ -132,7 +135,474 @@ export const GetNodeResponseSchema: GenMessage<GetNodeResponse> = /*@__PURE__*/
   messageDesc(file_pkg_plugin_sdk_nodes_nodes, 4);
 
 /**
- * NodesService provides node repository access to plugins
+ * @generated from message gameap.plugin.sdk.nodes.UpdateNodeRequest
+ */
+export type UpdateNodeRequest = Message<"gameap.plugin.sdk.nodes.UpdateNodeRequest"> & {
+  /**
+   * @generated from field: uint64 id = 1;
+   */
+  id: bigint;
+
+  /**
+   * @generated from field: optional bool enabled = 2;
+   */
+  enabled?: boolean | undefined;
+
+  /**
+   * @generated from field: optional string name = 3;
+   */
+  name?: string | undefined;
+
+  /**
+   * @generated from field: optional string location = 4;
+   */
+  location?: string | undefined;
+
+  /**
+   * An empty provider clears the field.
+   *
+   * @generated from field: optional string provider = 5;
+   */
+  provider?: string | undefined;
+
+  /**
+   * @generated from field: optional string work_path = 6;
+   */
+  workPath?: string | undefined;
+
+  /**
+   * @generated from field: optional string steamcmd_path = 7;
+   */
+  steamcmdPath?: string | undefined;
+
+  /**
+   * ips replaces the stored address list when non-empty.
+   *
+   * @generated from field: repeated string ips = 8;
+   */
+  ips: string[];
+
+  /**
+   * metadata is merged into the stored bag: listed keys are overwritten,
+   * unlisted ones survive. The bag is shared with the admin UI and other
+   * plugins, so there is no wholesale replace.
+   *
+   * @generated from field: map<string, string> metadata = 9;
+   */
+  metadata: { [key: string]: string };
+
+  /**
+   * remove_metadata_keys is applied after the merge.
+   *
+   * @generated from field: repeated string remove_metadata_keys = 10;
+   */
+  removeMetadataKeys: string[];
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.UpdateNodeRequest.
+ * Use `create(UpdateNodeRequestSchema)` to create a new message.
+ */
+export const UpdateNodeRequestSchema: GenMessage<UpdateNodeRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 5);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.UpdateNodeResponse
+ */
+export type UpdateNodeResponse = Message<"gameap.plugin.sdk.nodes.UpdateNodeResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+
+  /**
+   * @generated from field: optional gameap.Node node = 3;
+   */
+  node?: Node | undefined;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.UpdateNodeResponse.
+ * Use `create(UpdateNodeResponseSchema)` to create a new message.
+ */
+export const UpdateNodeResponseSchema: GenMessage<UpdateNodeResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 6);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.DeleteNodeRequest
+ */
+export type DeleteNodeRequest = Message<"gameap.plugin.sdk.nodes.DeleteNodeRequest"> & {
+  /**
+   * @generated from field: uint64 id = 1;
+   */
+  id: bigint;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.DeleteNodeRequest.
+ * Use `create(DeleteNodeRequestSchema)` to create a new message.
+ */
+export const DeleteNodeRequestSchema: GenMessage<DeleteNodeRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 7);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.DeleteNodeResponse
+ */
+export type DeleteNodeResponse = Message<"gameap.plugin.sdk.nodes.DeleteNodeResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.DeleteNodeResponse.
+ * Use `create(DeleteNodeResponseSchema)` to create a new message.
+ */
+export const DeleteNodeResponseSchema: GenMessage<DeleteNodeResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 8);
+
+/**
+ * NodePresets are applied to the node created when a daemon enrolls with the
+ * setup key; unset fields keep the enrollment defaults.
+ *
+ * @generated from message gameap.plugin.sdk.nodes.NodePresets
+ */
+export type NodePresets = Message<"gameap.plugin.sdk.nodes.NodePresets"> & {
+  /**
+   * @generated from field: optional bool enabled = 1;
+   */
+  enabled?: boolean | undefined;
+
+  /**
+   * @generated from field: optional string name = 2;
+   */
+  name?: string | undefined;
+
+  /**
+   * @generated from field: optional string location = 3;
+   */
+  location?: string | undefined;
+
+  /**
+   * @generated from field: optional string provider = 4;
+   */
+  provider?: string | undefined;
+
+  /**
+   * @generated from field: optional string work_path = 5;
+   */
+  workPath?: string | undefined;
+
+  /**
+   * @generated from field: optional string steamcmd_path = 6;
+   */
+  steamcmdPath?: string | undefined;
+
+  /**
+   * @generated from field: map<string, string> metadata = 7;
+   */
+  metadata: { [key: string]: string };
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.NodePresets.
+ * Use `create(NodePresetsSchema)` to create a new message.
+ */
+export const NodePresetsSchema: GenMessage<NodePresets> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 9);
+
+/**
+ * InstallScriptOptions tune the generated install script the same way the
+ * admin-facing setup endpoint does.
+ *
+ * @generated from message gameap.plugin.sdk.nodes.InstallScriptOptions
+ */
+export type InstallScriptOptions = Message<"gameap.plugin.sdk.nodes.InstallScriptOptions"> & {
+  /**
+   * @generated from field: optional string config = 1;
+   */
+  config?: string | undefined;
+
+  /**
+   * @generated from field: bool github = 2;
+   */
+  github: boolean;
+
+  /**
+   * @generated from field: optional string branch = 3;
+   */
+  branch?: string | undefined;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.InstallScriptOptions.
+ * Use `create(InstallScriptOptionsSchema)` to create a new message.
+ */
+export const InstallScriptOptionsSchema: GenMessage<InstallScriptOptions> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 10);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.CreateSetupKeyRequest
+ */
+export type CreateSetupKeyRequest = Message<"gameap.plugin.sdk.nodes.CreateSetupKeyRequest"> & {
+  /**
+   * @generated from field: optional gameap.plugin.sdk.nodes.NodePresets presets = 1;
+   */
+  presets?: NodePresets | undefined;
+
+  /**
+   * 0 selects the panel default (1 hour); the panel caps the value.
+   *
+   * @generated from field: uint32 ttl_seconds = 2;
+   */
+  ttlSeconds: number;
+
+  /**
+   * connect_host is used only when the panel has no GRPC_EXTERNAL_HOST
+   * configured; without either, the call fails rather than emitting a script
+   * the machine cannot use.
+   *
+   * @generated from field: optional string connect_host = 3;
+   */
+  connectHost?: string | undefined;
+
+  /**
+   * @generated from field: optional uint32 connect_port = 4;
+   */
+  connectPort?: number | undefined;
+
+  /**
+   * @generated from field: optional gameap.plugin.sdk.nodes.InstallScriptOptions install_script = 5;
+   */
+  installScript?: InstallScriptOptions | undefined;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.CreateSetupKeyRequest.
+ * Use `create(CreateSetupKeyRequestSchema)` to create a new message.
+ */
+export const CreateSetupKeyRequestSchema: GenMessage<CreateSetupKeyRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 11);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.CreateSetupKeyResponse
+ */
+export type CreateSetupKeyResponse = Message<"gameap.plugin.sdk.nodes.CreateSetupKeyResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+
+  /**
+   * setup_key is returned once; the panel keeps only its hash.
+   *
+   * @generated from field: string setup_key = 3;
+   */
+  setupKey: string;
+
+  /**
+   * ticket_id identifies the key in GetSetupKey/RevokeSetupKey and is not a
+   * secret.
+   *
+   * @generated from field: string ticket_id = 4;
+   */
+  ticketId: string;
+
+  /**
+   * @generated from field: string connect_url = 5;
+   */
+  connectUrl: string;
+
+  /**
+   * install_script is the same script the admin setup link serves; pipe it
+   * into a root shell on the target, e.g. `bash -s`.
+   *
+   * @generated from field: string install_script = 6;
+   */
+  installScript: string;
+
+  /**
+   * @generated from field: string install_command = 7;
+   */
+  installCommand: string;
+
+  /**
+   * Unix seconds.
+   *
+   * @generated from field: int64 expires_at = 8;
+   */
+  expiresAt: bigint;
+
+  /**
+   * @generated from field: repeated string warnings = 9;
+   */
+  warnings: string[];
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.CreateSetupKeyResponse.
+ * Use `create(CreateSetupKeyResponseSchema)` to create a new message.
+ */
+export const CreateSetupKeyResponseSchema: GenMessage<CreateSetupKeyResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 12);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.GetSetupKeyRequest
+ */
+export type GetSetupKeyRequest = Message<"gameap.plugin.sdk.nodes.GetSetupKeyRequest"> & {
+  /**
+   * @generated from field: string ticket_id = 1;
+   */
+  ticketId: string;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.GetSetupKeyRequest.
+ * Use `create(GetSetupKeyRequestSchema)` to create a new message.
+ */
+export const GetSetupKeyRequestSchema: GenMessage<GetSetupKeyRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 13);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.GetSetupKeyResponse
+ */
+export type GetSetupKeyResponse = Message<"gameap.plugin.sdk.nodes.GetSetupKeyResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+
+  /**
+   * found = false: unknown here — never issued by this plugin, or expired.
+   *
+   * @generated from field: bool found = 3;
+   */
+  found: boolean;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodes.SetupKeyStatus status = 4;
+   */
+  status: SetupKeyStatus;
+
+  /**
+   * @generated from field: optional uint64 node_id = 5;
+   */
+  nodeId?: bigint | undefined;
+
+  /**
+   * @generated from field: int64 expires_at = 6;
+   */
+  expiresAt: bigint;
+
+  /**
+   * @generated from field: int64 enrolled_at = 7;
+   */
+  enrolledAt: bigint;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.GetSetupKeyResponse.
+ * Use `create(GetSetupKeyResponseSchema)` to create a new message.
+ */
+export const GetSetupKeyResponseSchema: GenMessage<GetSetupKeyResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 14);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.RevokeSetupKeyRequest
+ */
+export type RevokeSetupKeyRequest = Message<"gameap.plugin.sdk.nodes.RevokeSetupKeyRequest"> & {
+  /**
+   * @generated from field: string ticket_id = 1;
+   */
+  ticketId: string;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.RevokeSetupKeyRequest.
+ * Use `create(RevokeSetupKeyRequestSchema)` to create a new message.
+ */
+export const RevokeSetupKeyRequestSchema: GenMessage<RevokeSetupKeyRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 15);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodes.RevokeSetupKeyResponse
+ */
+export type RevokeSetupKeyResponse = Message<"gameap.plugin.sdk.nodes.RevokeSetupKeyResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodes.RevokeSetupKeyResponse.
+ * Use `create(RevokeSetupKeyResponseSchema)` to create a new message.
+ */
+export const RevokeSetupKeyResponseSchema: GenMessage<RevokeSetupKeyResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodes_nodes, 16);
+
+/**
+ * @generated from enum gameap.plugin.sdk.nodes.SetupKeyStatus
+ */
+export enum SetupKeyStatus {
+  /**
+   * @generated from enum value: SETUP_KEY_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: SETUP_KEY_STATUS_PENDING = 1;
+   */
+  PENDING = 1,
+
+  /**
+   * @generated from enum value: SETUP_KEY_STATUS_ENROLLED = 2;
+   */
+  ENROLLED = 2,
+}
+
+/**
+ * Describes the enum gameap.plugin.sdk.nodes.SetupKeyStatus.
+ */
+export const SetupKeyStatusSchema: GenEnum<SetupKeyStatus> = /*@__PURE__*/
+  enumDesc(file_pkg_plugin_sdk_nodes_nodes, 0);
+
+/**
+ * NodesService provides node repository access to plugins.
+ *
+ * Reads are open to every plugin. The mutating calls (UpdateNode, DeleteNode
+ * and the setup-key family) require the manage_nodes permission; without it
+ * they answer success = false and name the missing grant in "error".
+ *
+ * Daemon credentials, certificates, the daemon address and the management
+ * scripts are deliberately not writable here: a plugin may relabel a node and
+ * retire it, not take over how the panel talks to its daemon.
  * go:plugin type=host module=gameap-nodes
  *
  * @generated from service gameap.plugin.sdk.nodes.NodesService
@@ -153,6 +623,61 @@ export const NodesService: GenService<{
     methodKind: "unary";
     input: typeof GetNodeRequestSchema;
     output: typeof GetNodeResponseSchema;
+  },
+  /**
+   * @generated from rpc gameap.plugin.sdk.nodes.NodesService.UpdateNode
+   */
+  updateNode: {
+    methodKind: "unary";
+    input: typeof UpdateNodeRequestSchema;
+    output: typeof UpdateNodeResponseSchema;
+  },
+  /**
+   * DeleteNode is a soft delete; it is refused while game servers are still
+   * assigned to the node.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodes.NodesService.DeleteNode
+   */
+  deleteNode: {
+    methodKind: "unary";
+    input: typeof DeleteNodeRequestSchema;
+    output: typeof DeleteNodeResponseSchema;
+  },
+  /**
+   * CreateSetupKey mints a single-use daemon enrollment key together with the
+   * install script to run on the target machine. The presets are applied to
+   * the node the panel creates when a daemon enrolls with this key, which is
+   * how a plugin correlates the machine it provisioned with the node record
+   * that appears.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodes.NodesService.CreateSetupKey
+   */
+  createSetupKey: {
+    methodKind: "unary";
+    input: typeof CreateSetupKeyRequestSchema;
+    output: typeof CreateSetupKeyResponseSchema;
+  },
+  /**
+   * GetSetupKey reports whether a key this plugin issued is still pending or
+   * has been used, and which node it produced. Keys issued by anyone else —
+   * including the panel's own admin setup key — answer found = false.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodes.NodesService.GetSetupKey
+   */
+  getSetupKey: {
+    methodKind: "unary";
+    input: typeof GetSetupKeyRequestSchema;
+    output: typeof GetSetupKeyResponseSchema;
+  },
+  /**
+   * RevokeSetupKey invalidates a pending key of this plugin.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodes.NodesService.RevokeSetupKey
+   */
+  revokeSetupKey: {
+    methodKind: "unary";
+    input: typeof RevokeSetupKeyRequestSchema;
+    output: typeof RevokeSetupKeyResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_pkg_plugin_sdk_nodes_nodes, 0);

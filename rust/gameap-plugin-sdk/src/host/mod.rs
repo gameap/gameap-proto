@@ -22,5 +22,6 @@ pub mod secrets;
 pub mod servercontrol;
 pub mod servers;
 pub mod serversettings;
+pub mod ssh;
 pub mod storage;
 pub mod users;

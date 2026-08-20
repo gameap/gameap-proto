@@ -355,3 +355,70 @@ macro_rules! register_archive_events_handler {
         }
     };
 }
+
+/// Implements the wasm exports for an [`SSHExecEventsHandler`](crate::SSHExecEventsHandler)
+/// and emits its entry points: `ssh_exec_events_handler_api_version` and
+/// `ssh_exec_events_handler_handle_exec_completed`.
+///
+/// The panel decides whether a plugin receives ssh command completions by the
+/// presence of the handler export, so invoke this macro only from plugins that
+/// start commands they want to be told about.
+///
+/// ```ignore
+/// register_ssh_exec_events_handler!(MyPlugin);                       // MyPlugin: Default
+/// register_ssh_exec_events_handler!(MyPlugin, MyPlugin::new("cfg")); // custom constructor
+/// ```
+///
+/// The handler gets its own lazily created instance, independent of the
+/// [`register_plugin!`] one; everything expands inside a `#[cfg(target_arch = "wasm32")]`
+/// module, so the plugin crate still compiles natively.
+#[macro_export]
+macro_rules! register_ssh_exec_events_handler {
+    ($ty:ty) => {
+        $crate::register_ssh_exec_events_handler!(
+            $ty,
+            <$ty as ::core::default::Default>::default()
+        );
+    };
+    ($ty:ty, $init:expr) => {
+        #[cfg(target_arch = "wasm32")]
+        mod __gameap_ssh_exec_events_handler_exports {
+            use super::*;
+
+            struct HandlerCell(::core::cell::UnsafeCell<::core::option::Option<$ty>>);
+            // SAFETY: wasm runs single-threaded and the host serializes plugin calls.
+            unsafe impl ::core::marker::Sync for HandlerCell {}
+
+            static HANDLER: HandlerCell =
+                HandlerCell(::core::cell::UnsafeCell::new(::core::option::Option::None));
+
+            fn with_handler<R>(f: impl ::core::ops::FnOnce(&mut $ty) -> R) -> R {
+                // SAFETY: single-threaded and non-reentrant — the host never calls into
+                // the plugin while a plugin call is in flight.
+                let slot = unsafe { &mut *HANDLER.0.get() };
+                let handler = slot.get_or_insert_with(|| {
+                    ::std::panic::set_hook(::std::boxed::Box::new(|info| {
+                        $crate::host::log::error(::std::format!("plugin panic: {info}"));
+                    }));
+                    $init
+                });
+                f(handler)
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn ssh_exec_events_handler_api_version() -> u64 {
+                1
+            }
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn ssh_exec_events_handler_handle_exec_completed(
+                ptr: u32,
+                size: u32,
+            ) -> u64 {
+                $crate::abi::guest_call(ptr, size, |req| {
+                    with_handler(|h| $crate::SSHExecEventsHandler::handle_exec_completed(h, req))
+                })
+            }
+        }
+    };
+}

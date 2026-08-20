@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file pkg/proto/node.proto.
  */
 export const file_pkg_proto_node: GenFile = /*@__PURE__*/
-  fileDesc("ChRwa2cvcHJvdG8vbm9kZS5wcm90bxIGZ2FtZWFwIo8CCgROb2RlEgoKAmlkGAEgASgEEg8KB2VuYWJsZWQYAiABKAgSDAoEbmFtZRgDIAEoCRIKCgJvcxgEIAEoCRIQCghsb2NhdGlvbhgFIAEoCRIVCghwcm92aWRlchgGIAEoCUgAiAEBEgsKA2lwcxgHIAMoCRIRCgl3b3JrX3BhdGgYCCABKAkSFAoMZ2RhZW1vbl9ob3N0GAkgASgJEhQKDGdkYWVtb25fcG9ydBgKIAEoBRIXCgpjcmVhdGVkX2F0GAsgASgDSAGIAQESFwoKdXBkYXRlZF9hdBgMIAEoA0gCiAEBQgsKCV9wcm92aWRlckINCgtfY3JlYXRlZF9hdEINCgtfdXBkYXRlZF9hdEIkWiJnaXRodWIuY29tL2dhbWVhcC9nYW1lYXAvcGtnL3Byb3RvYgZwcm90bzM");
+  fileDesc("ChRwa2cvcHJvdG8vbm9kZS5wcm90bxIGZ2FtZWFwIu4CCgROb2RlEgoKAmlkGAEgASgEEg8KB2VuYWJsZWQYAiABKAgSDAoEbmFtZRgDIAEoCRIKCgJvcxgEIAEoCRIQCghsb2NhdGlvbhgFIAEoCRIVCghwcm92aWRlchgGIAEoCUgAiAEBEgsKA2lwcxgHIAMoCRIRCgl3b3JrX3BhdGgYCCABKAkSFAoMZ2RhZW1vbl9ob3N0GAkgASgJEhQKDGdkYWVtb25fcG9ydBgKIAEoBRIXCgpjcmVhdGVkX2F0GAsgASgDSAGIAQESFwoKdXBkYXRlZF9hdBgMIAEoA0gCiAEBEiwKCG1ldGFkYXRhGA0gAygLMhouZ2FtZWFwLk5vZGUuTWV0YWRhdGFFbnRyeRovCg1NZXRhZGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCwoJX3Byb3ZpZGVyQg0KC19jcmVhdGVkX2F0Qg0KC191cGRhdGVkX2F0QiRaImdpdGh1Yi5jb20vZ2FtZWFwL2dhbWVhcC9wa2cvcHJvdG9iBnByb3RvMw");
 
 /**
  * @generated from message gameap.Node
@@ -67,6 +67,8 @@ export type Node = Message<"gameap.Node"> & {
   gdaemonPort: number;
 
   /**
+   * Unix seconds.
+   *
    * @generated from field: optional int64 created_at = 11;
    */
   createdAt?: bigint | undefined;
@@ -75,6 +77,15 @@ export type Node = Message<"gameap.Node"> & {
    * @generated from field: optional int64 updated_at = 12;
    */
   updatedAt?: bigint | undefined;
+
+  /**
+   * Free-form node tags. Values are always strings here: the panel stores the
+   * bag as arbitrary JSON, and non-string entries written through the HTTP API
+   * are rendered (numbers and booleans via strconv, anything else as JSON).
+   *
+   * @generated from field: map<string, string> metadata = 13;
+   */
+  metadata: { [key: string]: string };
 };
 
 /**

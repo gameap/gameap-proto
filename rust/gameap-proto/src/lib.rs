@@ -79,6 +79,9 @@ pub mod gameap {
                     "gen/gameap/plugin/sdk/serversettings/gameap.plugin.sdk.serversettings.rs"
                 );
             }
+            pub mod ssh {
+                include!("gen/gameap/plugin/sdk/ssh/gameap.plugin.sdk.ssh.rs");
+            }
             pub mod storage {
                 include!("gen/gameap/plugin/sdk/storage/gameap.plugin.sdk.storage.rs");
             }

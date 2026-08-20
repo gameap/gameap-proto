@@ -49,9 +49,11 @@ mod macros;
 mod plugin;
 mod protocol;
 mod scheduler;
+mod ssh_events;
 
 pub use archive_events::ArchiveEventsHandler;
 pub use error::{HostError, PluginError};
 pub use plugin::{Plugin, ok_result};
 pub use protocol::ProtocolService;
 pub use scheduler::ScheduledTaskHandler;
+pub use ssh_events::SSHExecEventsHandler;
