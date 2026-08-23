@@ -113,6 +113,7 @@ signature `(ptr: u32, size: u32) -> u64`:
 | `gameap-http` | `fetch` |
 | `gameap-storage` | `get`, `set`, `delete`, `list` |
 | `gameap-secrets` | `get`, `set`, `delete`, `list_keys` |
+| `gameap-host` | `get_grants`, `get_config`, `get_host_info`, `report_status` (open to every plugin; panels newer than 4.4.2) |
 | `gameap-servercontrol` | `start_server`, `stop_server`, `restart_server`, `update_server`, `install_server`, `reinstall_server` |
 | `gameap-servers` | `find_servers`, `get_server`, `save_server`, `delete_server` |
 | `gameap-users` | `find_users`, `get_user` |
@@ -137,5 +138,20 @@ Request/response message types for each function are the RPCs of the correspondi
    `plugin_service_api_version`; a value other than `1` rejects the plugin.
 2. `get_info` → `initialize` → `get_subscribed_events` / `get_http_routes` /
    `get_server_abilities` / `get_frontend_bundle` as needed.
+   `PluginInfo.config_schema` (panels newer than 4.4.2) declares the keys of
+   `InitializeRequest.config`: the panel validates what operators save, renders a
+   form for it and overlays the schema defaults on the map `initialize` receives
+   (every value arrives as a string; `format: "secret"` values are stored encrypted
+   and decrypted here). Older panels ignore the field and pass only the stored
+   keys, so a plugin must still fall back to its defaults itself.
 3. `handle_event` for each subscribed event; `handle_http_request` for plugin routes.
+   `Event.context.plugin_id` names the receiving plugin. Event values 130 and above
+   (`SERVER_SETTINGS_CHANGED`, `USER_*`, `DAEMON_TASK_STARTED`, `NODE_*`,
+   `PLUGIN_*`; payloads `user_event`, `node_event`, `server_settings_event`,
+   `plugin_event`) exist on panels newer than 4.4.2 only — an older panel ignores
+   unknown subscriptions and never raises them. `USER_PRE_DELETE` and
+   `NODE_PRE_DELETE` are cancellable like the `SERVER_PRE_*` events.
+   A response with `HTTPResponse.file` set (panels newer than 4.4.2; requires the
+   plugin's `files` grant) makes the panel stream that node file to the client
+   instead of `body`; older panels ignore the field and send an empty body.
 4. `shutdown` on unload.

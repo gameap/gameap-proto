@@ -10,6 +10,7 @@ pub mod crypto;
 pub mod daemontasks;
 pub mod gamemods;
 pub mod games;
+pub mod host;
 pub mod http;
 pub mod log;
 pub mod net;

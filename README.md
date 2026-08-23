@@ -90,6 +90,13 @@ services (logging, cache, storage, HTTP, server control, …) are available as t
 functions under `gameap_plugin_sdk::host::*`; see the
 [example plugin](rust/examples/server-logger/src/lib.rs).
 
+A plugin may declare `PluginInfo.config_schema` (a JSON Schema subset) so the panel
+renders a configuration form and validates what operators save; the effective values
+reach `initialize` as `InitializeRequest.config` and can be re-read at any time with
+`host::host::get_config`. `host::host::get_grants`, `get_host_info` and
+`report_status` (self-reported health shown in the admin UI) live in the same module;
+see [`docs/abi.md`](docs/abi.md) for what older panels do with each of these.
+
 Naming notes for prost-generated types: `HTTP` prefixes become `Http*`
 (`HttpRequest`), reserved field names get raw identifiers (`event.r#type`), and enum
 variants drop their prefix (`EVENT_TYPE_SERVER_POST_START` →
@@ -119,6 +126,13 @@ const server = Protobuf.decode<Server>(bytes, Server.decode);
 Note: as-proto ignores `optional` field presence and has no special well-known-type
 support (Timestamp/Duration/Any are generated as plain messages, wire-compatible).
 Prefer it for event/read paths rather than presence-sensitive writes.
+
+Message fields are only ever added (never renumbered), so a plugin built
+against an older proto keeps working. The reverse is a compile-time matter:
+Rust code that builds a message with an exhaustive struct literal (for
+example `pb::HttpResponse { status_code, headers, body }`) stops compiling when
+the SDK gains a field such as `HttpResponse.file` — write `..Default::default()`
+as the SDK and the examples do, and the upgrade is a no-op.
 
 ## Development
 

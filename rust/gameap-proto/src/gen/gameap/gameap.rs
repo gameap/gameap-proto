@@ -172,6 +172,50 @@ pub struct PersonalAccessToken {
     #[prost(int64, optional, tag="7")]
     pub created_at: ::core::option::Option<i64>,
 }
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct Node {
+    #[prost(uint64, tag="1")]
+    pub id: u64,
+    #[prost(bool, tag="2")]
+    pub enabled: bool,
+    #[prost(string, tag="3")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="4")]
+    pub os: ::prost::alloc::string::String,
+    #[prost(string, tag="5")]
+    pub location: ::prost::alloc::string::String,
+    #[prost(string, optional, tag="6")]
+    pub provider: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, repeated, tag="7")]
+    pub ips: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(string, tag="8")]
+    pub work_path: ::prost::alloc::string::String,
+    #[prost(string, tag="9")]
+    pub gdaemon_host: ::prost::alloc::string::String,
+    #[prost(int32, tag="10")]
+    pub gdaemon_port: i32,
+    /// Unix seconds.
+    #[prost(int64, optional, tag="11")]
+    pub created_at: ::core::option::Option<i64>,
+    #[prost(int64, optional, tag="12")]
+    pub updated_at: ::core::option::Option<i64>,
+    /// Free-form node tags. Values are always strings here: the panel stores the
+    /// bag as arbitrary JSON, and non-string entries written through the HTTP API
+    /// are rendered (numbers and booleans via strconv, anything else as JSON).
+    #[prost(map="string, string", tag="13")]
+    pub metadata: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ServerSetting {
+    #[prost(uint64, tag="1")]
+    pub id: u64,
+    #[prost(uint64, tag="2")]
+    pub server_id: u64,
+    #[prost(string, tag="3")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="4")]
+    pub value: ::prost::alloc::string::String,
+}
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DaemonTask {
     #[prost(uint64, tag="1")]
@@ -369,50 +413,6 @@ pub struct Game {
     pub local_repository_windows: ::core::option::Option<::prost::alloc::string::String>,
     #[prost(map="string, message", tag="13")]
     pub metadata: ::std::collections::HashMap<::prost::alloc::string::String, ::prost_types::Any>,
-}
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct Node {
-    #[prost(uint64, tag="1")]
-    pub id: u64,
-    #[prost(bool, tag="2")]
-    pub enabled: bool,
-    #[prost(string, tag="3")]
-    pub name: ::prost::alloc::string::String,
-    #[prost(string, tag="4")]
-    pub os: ::prost::alloc::string::String,
-    #[prost(string, tag="5")]
-    pub location: ::prost::alloc::string::String,
-    #[prost(string, optional, tag="6")]
-    pub provider: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(string, repeated, tag="7")]
-    pub ips: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
-    #[prost(string, tag="8")]
-    pub work_path: ::prost::alloc::string::String,
-    #[prost(string, tag="9")]
-    pub gdaemon_host: ::prost::alloc::string::String,
-    #[prost(int32, tag="10")]
-    pub gdaemon_port: i32,
-    /// Unix seconds.
-    #[prost(int64, optional, tag="11")]
-    pub created_at: ::core::option::Option<i64>,
-    #[prost(int64, optional, tag="12")]
-    pub updated_at: ::core::option::Option<i64>,
-    /// Free-form node tags. Values are always strings here: the panel stores the
-    /// bag as arbitrary JSON, and non-string entries written through the HTTP API
-    /// are rendered (numbers and booleans via strconv, anything else as JSON).
-    #[prost(map="string, string", tag="13")]
-    pub metadata: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
-}
-#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct ServerSetting {
-    #[prost(uint64, tag="1")]
-    pub id: u64,
-    #[prost(uint64, tag="2")]
-    pub server_id: u64,
-    #[prost(string, tag="3")]
-    pub name: ::prost::alloc::string::String,
-    #[prost(string, tag="4")]
-    pub value: ::prost::alloc::string::String,
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UploadChunk {

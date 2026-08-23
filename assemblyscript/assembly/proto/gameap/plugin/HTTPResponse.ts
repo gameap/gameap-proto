@@ -3,6 +3,7 @@
 //   protoc-gen-as v1.3.0
 
 import { Writer, Reader } from "as-proto/assembly";
+import { FileRef } from "./FileRef";
 
 export class HTTPResponse {
   static encode(message: HTTPResponse, writer: Writer): void {
@@ -26,6 +27,14 @@ export class HTTPResponse {
 
     writer.uint32(26);
     writer.bytes(message.body);
+
+    const file = message.file;
+    if (file !== null) {
+      writer.uint32(34);
+      writer.fork();
+      FileRef.encode(file, writer);
+      writer.ldelim();
+    }
   }
 
   static decode(reader: Reader, length: i32): HTTPResponse {
@@ -79,6 +88,10 @@ export class HTTPResponse {
           message.body = reader.bytes();
           break;
 
+        case 4:
+          message.file = FileRef.decode(reader, reader.uint32());
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -91,14 +104,17 @@ export class HTTPResponse {
   statusCode: i32;
   headers: Map<string, string>;
   body: Uint8Array;
+  file: FileRef | null;
 
   constructor(
     statusCode: i32 = 0,
     headers: Map<string, string> = new Map(),
-    body: Uint8Array = new Uint8Array(0)
+    body: Uint8Array = new Uint8Array(0),
+    file: FileRef | null = null
   ) {
     this.statusCode = statusCode;
     this.headers = headers;
     this.body = body;
+    this.file = file;
   }
 }

@@ -23,6 +23,7 @@ export * as sdkCommon from "./gen/pkg/plugin/sdk/common/common_pb.js";
 export * as sdkLog from "./gen/pkg/plugin/sdk/log/log_pb.js";
 export * as sdkCache from "./gen/pkg/plugin/sdk/cache/cache_pb.js";
 export * as sdkCrypto from "./gen/pkg/plugin/sdk/crypto/crypto_pb.js";
+export * as sdkHost from "./gen/pkg/plugin/sdk/host/host_pb.js";
 export * as sdkHttp from "./gen/pkg/plugin/sdk/http/http_pb.js";
 export * as sdkSecrets from "./gen/pkg/plugin/sdk/secrets/secrets_pb.js";
 export * as sdkSsh from "./gen/pkg/plugin/sdk/ssh/ssh_pb.js";

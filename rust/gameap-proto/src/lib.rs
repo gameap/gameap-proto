@@ -38,6 +38,9 @@ pub mod gameap {
             pub mod games {
                 include!("gen/gameap/plugin/sdk/games/gameap.plugin.sdk.games.rs");
             }
+            pub mod host {
+                include!("gen/gameap/plugin/sdk/host/gameap.plugin.sdk.host.rs");
+            }
             pub mod http {
                 include!("gen/gameap/plugin/sdk/http/gameap.plugin.sdk.http.rs");
             }

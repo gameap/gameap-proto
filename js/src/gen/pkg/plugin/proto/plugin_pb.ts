@@ -10,13 +10,17 @@ import type { User } from "../../proto/user_pb.js";
 import { file_pkg_proto_user } from "../../proto/user_pb.js";
 import type { PersonalAccessToken } from "../../proto/pat_pb.js";
 import { file_pkg_proto_pat } from "../../proto/pat_pb.js";
+import type { Node } from "../../proto/node_pb.js";
+import { file_pkg_proto_node } from "../../proto/node_pb.js";
+import type { ServerSetting } from "../../proto/serversetting_pb.js";
+import { file_pkg_proto_serversetting } from "../../proto/serversetting_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file pkg/plugin/proto/plugin.proto.
  */
 export const file_pkg_plugin_proto_plugin: GenFile = /*@__PURE__*/
-  fileDesc("Ch1wa2cvcGx1Z2luL3Byb3RvL3BsdWdpbi5wcm90bxINZ2FtZWFwLnBsdWdpbiLuAQoFRXZlbnQSJgoEdHlwZRgBIAEoDjIYLmdhbWVhcC5wbHVnaW4uRXZlbnRUeXBlEi0KB2NvbnRleHQYAiABKAsyHC5nYW1lYXAucGx1Z2luLlBsdWdpbkNvbnRleHQSEQoJdGltZXN0YW1wGAMgASgDEjkKDHNlcnZlcl9ldmVudBgKIAEoCzIhLmdhbWVhcC5wbHVnaW4uU2VydmVyRXZlbnRQYXlsb2FkSAASNQoKdGFza19ldmVudBgLIAEoCzIfLmdhbWVhcC5wbHVnaW4uVGFza0V2ZW50UGF5bG9hZEgAQgkKB3BheWxvYWQibQoNUGx1Z2luQ29udGV4dBIRCglwbHVnaW5faWQYASABKAkSEgoKcmVxdWVzdF9pZBgCIAEoCRIUCgd1c2VyX2lkGAMgASgESACIAQESEwoLcGVybWlzc2lvbnMYBCADKAlCCgoIX3VzZXJfaWQirAEKElNlcnZlckV2ZW50UGF5bG9hZBIeCgZzZXJ2ZXIYASABKAsyDi5nYW1lYXAuU2VydmVyEkQKCmV4dHJhX2RhdGEYAiADKAsyMC5nYW1lYXAucGx1Z2luLlNlcnZlckV2ZW50UGF5bG9hZC5FeHRyYURhdGFFbnRyeRowCg5FeHRyYURhdGFFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIvMBChBUYXNrRXZlbnRQYXlsb2FkEg8KB3Rhc2tfaWQYASABKAQSDwoHbm9kZV9pZBgCIAEoBBIWCglzZXJ2ZXJfaWQYAyABKARIAIgBARIRCgl0YXNrX3R5cGUYBCABKAkSDgoGc3RhdHVzGAUgASgJEkIKCmV4dHJhX2RhdGEYBiADKAsyLi5nYW1lYXAucGx1Z2luLlRhc2tFdmVudFBheWxvYWQuRXh0cmFEYXRhRW50cnkaMAoORXh0cmFEYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIMCgpfc2VydmVyX2lkItEBCgtFdmVudFJlc3VsdBIPCgdoYW5kbGVkGAEgASgIEhUKDXNob3VsZF9jYW5jZWwYAiABKAgSFAoHbWVzc2FnZRgDIAEoCUgAiAEBEkMKDW1vZGlmaWVkX2RhdGEYBCADKAsyLC5nYW1lYXAucGx1Z2luLkV2ZW50UmVzdWx0Lk1vZGlmaWVkRGF0YUVudHJ5GjMKEU1vZGlmaWVkRGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX21lc3NhZ2UiXwoGUmVzdWx0Eg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBARIXCgplcnJvcl9jb2RlGAMgASgJSAGIAQFCCAoGX2Vycm9yQg0KC19lcnJvcl9jb2RlIrIBCgpQbHVnaW5JbmZvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHdmVyc2lvbhgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRIOCgZhdXRob3IYBSABKAkSDwoHbGljZW5zZRgGIAEoCRIQCghob21lcGFnZRgHIAEoCRIcChRyZXF1aXJlZF9wZXJtaXNzaW9ucxgIIAMoCRITCgthcGlfdmVyc2lvbhgJIAEoCSIQCg5HZXRJbmZvUmVxdWVzdCKvAQoRSW5pdGlhbGl6ZVJlcXVlc3QSLQoHY29udGV4dBgBIAEoCzIcLmdhbWVhcC5wbHVnaW4uUGx1Z2luQ29udGV4dBI8CgZjb25maWcYAiADKAsyLC5nYW1lYXAucGx1Z2luLkluaXRpYWxpemVSZXF1ZXN0LkNvbmZpZ0VudHJ5Gi0KC0NvbmZpZ0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiOwoSSW5pdGlhbGl6ZVJlc3BvbnNlEiUKBnJlc3VsdBgBIAEoCzIVLmdhbWVhcC5wbHVnaW4uUmVzdWx0IkAKD1NodXRkb3duUmVxdWVzdBItCgdjb250ZXh0GAEgASgLMhwuZ2FtZWFwLnBsdWdpbi5QbHVnaW5Db250ZXh0IjkKEFNodXRkb3duUmVzcG9uc2USJQoGcmVzdWx0GAEgASgLMhUuZ2FtZWFwLnBsdWdpbi5SZXN1bHQiHAoaR2V0U3Vic2NyaWJlZEV2ZW50c1JlcXVlc3QiRwobR2V0U3Vic2NyaWJlZEV2ZW50c1Jlc3BvbnNlEigKBmV2ZW50cxgBIAMoDjIYLmdhbWVhcC5wbHVnaW4uRXZlbnRUeXBlIhYKFEdldEhUVFBSb3V0ZXNSZXF1ZXN0IkEKFUdldEhUVFBSb3V0ZXNSZXNwb25zZRIoCgZyb3V0ZXMYASADKAsyGC5nYW1lYXAucGx1Z2luLkhUVFBSb3V0ZSJqCglIVFRQUm91dGUSDAoEcGF0aBgBIAEoCRIPCgdtZXRob2RzGAIgAygJEhUKDXJlcXVpcmVzX2F1dGgYAyABKAgSEgoKYWRtaW5fb25seRgEIAEoCBITCgtkZXNjcmlwdGlvbhgFIAEoCSIiChBRdWVyeVBhcmFtVmFsdWVzEg4KBnZhbHVlcxgBIAMoCSJsCgdTZXNzaW9uEgoKAmlkGAEgASgJEhoKBHVzZXIYAiABKAsyDC5nYW1lYXAuVXNlchIvCgV0b2tlbhgDIAEoCzIbLmdhbWVhcC5QZXJzb25hbEFjY2Vzc1Rva2VuSACIAQFCCAoGX3Rva2VuIqQECgtIVFRQUmVxdWVzdBItCgdjb250ZXh0GAEgASgLMhwuZ2FtZWFwLnBsdWdpbi5QbHVnaW5Db250ZXh0Eg4KBm1ldGhvZBgCIAEoCRIMCgRwYXRoGAMgASgJEjgKB2hlYWRlcnMYBCADKAsyJy5nYW1lYXAucGx1Z2luLkhUVFBSZXF1ZXN0LkhlYWRlcnNFbnRyeRI/CgtwYXRoX3BhcmFtcxgFIAMoCzIqLmdhbWVhcC5wbHVnaW4uSFRUUFJlcXVlc3QuUGF0aFBhcmFtc0VudHJ5EkEKDHF1ZXJ5X3BhcmFtcxgGIAMoCzIrLmdhbWVhcC5wbHVnaW4uSFRUUFJlcXVlc3QuUXVlcnlQYXJhbXNFbnRyeRIMCgRib2R5GAkgASgMEiwKB3Nlc3Npb24YCiABKAsyFi5nYW1lYXAucGx1Z2luLlNlc3Npb25IAIgBARouCgxIZWFkZXJzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ARoxCg9QYXRoUGFyYW1zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ARpTChBRdWVyeVBhcmFtc0VudHJ5EgsKA2tleRgBIAEoCRIuCgV2YWx1ZRgCIAEoCzIfLmdhbWVhcC5wbHVnaW4uUXVlcnlQYXJhbVZhbHVlczoCOAFCCgoIX3Nlc3Npb25KBAgHEAhKBAgIEAkinAEKDEhUVFBSZXNwb25zZRITCgtzdGF0dXNfY29kZRgBIAEoBRI5CgdoZWFkZXJzGAIgAygLMiguZ2FtZWFwLnBsdWdpbi5IVFRQUmVzcG9uc2UuSGVhZGVyc0VudHJ5EgwKBGJvZHkYAyABKAwaLgoMSGVhZGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiGgoYR2V0RnJvbnRlbmRCdW5kbGVSZXF1ZXN0ImMKGUdldEZyb250ZW5kQnVuZGxlUmVzcG9uc2USDgoGYnVuZGxlGAEgASgMEhIKCmhhc19idW5kbGUYAiABKAgSDgoGc3R5bGVzGAMgASgMEhIKCmhhc19zdHlsZXMYBCABKAgiLAoNU2VydmVyQWJpbGl0eRIMCgRuYW1lGAEgASgJEg0KBXRpdGxlGAIgASgJIhsKGUdldFNlcnZlckFiaWxpdGllc1JlcXVlc3QiTQoaR2V0U2VydmVyQWJpbGl0aWVzUmVzcG9uc2USLwoJYWJpbGl0aWVzGAEgAygLMhwuZ2FtZWFwLnBsdWdpbi5TZXJ2ZXJBYmlsaXR5IioKCUFzc2V0RmlsZRIMCgRwYXRoGAEgASgJEg8KB2NvbnRlbnQYAiABKAwiEgoQR2V0QXNzZXRzUmVxdWVzdCJzChFHZXRBc3NldHNSZXNwb25zZRIsCgppMThuX2ZpbGVzGAEgAygLMhguZ2FtZWFwLnBsdWdpbi5Bc3NldEZpbGUSMAoOZnJvbnRlbmRfZmlsZXMYAiADKAsyGC5nYW1lYXAucGx1Z2luLkFzc2V0RmlsZSrbBQoJRXZlbnRUeXBlEhoKFkVWRU5UX1RZUEVfVU5TUEVDSUZJRUQQABIfChtFVkVOVF9UWVBFX1NFUlZFUl9QUkVfU1RBUlQQZBIgChxFVkVOVF9UWVBFX1NFUlZFUl9QT1NUX1NUQVJUEGUSHgoaRVZFTlRfVFlQRV9TRVJWRVJfUFJFX1NUT1AQZhIfChtFVkVOVF9UWVBFX1NFUlZFUl9QT1NUX1NUT1AQZxIhCh1FVkVOVF9UWVBFX1NFUlZFUl9QUkVfUkVTVEFSVBBoEiIKHkVWRU5UX1RZUEVfU0VSVkVSX1BPU1RfUkVTVEFSVBBpEiEKHUVWRU5UX1RZUEVfU0VSVkVSX1BSRV9JTlNUQUxMEGoSIgoeRVZFTlRfVFlQRV9TRVJWRVJfUE9TVF9JTlNUQUxMEGsSIAocRVZFTlRfVFlQRV9TRVJWRVJfUFJFX1VQREFURRBsEiEKHUVWRU5UX1RZUEVfU0VSVkVSX1BPU1RfVVBEQVRFEG0SIwofRVZFTlRfVFlQRV9TRVJWRVJfUFJFX1JFSU5TVEFMTBBuEiQKIEVWRU5UX1RZUEVfU0VSVkVSX1BPU1RfUkVJTlNUQUxMEG8SIAocRVZFTlRfVFlQRV9TRVJWRVJfUFJFX0RFTEVURRBwEiEKHUVWRU5UX1RZUEVfU0VSVkVSX1BPU1RfREVMRVRFEHESHQoZRVZFTlRfVFlQRV9TRVJWRVJfQ1JFQVRFRBB4Eh0KGUVWRU5UX1RZUEVfU0VSVkVSX1VQREFURUQQeRIdChlFVkVOVF9UWVBFX1NFUlZFUl9ERUxFVEVEEHoSIwoeRVZFTlRfVFlQRV9EQUVNT05fVEFTS19DUkVBVEVEEKwCEiUKIEVWRU5UX1RZUEVfREFFTU9OX1RBU0tfQ09NUExFVEVEEK0CEiIKHUVWRU5UX1RZUEVfREFFTU9OX1RBU0tfRkFJTEVEEK4CMvAGCg1QbHVnaW5TZXJ2aWNlEkMKB0dldEluZm8SHS5nYW1lYXAucGx1Z2luLkdldEluZm9SZXF1ZXN0GhkuZ2FtZWFwLnBsdWdpbi5QbHVnaW5JbmZvElEKCkluaXRpYWxpemUSIC5nYW1lYXAucGx1Z2luLkluaXRpYWxpemVSZXF1ZXN0GiEuZ2FtZWFwLnBsdWdpbi5Jbml0aWFsaXplUmVzcG9uc2USSwoIU2h1dGRvd24SHi5nYW1lYXAucGx1Z2luLlNodXRkb3duUmVxdWVzdBofLmdhbWVhcC5wbHVnaW4uU2h1dGRvd25SZXNwb25zZRI/CgtIYW5kbGVFdmVudBIULmdhbWVhcC5wbHVnaW4uRXZlbnQaGi5nYW1lYXAucGx1Z2luLkV2ZW50UmVzdWx0EmwKE0dldFN1YnNjcmliZWRFdmVudHMSKS5nYW1lYXAucGx1Z2luLkdldFN1YnNjcmliZWRFdmVudHNSZXF1ZXN0GiouZ2FtZWFwLnBsdWdpbi5HZXRTdWJzY3JpYmVkRXZlbnRzUmVzcG9uc2USWgoNR2V0SFRUUFJvdXRlcxIjLmdhbWVhcC5wbHVnaW4uR2V0SFRUUFJvdXRlc1JlcXVlc3QaJC5nYW1lYXAucGx1Z2luLkdldEhUVFBSb3V0ZXNSZXNwb25zZRJMChFIYW5kbGVIVFRQUmVxdWVzdBIaLmdhbWVhcC5wbHVnaW4uSFRUUFJlcXVlc3QaGy5nYW1lYXAucGx1Z2luLkhUVFBSZXNwb25zZRJmChFHZXRGcm9udGVuZEJ1bmRsZRInLmdhbWVhcC5wbHVnaW4uR2V0RnJvbnRlbmRCdW5kbGVSZXF1ZXN0GiguZ2FtZWFwLnBsdWdpbi5HZXRGcm9udGVuZEJ1bmRsZVJlc3BvbnNlEmkKEkdldFNlcnZlckFiaWxpdGllcxIoLmdhbWVhcC5wbHVnaW4uR2V0U2VydmVyQWJpbGl0aWVzUmVxdWVzdBopLmdhbWVhcC5wbHVnaW4uR2V0U2VydmVyQWJpbGl0aWVzUmVzcG9uc2USTgoJR2V0QXNzZXRzEh8uZ2FtZWFwLnBsdWdpbi5HZXRBc3NldHNSZXF1ZXN0GiAuZ2FtZWFwLnBsdWdpbi5HZXRBc3NldHNSZXNwb25zZUIrWilnaXRodWIuY29tL2dhbWVhcC9nYW1lYXAvcGtnL3BsdWdpbi9wcm90b2IGcHJvdG8z", [file_pkg_proto_server, file_pkg_proto_user, file_pkg_proto_pat]);
+  fileDesc("Ch1wa2cvcGx1Z2luL3Byb3RvL3BsdWdpbi5wcm90bxINZ2FtZWFwLnBsdWdpbiLjAwoFRXZlbnQSJgoEdHlwZRgBIAEoDjIYLmdhbWVhcC5wbHVnaW4uRXZlbnRUeXBlEi0KB2NvbnRleHQYAiABKAsyHC5nYW1lYXAucGx1Z2luLlBsdWdpbkNvbnRleHQSEQoJdGltZXN0YW1wGAMgASgDEjkKDHNlcnZlcl9ldmVudBgKIAEoCzIhLmdhbWVhcC5wbHVnaW4uU2VydmVyRXZlbnRQYXlsb2FkSAASNQoKdGFza19ldmVudBgLIAEoCzIfLmdhbWVhcC5wbHVnaW4uVGFza0V2ZW50UGF5bG9hZEgAEjUKCnVzZXJfZXZlbnQYDCABKAsyHy5nYW1lYXAucGx1Z2luLlVzZXJFdmVudFBheWxvYWRIABI1Cgpub2RlX2V2ZW50GA0gASgLMh8uZ2FtZWFwLnBsdWdpbi5Ob2RlRXZlbnRQYXlsb2FkSAASSgoVc2VydmVyX3NldHRpbmdzX2V2ZW50GA4gASgLMikuZ2FtZWFwLnBsdWdpbi5TZXJ2ZXJTZXR0aW5nc0V2ZW50UGF5bG9hZEgAEjkKDHBsdWdpbl9ldmVudBgPIAEoCzIhLmdhbWVhcC5wbHVnaW4uUGx1Z2luRXZlbnRQYXlsb2FkSABCCQoHcGF5bG9hZCJtCg1QbHVnaW5Db250ZXh0EhEKCXBsdWdpbl9pZBgBIAEoCRISCgpyZXF1ZXN0X2lkGAIgASgJEhQKB3VzZXJfaWQYAyABKARIAIgBARITCgtwZXJtaXNzaW9ucxgEIAMoCUIKCghfdXNlcl9pZCKsAQoSU2VydmVyRXZlbnRQYXlsb2FkEh4KBnNlcnZlchgBIAEoCzIOLmdhbWVhcC5TZXJ2ZXISRAoKZXh0cmFfZGF0YRgCIAMoCzIwLmdhbWVhcC5wbHVnaW4uU2VydmVyRXZlbnRQYXlsb2FkLkV4dHJhRGF0YUVudHJ5GjAKDkV4dHJhRGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEi8wEKEFRhc2tFdmVudFBheWxvYWQSDwoHdGFza19pZBgBIAEoBBIPCgdub2RlX2lkGAIgASgEEhYKCXNlcnZlcl9pZBgDIAEoBEgAiAEBEhEKCXRhc2tfdHlwZRgEIAEoCRIOCgZzdGF0dXMYBSABKAkSQgoKZXh0cmFfZGF0YRgGIAMoCzIuLmdhbWVhcC5wbHVnaW4uVGFza0V2ZW50UGF5bG9hZC5FeHRyYURhdGFFbnRyeRowCg5FeHRyYURhdGFFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgwKCl9zZXJ2ZXJfaWQipAEKEFVzZXJFdmVudFBheWxvYWQSGgoEdXNlchgBIAEoCzIMLmdhbWVhcC5Vc2VyEkIKCmV4dHJhX2RhdGEYAiADKAsyLi5nYW1lYXAucGx1Z2luLlVzZXJFdmVudFBheWxvYWQuRXh0cmFEYXRhRW50cnkaMAoORXh0cmFEYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASKkAQoQTm9kZUV2ZW50UGF5bG9hZBIaCgRub2RlGAEgASgLMgwuZ2FtZWFwLk5vZGUSQgoKZXh0cmFfZGF0YRgCIAMoCzIuLmdhbWVhcC5wbHVnaW4uTm9kZUV2ZW50UGF5bG9hZC5FeHRyYURhdGFFbnRyeRowCg5FeHRyYURhdGFFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBItgBChpTZXJ2ZXJTZXR0aW5nc0V2ZW50UGF5bG9hZBIRCglzZXJ2ZXJfaWQYASABKAQSJwoIc2V0dGluZ3MYAiADKAsyFS5nYW1lYXAuU2VydmVyU2V0dGluZxJMCgpleHRyYV9kYXRhGAMgAygLMjguZ2FtZWFwLnBsdWdpbi5TZXJ2ZXJTZXR0aW5nc0V2ZW50UGF5bG9hZC5FeHRyYURhdGFFbnRyeRowCg5FeHRyYURhdGFFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIuwBChJQbHVnaW5FdmVudFBheWxvYWQSEQoJcGx1Z2luX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHdmVyc2lvbhgDIAEoCRIOCgZzdGF0dXMYBCABKAkSEgoFZXJyb3IYBSABKAlIAIgBARJECgpleHRyYV9kYXRhGAYgAygLMjAuZ2FtZWFwLnBsdWdpbi5QbHVnaW5FdmVudFBheWxvYWQuRXh0cmFEYXRhRW50cnkaMAoORXh0cmFEYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIICgZfZXJyb3Ii0QEKC0V2ZW50UmVzdWx0Eg8KB2hhbmRsZWQYASABKAgSFQoNc2hvdWxkX2NhbmNlbBgCIAEoCBIUCgdtZXNzYWdlGAMgASgJSACIAQESQwoNbW9kaWZpZWRfZGF0YRgEIAMoCzIsLmdhbWVhcC5wbHVnaW4uRXZlbnRSZXN1bHQuTW9kaWZpZWREYXRhRW50cnkaMwoRTW9kaWZpZWREYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIKCghfbWVzc2FnZSJfCgZSZXN1bHQSDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBEhcKCmVycm9yX2NvZGUYAyABKAlIAYgBAUIICgZfZXJyb3JCDQoLX2Vycm9yX2NvZGUiyQEKClBsdWdpbkluZm8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgd2ZXJzaW9uGAMgASgJEhMKC2Rlc2NyaXB0aW9uGAQgASgJEg4KBmF1dGhvchgFIAEoCRIPCgdsaWNlbnNlGAYgASgJEhAKCGhvbWVwYWdlGAcgASgJEhwKFHJlcXVpcmVkX3Blcm1pc3Npb25zGAggAygJEhMKC2FwaV92ZXJzaW9uGAkgASgJEhUKDWNvbmZpZ19zY2hlbWEYCiABKAkiEAoOR2V0SW5mb1JlcXVlc3QirwEKEUluaXRpYWxpemVSZXF1ZXN0Ei0KB2NvbnRleHQYASABKAsyHC5nYW1lYXAucGx1Z2luLlBsdWdpbkNvbnRleHQSPAoGY29uZmlnGAIgAygLMiwuZ2FtZWFwLnBsdWdpbi5Jbml0aWFsaXplUmVxdWVzdC5Db25maWdFbnRyeRotCgtDb25maWdFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIjsKEkluaXRpYWxpemVSZXNwb25zZRIlCgZyZXN1bHQYASABKAsyFS5nYW1lYXAucGx1Z2luLlJlc3VsdCJACg9TaHV0ZG93blJlcXVlc3QSLQoHY29udGV4dBgBIAEoCzIcLmdhbWVhcC5wbHVnaW4uUGx1Z2luQ29udGV4dCI5ChBTaHV0ZG93blJlc3BvbnNlEiUKBnJlc3VsdBgBIAEoCzIVLmdhbWVhcC5wbHVnaW4uUmVzdWx0IhwKGkdldFN1YnNjcmliZWRFdmVudHNSZXF1ZXN0IkcKG0dldFN1YnNjcmliZWRFdmVudHNSZXNwb25zZRIoCgZldmVudHMYASADKA4yGC5nYW1lYXAucGx1Z2luLkV2ZW50VHlwZSIWChRHZXRIVFRQUm91dGVzUmVxdWVzdCJBChVHZXRIVFRQUm91dGVzUmVzcG9uc2USKAoGcm91dGVzGAEgAygLMhguZ2FtZWFwLnBsdWdpbi5IVFRQUm91dGUiagoJSFRUUFJvdXRlEgwKBHBhdGgYASABKAkSDwoHbWV0aG9kcxgCIAMoCRIVCg1yZXF1aXJlc19hdXRoGAMgASgIEhIKCmFkbWluX29ubHkYBCABKAgSEwoLZGVzY3JpcHRpb24YBSABKAkiIgoQUXVlcnlQYXJhbVZhbHVlcxIOCgZ2YWx1ZXMYASADKAkibAoHU2Vzc2lvbhIKCgJpZBgBIAEoCRIaCgR1c2VyGAIgASgLMgwuZ2FtZWFwLlVzZXISLwoFdG9rZW4YAyABKAsyGy5nYW1lYXAuUGVyc29uYWxBY2Nlc3NUb2tlbkgAiAEBQggKBl90b2tlbiKkBAoLSFRUUFJlcXVlc3QSLQoHY29udGV4dBgBIAEoCzIcLmdhbWVhcC5wbHVnaW4uUGx1Z2luQ29udGV4dBIOCgZtZXRob2QYAiABKAkSDAoEcGF0aBgDIAEoCRI4CgdoZWFkZXJzGAQgAygLMicuZ2FtZWFwLnBsdWdpbi5IVFRQUmVxdWVzdC5IZWFkZXJzRW50cnkSPwoLcGF0aF9wYXJhbXMYBSADKAsyKi5nYW1lYXAucGx1Z2luLkhUVFBSZXF1ZXN0LlBhdGhQYXJhbXNFbnRyeRJBCgxxdWVyeV9wYXJhbXMYBiADKAsyKy5nYW1lYXAucGx1Z2luLkhUVFBSZXF1ZXN0LlF1ZXJ5UGFyYW1zRW50cnkSDAoEYm9keRgJIAEoDBIsCgdzZXNzaW9uGAogASgLMhYuZ2FtZWFwLnBsdWdpbi5TZXNzaW9uSACIAQEaLgoMSGVhZGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaMQoPUGF0aFBhcmFtc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaUwoQUXVlcnlQYXJhbXNFbnRyeRILCgNrZXkYASABKAkSLgoFdmFsdWUYAiABKAsyHy5nYW1lYXAucGx1Z2luLlF1ZXJ5UGFyYW1WYWx1ZXM6AjgBQgoKCF9zZXNzaW9uSgQIBxAISgQICBAJItABCgxIVFRQUmVzcG9uc2USEwoLc3RhdHVzX2NvZGUYASABKAUSOQoHaGVhZGVycxgCIAMoCzIoLmdhbWVhcC5wbHVnaW4uSFRUUFJlc3BvbnNlLkhlYWRlcnNFbnRyeRIMCgRib2R5GAMgASgMEikKBGZpbGUYBCABKAsyFi5nYW1lYXAucGx1Z2luLkZpbGVSZWZIAIgBARouCgxIZWFkZXJzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIHCgVfZmlsZSI6CgdGaWxlUmVmEg8KB25vZGVfaWQYASABKAQSDAoEcGF0aBgCIAEoCRIQCghmaWxlbmFtZRgDIAEoCSIaChhHZXRGcm9udGVuZEJ1bmRsZVJlcXVlc3QiYwoZR2V0RnJvbnRlbmRCdW5kbGVSZXNwb25zZRIOCgZidW5kbGUYASABKAwSEgoKaGFzX2J1bmRsZRgCIAEoCBIOCgZzdHlsZXMYAyABKAwSEgoKaGFzX3N0eWxlcxgEIAEoCCIsCg1TZXJ2ZXJBYmlsaXR5EgwKBG5hbWUYASABKAkSDQoFdGl0bGUYAiABKAkiGwoZR2V0U2VydmVyQWJpbGl0aWVzUmVxdWVzdCJNChpHZXRTZXJ2ZXJBYmlsaXRpZXNSZXNwb25zZRIvCglhYmlsaXRpZXMYASADKAsyHC5nYW1lYXAucGx1Z2luLlNlcnZlckFiaWxpdHkiKgoJQXNzZXRGaWxlEgwKBHBhdGgYASABKAkSDwoHY29udGVudBgCIAEoDCISChBHZXRBc3NldHNSZXF1ZXN0InMKEUdldEFzc2V0c1Jlc3BvbnNlEiwKCmkxOG5fZmlsZXMYASADKAsyGC5nYW1lYXAucGx1Z2luLkFzc2V0RmlsZRIwCg5mcm9udGVuZF9maWxlcxgCIAMoCzIYLmdhbWVhcC5wbHVnaW4uQXNzZXRGaWxlKrgJCglFdmVudFR5cGUSGgoWRVZFTlRfVFlQRV9VTlNQRUNJRklFRBAAEh8KG0VWRU5UX1RZUEVfU0VSVkVSX1BSRV9TVEFSVBBkEiAKHEVWRU5UX1RZUEVfU0VSVkVSX1BPU1RfU1RBUlQQZRIeChpFVkVOVF9UWVBFX1NFUlZFUl9QUkVfU1RPUBBmEh8KG0VWRU5UX1RZUEVfU0VSVkVSX1BPU1RfU1RPUBBnEiEKHUVWRU5UX1RZUEVfU0VSVkVSX1BSRV9SRVNUQVJUEGgSIgoeRVZFTlRfVFlQRV9TRVJWRVJfUE9TVF9SRVNUQVJUEGkSIQodRVZFTlRfVFlQRV9TRVJWRVJfUFJFX0lOU1RBTEwQahIiCh5FVkVOVF9UWVBFX1NFUlZFUl9QT1NUX0lOU1RBTEwQaxIgChxFVkVOVF9UWVBFX1NFUlZFUl9QUkVfVVBEQVRFEGwSIQodRVZFTlRfVFlQRV9TRVJWRVJfUE9TVF9VUERBVEUQbRIjCh9FVkVOVF9UWVBFX1NFUlZFUl9QUkVfUkVJTlNUQUxMEG4SJAogRVZFTlRfVFlQRV9TRVJWRVJfUE9TVF9SRUlOU1RBTEwQbxIgChxFVkVOVF9UWVBFX1NFUlZFUl9QUkVfREVMRVRFEHASIQodRVZFTlRfVFlQRV9TRVJWRVJfUE9TVF9ERUxFVEUQcRIdChlFVkVOVF9UWVBFX1NFUlZFUl9DUkVBVEVEEHgSHQoZRVZFTlRfVFlQRV9TRVJWRVJfVVBEQVRFRBB5Eh0KGUVWRU5UX1RZUEVfU0VSVkVSX0RFTEVURUQQehInCiJFVkVOVF9UWVBFX1NFUlZFUl9TRVRUSU5HU19DSEFOR0VEEIIBEhwKF0VWRU5UX1RZUEVfVVNFUl9DUkVBVEVEEMgBEhwKF0VWRU5UX1RZUEVfVVNFUl9VUERBVEVEEMkBEh8KGkVWRU5UX1RZUEVfVVNFUl9QUkVfREVMRVRFEMoBEhwKF0VWRU5UX1RZUEVfVVNFUl9ERUxFVEVEEMsBEiMKHkVWRU5UX1RZUEVfREFFTU9OX1RBU0tfQ1JFQVRFRBCsAhIlCiBFVkVOVF9UWVBFX0RBRU1PTl9UQVNLX0NPTVBMRVRFRBCtAhIiCh1FVkVOVF9UWVBFX0RBRU1PTl9UQVNLX0ZBSUxFRBCuAhIjCh5FVkVOVF9UWVBFX0RBRU1PTl9UQVNLX1NUQVJURUQQrwISHAoXRVZFTlRfVFlQRV9OT0RFX0NSRUFURUQQkAMSHAoXRVZFTlRfVFlQRV9OT0RFX1VQREFURUQQkQMSHwoaRVZFTlRfVFlQRV9OT0RFX1BSRV9ERUxFVEUQkgMSHAoXRVZFTlRfVFlQRV9OT0RFX0RFTEVURUQQkwMSGwoWRVZFTlRfVFlQRV9OT0RFX09OTElORRCaAxIcChdFVkVOVF9UWVBFX05PREVfT0ZGTElORRCbAxIdChhFVkVOVF9UWVBFX1BMVUdJTl9MT0FERUQQ9AMSHwoaRVZFTlRfVFlQRV9QTFVHSU5fVU5MT0FERUQQ9QMSHAoXRVZFTlRfVFlQRV9QTFVHSU5fRVJST1IQ9gMy8AYKDVBsdWdpblNlcnZpY2USQwoHR2V0SW5mbxIdLmdhbWVhcC5wbHVnaW4uR2V0SW5mb1JlcXVlc3QaGS5nYW1lYXAucGx1Z2luLlBsdWdpbkluZm8SUQoKSW5pdGlhbGl6ZRIgLmdhbWVhcC5wbHVnaW4uSW5pdGlhbGl6ZVJlcXVlc3QaIS5nYW1lYXAucGx1Z2luLkluaXRpYWxpemVSZXNwb25zZRJLCghTaHV0ZG93bhIeLmdhbWVhcC5wbHVnaW4uU2h1dGRvd25SZXF1ZXN0Gh8uZ2FtZWFwLnBsdWdpbi5TaHV0ZG93blJlc3BvbnNlEj8KC0hhbmRsZUV2ZW50EhQuZ2FtZWFwLnBsdWdpbi5FdmVudBoaLmdhbWVhcC5wbHVnaW4uRXZlbnRSZXN1bHQSbAoTR2V0U3Vic2NyaWJlZEV2ZW50cxIpLmdhbWVhcC5wbHVnaW4uR2V0U3Vic2NyaWJlZEV2ZW50c1JlcXVlc3QaKi5nYW1lYXAucGx1Z2luLkdldFN1YnNjcmliZWRFdmVudHNSZXNwb25zZRJaCg1HZXRIVFRQUm91dGVzEiMuZ2FtZWFwLnBsdWdpbi5HZXRIVFRQUm91dGVzUmVxdWVzdBokLmdhbWVhcC5wbHVnaW4uR2V0SFRUUFJvdXRlc1Jlc3BvbnNlEkwKEUhhbmRsZUhUVFBSZXF1ZXN0EhouZ2FtZWFwLnBsdWdpbi5IVFRQUmVxdWVzdBobLmdhbWVhcC5wbHVnaW4uSFRUUFJlc3BvbnNlEmYKEUdldEZyb250ZW5kQnVuZGxlEicuZ2FtZWFwLnBsdWdpbi5HZXRGcm9udGVuZEJ1bmRsZVJlcXVlc3QaKC5nYW1lYXAucGx1Z2luLkdldEZyb250ZW5kQnVuZGxlUmVzcG9uc2USaQoSR2V0U2VydmVyQWJpbGl0aWVzEiguZ2FtZWFwLnBsdWdpbi5HZXRTZXJ2ZXJBYmlsaXRpZXNSZXF1ZXN0GikuZ2FtZWFwLnBsdWdpbi5HZXRTZXJ2ZXJBYmlsaXRpZXNSZXNwb25zZRJOCglHZXRBc3NldHMSHy5nYW1lYXAucGx1Z2luLkdldEFzc2V0c1JlcXVlc3QaIC5nYW1lYXAucGx1Z2luLkdldEFzc2V0c1Jlc3BvbnNlQitaKWdpdGh1Yi5jb20vZ2FtZWFwL2dhbWVhcC9wa2cvcGx1Z2luL3Byb3RvYgZwcm90bzM", [file_pkg_proto_server, file_pkg_proto_user, file_pkg_proto_pat, file_pkg_proto_node, file_pkg_proto_serversetting]);
 
 /**
  * Event is the main event message sent to plugins
@@ -54,6 +58,30 @@ export type Event = Message<"gameap.plugin.Event"> & {
      */
     value: TaskEventPayload;
     case: "taskEvent";
+  } | {
+    /**
+     * @generated from field: gameap.plugin.UserEventPayload user_event = 12;
+     */
+    value: UserEventPayload;
+    case: "userEvent";
+  } | {
+    /**
+     * @generated from field: gameap.plugin.NodeEventPayload node_event = 13;
+     */
+    value: NodeEventPayload;
+    case: "nodeEvent";
+  } | {
+    /**
+     * @generated from field: gameap.plugin.ServerSettingsEventPayload server_settings_event = 14;
+     */
+    value: ServerSettingsEventPayload;
+    case: "serverSettingsEvent";
+  } | {
+    /**
+     * @generated from field: gameap.plugin.PluginEventPayload plugin_event = 15;
+     */
+    value: PluginEventPayload;
+    case: "pluginEvent";
   } | { case: undefined; value?: undefined };
 };
 
@@ -65,7 +93,9 @@ export const EventSchema: GenMessage<Event> = /*@__PURE__*/
   messageDesc(file_pkg_plugin_proto_plugin, 0);
 
 /**
- * PluginContext provides context for plugin calls
+ * PluginContext provides context for plugin calls. plugin_id names the
+ * receiving plugin; permissions is reserved (empty) — a plugin reads its own
+ * grants through gameap-host.
  *
  * @generated from message gameap.plugin.PluginContext
  */
@@ -167,6 +197,131 @@ export const TaskEventPayloadSchema: GenMessage<TaskEventPayload> = /*@__PURE__*
   messageDesc(file_pkg_plugin_proto_plugin, 3);
 
 /**
+ * UserEventPayload contains user-related event data
+ *
+ * @generated from message gameap.plugin.UserEventPayload
+ */
+export type UserEventPayload = Message<"gameap.plugin.UserEventPayload"> & {
+  /**
+   * @generated from field: gameap.User user = 1;
+   */
+  user?: User | undefined;
+
+  /**
+   * @generated from field: map<string, string> extra_data = 2;
+   */
+  extraData: { [key: string]: string };
+};
+
+/**
+ * Describes the message gameap.plugin.UserEventPayload.
+ * Use `create(UserEventPayloadSchema)` to create a new message.
+ */
+export const UserEventPayloadSchema: GenMessage<UserEventPayload> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_proto_plugin, 4);
+
+/**
+ * NodeEventPayload contains node-related event data
+ *
+ * @generated from message gameap.plugin.NodeEventPayload
+ */
+export type NodeEventPayload = Message<"gameap.plugin.NodeEventPayload"> & {
+  /**
+   * @generated from field: gameap.Node node = 1;
+   */
+  node?: Node | undefined;
+
+  /**
+   * @generated from field: map<string, string> extra_data = 2;
+   */
+  extraData: { [key: string]: string };
+};
+
+/**
+ * Describes the message gameap.plugin.NodeEventPayload.
+ * Use `create(NodeEventPayloadSchema)` to create a new message.
+ */
+export const NodeEventPayloadSchema: GenMessage<NodeEventPayload> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_proto_plugin, 5);
+
+/**
+ * ServerSettingsEventPayload lists the server settings a save changed
+ *
+ * @generated from message gameap.plugin.ServerSettingsEventPayload
+ */
+export type ServerSettingsEventPayload = Message<"gameap.plugin.ServerSettingsEventPayload"> & {
+  /**
+   * @generated from field: uint64 server_id = 1;
+   */
+  serverId: bigint;
+
+  /**
+   * @generated from field: repeated gameap.ServerSetting settings = 2;
+   */
+  settings: ServerSetting[];
+
+  /**
+   * @generated from field: map<string, string> extra_data = 3;
+   */
+  extraData: { [key: string]: string };
+};
+
+/**
+ * Describes the message gameap.plugin.ServerSettingsEventPayload.
+ * Use `create(ServerSettingsEventPayloadSchema)` to create a new message.
+ */
+export const ServerSettingsEventPayloadSchema: GenMessage<ServerSettingsEventPayload> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_proto_plugin, 6);
+
+/**
+ * PluginEventPayload describes another plugin's lifecycle transition
+ *
+ * @generated from message gameap.plugin.PluginEventPayload
+ */
+export type PluginEventPayload = Message<"gameap.plugin.PluginEventPayload"> & {
+  /**
+   * Compact database id, as the admin API reports it
+   *
+   * @generated from field: string plugin_id = 1;
+   */
+  pluginId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string version = 3;
+   */
+  version: string;
+
+  /**
+   * active | error | unloaded | uninstalled
+   *
+   * @generated from field: string status = 4;
+   */
+  status: string;
+
+  /**
+   * @generated from field: optional string error = 5;
+   */
+  error?: string | undefined;
+
+  /**
+   * @generated from field: map<string, string> extra_data = 6;
+   */
+  extraData: { [key: string]: string };
+};
+
+/**
+ * Describes the message gameap.plugin.PluginEventPayload.
+ * Use `create(PluginEventPayloadSchema)` to create a new message.
+ */
+export const PluginEventPayloadSchema: GenMessage<PluginEventPayload> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_proto_plugin, 7);
+
+/**
  * EventResult is returned by plugins after handling an event
  *
  * @generated from message gameap.plugin.EventResult
@@ -198,7 +353,7 @@ export type EventResult = Message<"gameap.plugin.EventResult"> & {
  * Use `create(EventResultSchema)` to create a new message.
  */
 export const EventResultSchema: GenMessage<EventResult> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 4);
+  messageDesc(file_pkg_plugin_proto_plugin, 8);
 
 /**
  * Result wrapper for operations that can fail
@@ -227,7 +382,7 @@ export type Result = Message<"gameap.plugin.Result"> & {
  * Use `create(ResultSchema)` to create a new message.
  */
 export const ResultSchema: GenMessage<Result> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 5);
+  messageDesc(file_pkg_plugin_proto_plugin, 9);
 
 /**
  * Plugin metadata
@@ -279,6 +434,15 @@ export type PluginInfo = Message<"gameap.plugin.PluginInfo"> & {
    * @generated from field: string api_version = 9;
    */
   apiVersion: string;
+
+  /**
+   * Optional JSON Schema subset describing InitializeRequest.config (see
+   * pkg/plugin/configschema). Empty: free-form key/value configuration.
+   * Panels that predate this field ignore it.
+   *
+   * @generated from field: string config_schema = 10;
+   */
+  configSchema: string;
 };
 
 /**
@@ -286,7 +450,7 @@ export type PluginInfo = Message<"gameap.plugin.PluginInfo"> & {
  * Use `create(PluginInfoSchema)` to create a new message.
  */
 export const PluginInfoSchema: GenMessage<PluginInfo> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 6);
+  messageDesc(file_pkg_plugin_proto_plugin, 10);
 
 /**
  * GetInfo request/response
@@ -301,7 +465,7 @@ export type GetInfoRequest = Message<"gameap.plugin.GetInfoRequest"> & {
  * Use `create(GetInfoRequestSchema)` to create a new message.
  */
 export const GetInfoRequestSchema: GenMessage<GetInfoRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 7);
+  messageDesc(file_pkg_plugin_proto_plugin, 11);
 
 /**
  * Initialize request/response
@@ -325,7 +489,7 @@ export type InitializeRequest = Message<"gameap.plugin.InitializeRequest"> & {
  * Use `create(InitializeRequestSchema)` to create a new message.
  */
 export const InitializeRequestSchema: GenMessage<InitializeRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 8);
+  messageDesc(file_pkg_plugin_proto_plugin, 12);
 
 /**
  * @generated from message gameap.plugin.InitializeResponse
@@ -342,7 +506,7 @@ export type InitializeResponse = Message<"gameap.plugin.InitializeResponse"> & {
  * Use `create(InitializeResponseSchema)` to create a new message.
  */
 export const InitializeResponseSchema: GenMessage<InitializeResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 9);
+  messageDesc(file_pkg_plugin_proto_plugin, 13);
 
 /**
  * Shutdown request/response
@@ -361,7 +525,7 @@ export type ShutdownRequest = Message<"gameap.plugin.ShutdownRequest"> & {
  * Use `create(ShutdownRequestSchema)` to create a new message.
  */
 export const ShutdownRequestSchema: GenMessage<ShutdownRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 10);
+  messageDesc(file_pkg_plugin_proto_plugin, 14);
 
 /**
  * @generated from message gameap.plugin.ShutdownResponse
@@ -378,7 +542,7 @@ export type ShutdownResponse = Message<"gameap.plugin.ShutdownResponse"> & {
  * Use `create(ShutdownResponseSchema)` to create a new message.
  */
 export const ShutdownResponseSchema: GenMessage<ShutdownResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 11);
+  messageDesc(file_pkg_plugin_proto_plugin, 15);
 
 /**
  * Event subscription
@@ -393,7 +557,7 @@ export type GetSubscribedEventsRequest = Message<"gameap.plugin.GetSubscribedEve
  * Use `create(GetSubscribedEventsRequestSchema)` to create a new message.
  */
 export const GetSubscribedEventsRequestSchema: GenMessage<GetSubscribedEventsRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 12);
+  messageDesc(file_pkg_plugin_proto_plugin, 16);
 
 /**
  * @generated from message gameap.plugin.GetSubscribedEventsResponse
@@ -410,7 +574,7 @@ export type GetSubscribedEventsResponse = Message<"gameap.plugin.GetSubscribedEv
  * Use `create(GetSubscribedEventsResponseSchema)` to create a new message.
  */
 export const GetSubscribedEventsResponseSchema: GenMessage<GetSubscribedEventsResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 13);
+  messageDesc(file_pkg_plugin_proto_plugin, 17);
 
 /**
  * HTTP routes
@@ -425,7 +589,7 @@ export type GetHTTPRoutesRequest = Message<"gameap.plugin.GetHTTPRoutesRequest">
  * Use `create(GetHTTPRoutesRequestSchema)` to create a new message.
  */
 export const GetHTTPRoutesRequestSchema: GenMessage<GetHTTPRoutesRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 14);
+  messageDesc(file_pkg_plugin_proto_plugin, 18);
 
 /**
  * @generated from message gameap.plugin.GetHTTPRoutesResponse
@@ -442,7 +606,7 @@ export type GetHTTPRoutesResponse = Message<"gameap.plugin.GetHTTPRoutesResponse
  * Use `create(GetHTTPRoutesResponseSchema)` to create a new message.
  */
 export const GetHTTPRoutesResponseSchema: GenMessage<GetHTTPRoutesResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 15);
+  messageDesc(file_pkg_plugin_proto_plugin, 19);
 
 /**
  * @generated from message gameap.plugin.HTTPRoute
@@ -479,7 +643,7 @@ export type HTTPRoute = Message<"gameap.plugin.HTTPRoute"> & {
  * Use `create(HTTPRouteSchema)` to create a new message.
  */
 export const HTTPRouteSchema: GenMessage<HTTPRoute> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 16);
+  messageDesc(file_pkg_plugin_proto_plugin, 20);
 
 /**
  * QueryParamValues supports multi-value query parameters (JSON API spec)
@@ -498,7 +662,7 @@ export type QueryParamValues = Message<"gameap.plugin.QueryParamValues"> & {
  * Use `create(QueryParamValuesSchema)` to create a new message.
  */
 export const QueryParamValuesSchema: GenMessage<QueryParamValues> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 17);
+  messageDesc(file_pkg_plugin_proto_plugin, 21);
 
 /**
  * Session contains user session data passed to plugins
@@ -527,7 +691,7 @@ export type Session = Message<"gameap.plugin.Session"> & {
  * Use `create(SessionSchema)` to create a new message.
  */
 export const SessionSchema: GenMessage<Session> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 18);
+  messageDesc(file_pkg_plugin_proto_plugin, 22);
 
 /**
  * @generated from message gameap.plugin.HTTPRequest
@@ -579,7 +743,7 @@ export type HTTPRequest = Message<"gameap.plugin.HTTPRequest"> & {
  * Use `create(HTTPRequestSchema)` to create a new message.
  */
 export const HTTPRequestSchema: GenMessage<HTTPRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 19);
+  messageDesc(file_pkg_plugin_proto_plugin, 23);
 
 /**
  * @generated from message gameap.plugin.HTTPResponse
@@ -599,6 +763,17 @@ export type HTTPResponse = Message<"gameap.plugin.HTTPResponse"> & {
    * @generated from field: bytes body = 3;
    */
   body: Uint8Array;
+
+  /**
+   * When set, body is ignored: the panel streams the referenced node file to
+   * the client itself, so the bytes never pass through the plugin. Requires
+   * the plugin's "files" grant (403 without it) and an authenticated client
+   * (401 otherwise, whatever the route's requires_auth says). Panels that
+   * predate this field ignore it and send an empty body.
+   *
+   * @generated from field: optional gameap.plugin.FileRef file = 4;
+   */
+  file?: FileRef | undefined;
 };
 
 /**
@@ -606,7 +781,46 @@ export type HTTPResponse = Message<"gameap.plugin.HTTPResponse"> & {
  * Use `create(HTTPResponseSchema)` to create a new message.
  */
 export const HTTPResponseSchema: GenMessage<HTTPResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 20);
+  messageDesc(file_pkg_plugin_proto_plugin, 24);
+
+/**
+ * FileRef points at a file on a node for HTTPResponse.file. The panel owns
+ * Content-Length and Content-Disposition (always an attachment); of the
+ * HTTPResponse.headers only Content-Type, Content-Language, Cache-Control,
+ * Expires, Pragma, Last-Modified, ETag, Vary and the plugin metadata
+ * headers X-Plugin and X-Plugin-* reach the client. Other X-* names
+ * (X-Accel-*, X-Sendfile, X-Frame-Options, …) are dropped like the rest.
+ *
+ * @generated from message gameap.plugin.FileRef
+ */
+export type FileRef = Message<"gameap.plugin.FileRef"> & {
+  /**
+   * @generated from field: uint64 node_id = 1;
+   */
+  nodeId: bigint;
+
+  /**
+   * Absolute node path, the same form gameap-nodefs accepts; ".." segments
+   * are rejected.
+   *
+   * @generated from field: string path = 2;
+   */
+  path: string;
+
+  /**
+   * Name offered to the client; empty means the base name of path.
+   *
+   * @generated from field: string filename = 3;
+   */
+  filename: string;
+};
+
+/**
+ * Describes the message gameap.plugin.FileRef.
+ * Use `create(FileRefSchema)` to create a new message.
+ */
+export const FileRefSchema: GenMessage<FileRef> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_proto_plugin, 25);
 
 /**
  * Frontend bundle request/response
@@ -621,7 +835,7 @@ export type GetFrontendBundleRequest = Message<"gameap.plugin.GetFrontendBundleR
  * Use `create(GetFrontendBundleRequestSchema)` to create a new message.
  */
 export const GetFrontendBundleRequestSchema: GenMessage<GetFrontendBundleRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 21);
+  messageDesc(file_pkg_plugin_proto_plugin, 26);
 
 /**
  * @generated from message gameap.plugin.GetFrontendBundleResponse
@@ -661,7 +875,7 @@ export type GetFrontendBundleResponse = Message<"gameap.plugin.GetFrontendBundle
  * Use `create(GetFrontendBundleResponseSchema)` to create a new message.
  */
 export const GetFrontendBundleResponseSchema: GenMessage<GetFrontendBundleResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 22);
+  messageDesc(file_pkg_plugin_proto_plugin, 27);
 
 /**
  * Server abilities (permissions) registration
@@ -685,7 +899,7 @@ export type ServerAbility = Message<"gameap.plugin.ServerAbility"> & {
  * Use `create(ServerAbilitySchema)` to create a new message.
  */
 export const ServerAbilitySchema: GenMessage<ServerAbility> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 23);
+  messageDesc(file_pkg_plugin_proto_plugin, 28);
 
 /**
  * @generated from message gameap.plugin.GetServerAbilitiesRequest
@@ -698,7 +912,7 @@ export type GetServerAbilitiesRequest = Message<"gameap.plugin.GetServerAbilitie
  * Use `create(GetServerAbilitiesRequestSchema)` to create a new message.
  */
 export const GetServerAbilitiesRequestSchema: GenMessage<GetServerAbilitiesRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 24);
+  messageDesc(file_pkg_plugin_proto_plugin, 29);
 
 /**
  * @generated from message gameap.plugin.GetServerAbilitiesResponse
@@ -715,7 +929,7 @@ export type GetServerAbilitiesResponse = Message<"gameap.plugin.GetServerAbiliti
  * Use `create(GetServerAbilitiesResponseSchema)` to create a new message.
  */
 export const GetServerAbilitiesResponseSchema: GenMessage<GetServerAbilitiesResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 25);
+  messageDesc(file_pkg_plugin_proto_plugin, 30);
 
 /**
  * Static assets (translations + frontend files) a plugin contributes.
@@ -741,7 +955,7 @@ export type AssetFile = Message<"gameap.plugin.AssetFile"> & {
  * Use `create(AssetFileSchema)` to create a new message.
  */
 export const AssetFileSchema: GenMessage<AssetFile> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 26);
+  messageDesc(file_pkg_plugin_proto_plugin, 31);
 
 /**
  * @generated from message gameap.plugin.GetAssetsRequest
@@ -754,7 +968,7 @@ export type GetAssetsRequest = Message<"gameap.plugin.GetAssetsRequest"> & {
  * Use `create(GetAssetsRequestSchema)` to create a new message.
  */
 export const GetAssetsRequestSchema: GenMessage<GetAssetsRequest> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 27);
+  messageDesc(file_pkg_plugin_proto_plugin, 32);
 
 /**
  * @generated from message gameap.plugin.GetAssetsResponse
@@ -780,7 +994,7 @@ export type GetAssetsResponse = Message<"gameap.plugin.GetAssetsResponse"> & {
  * Use `create(GetAssetsResponseSchema)` to create a new message.
  */
 export const GetAssetsResponseSchema: GenMessage<GetAssetsResponse> = /*@__PURE__*/
-  messageDesc(file_pkg_plugin_proto_plugin, 28);
+  messageDesc(file_pkg_plugin_proto_plugin, 33);
 
 /**
  * EventType defines all plugin event types
@@ -883,6 +1097,37 @@ export enum EventType {
   SERVER_DELETED = 122,
 
   /**
+   * Server settings (the key/value table) were saved; payload lists the
+   * settings that changed.
+   *
+   * @generated from enum value: EVENT_TYPE_SERVER_SETTINGS_CHANGED = 130;
+   */
+  SERVER_SETTINGS_CHANGED = 130,
+
+  /**
+   * User events. USER_PRE_DELETE is delivered synchronously and may be
+   * cancelled; the others are asynchronous.
+   *
+   * @generated from enum value: EVENT_TYPE_USER_CREATED = 200;
+   */
+  USER_CREATED = 200,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_USER_UPDATED = 201;
+   */
+  USER_UPDATED = 201,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_USER_PRE_DELETE = 202;
+   */
+  USER_PRE_DELETE = 202,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_USER_DELETED = 203;
+   */
+  USER_DELETED = 203,
+
+  /**
    * Task events
    *
    * @generated from enum value: EVENT_TYPE_DAEMON_TASK_CREATED = 300;
@@ -898,6 +1143,65 @@ export enum EventType {
    * @generated from enum value: EVENT_TYPE_DAEMON_TASK_FAILED = 302;
    */
   DAEMON_TASK_FAILED = 302,
+
+  /**
+   * The daemon picked the task up (status "working"); the daemon reports no
+   * progress percentage, so this is the only intermediate transition.
+   *
+   * @generated from enum value: EVENT_TYPE_DAEMON_TASK_STARTED = 303;
+   */
+  DAEMON_TASK_STARTED = 303,
+
+  /**
+   * Node events. NODE_PRE_DELETE is delivered synchronously and may be
+   * cancelled. NODE_ONLINE / NODE_OFFLINE follow the daemon session and are
+   * delivered on the panel instance that owns the session.
+   *
+   * @generated from enum value: EVENT_TYPE_NODE_CREATED = 400;
+   */
+  NODE_CREATED = 400,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_NODE_UPDATED = 401;
+   */
+  NODE_UPDATED = 401,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_NODE_PRE_DELETE = 402;
+   */
+  NODE_PRE_DELETE = 402,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_NODE_DELETED = 403;
+   */
+  NODE_DELETED = 403,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_NODE_ONLINE = 410;
+   */
+  NODE_ONLINE = 410,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_NODE_OFFLINE = 411;
+   */
+  NODE_OFFLINE = 411,
+
+  /**
+   * Plugin lifecycle events, never delivered to the plugin they describe.
+   *
+   * @generated from enum value: EVENT_TYPE_PLUGIN_LOADED = 500;
+   */
+  PLUGIN_LOADED = 500,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_PLUGIN_UNLOADED = 501;
+   */
+  PLUGIN_UNLOADED = 501,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_PLUGIN_ERROR = 502;
+   */
+  PLUGIN_ERROR = 502,
 }
 
 /**
