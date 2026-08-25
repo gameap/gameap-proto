@@ -272,7 +272,12 @@ pub struct WriteFileRequest {
     pub path: ::prost::alloc::string::String,
     #[prost(bytes="vec", tag="3")]
     pub content: ::prost::alloc::vec::Vec<u8>,
-    /// Octal mode applied after the write, e.g. 0755. 0 leaves the default.
+    /// Permission bits as an octal value, e.g. 0755; anything above 0o777 is
+    /// rejected, so a decimal literal like 755 errors instead of setting garbage
+    /// permissions, and setuid/setgid/sticky bits are not supported. 0 keeps the
+    /// login umask default. The content goes to a temporary name in the same
+    /// directory and is renamed into place (assumes a POSIX shell on the target);
+    /// an existing file is replaced and its previous permissions are not kept.
     #[prost(uint32, tag="4")]
     pub mode: u32,
     #[prost(uint32, tag="5")]

@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file pkg/plugin/sdk/storage/storage.proto.
  */
 export const file_pkg_plugin_sdk_storage_storage: GenFile = /*@__PURE__*/
-  fileDesc("CiRwa2cvcGx1Z2luL3Nkay9zdG9yYWdlL3N0b3JhZ2UucHJvdG8SGWdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UihAEKEVN0b3JhZ2VHZXRSZXF1ZXN0EgsKA2tleRgBIAEoCRIsCgtlbnRpdHlfdHlwZRgCIAEoDjISLmdhbWVhcC5FbnRpdHlUeXBlSACIAQESFgoJZW50aXR5X2lkGAMgASgESAGIAQFCDgoMX2VudGl0eV90eXBlQgwKCl9lbnRpdHlfaWQiRQoSU3RvcmFnZUdldFJlc3BvbnNlEhQKB3BheWxvYWQYASABKAxIAIgBARINCgVmb3VuZBgCIAEoCEIKCghfcGF5bG9hZCKVAQoRU3RvcmFnZVNldFJlcXVlc3QSCwoDa2V5GAEgASgJEiwKC2VudGl0eV90eXBlGAIgASgOMhIuZ2FtZWFwLkVudGl0eVR5cGVIAIgBARIWCgllbnRpdHlfaWQYAyABKARIAYgBARIPCgdwYXlsb2FkGAQgASgMQg4KDF9lbnRpdHlfdHlwZUIMCgpfZW50aXR5X2lkIkMKElN0b3JhZ2VTZXRSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQFCCAoGX2Vycm9yIocBChRTdG9yYWdlRGVsZXRlUmVxdWVzdBILCgNrZXkYASABKAkSLAoLZW50aXR5X3R5cGUYAiABKA4yEi5nYW1lYXAuRW50aXR5VHlwZUgAiAEBEhYKCWVudGl0eV9pZBgDIAEoBEgBiAEBQg4KDF9lbnRpdHlfdHlwZUIMCgpfZW50aXR5X2lkIigKFVN0b3JhZ2VEZWxldGVSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIIqABChJTdG9yYWdlTGlzdFJlcXVlc3QSFwoKa2V5X3ByZWZpeBgBIAEoCUgAiAEBEiwKC2VudGl0eV90eXBlGAIgASgOMhIuZ2FtZWFwLkVudGl0eVR5cGVIAYgBARIWCgllbnRpdHlfaWQYAyABKARIAogBAUINCgtfa2V5X3ByZWZpeEIOCgxfZW50aXR5X3R5cGVCDAoKX2VudGl0eV9pZCJPChNTdG9yYWdlTGlzdFJlc3BvbnNlEjgKB2VudHJpZXMYASADKAsyJy5nYW1lYXAucGx1Z2luLnNkay5zdG9yYWdlLlN0b3JhZ2VFbnRyeSKQAQoMU3RvcmFnZUVudHJ5EgsKA2tleRgBIAEoCRIsCgtlbnRpdHlfdHlwZRgCIAEoDjISLmdhbWVhcC5FbnRpdHlUeXBlSACIAQESFgoJZW50aXR5X2lkGAMgASgESAGIAQESDwoHcGF5bG9hZBgEIAEoDEIOCgxfZW50aXR5X3R5cGVCDAoKX2VudGl0eV9pZDKsAwoOU3RvcmFnZVNlcnZpY2USYgoDR2V0EiwuZ2FtZWFwLnBsdWdpbi5zZGsuc3RvcmFnZS5TdG9yYWdlR2V0UmVxdWVzdBotLmdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UuU3RvcmFnZUdldFJlc3BvbnNlEmIKA1NldBIsLmdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UuU3RvcmFnZVNldFJlcXVlc3QaLS5nYW1lYXAucGx1Z2luLnNkay5zdG9yYWdlLlN0b3JhZ2VTZXRSZXNwb25zZRJrCgZEZWxldGUSLy5nYW1lYXAucGx1Z2luLnNkay5zdG9yYWdlLlN0b3JhZ2VEZWxldGVSZXF1ZXN0GjAuZ2FtZWFwLnBsdWdpbi5zZGsuc3RvcmFnZS5TdG9yYWdlRGVsZXRlUmVzcG9uc2USZQoETGlzdBItLmdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UuU3RvcmFnZUxpc3RSZXF1ZXN0Gi4uZ2FtZWFwLnBsdWdpbi5zZGsuc3RvcmFnZS5TdG9yYWdlTGlzdFJlc3BvbnNlQjFaL2dpdGh1Yi5jb20vZ2FtZWFwL2dhbWVhcC9wa2cvcGx1Z2luL3Nkay9zdG9yYWdlYgZwcm90bzM", [file_pkg_proto_entity]);
+  fileDesc("CiRwa2cvcGx1Z2luL3Nkay9zdG9yYWdlL3N0b3JhZ2UucHJvdG8SGWdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UihAEKEVN0b3JhZ2VHZXRSZXF1ZXN0EgsKA2tleRgBIAEoCRIsCgtlbnRpdHlfdHlwZRgCIAEoDjISLmdhbWVhcC5FbnRpdHlUeXBlSACIAQESFgoJZW50aXR5X2lkGAMgASgESAGIAQFCDgoMX2VudGl0eV90eXBlQgwKCl9lbnRpdHlfaWQiYwoSU3RvcmFnZUdldFJlc3BvbnNlEhQKB3BheWxvYWQYASABKAxIAIgBARINCgVmb3VuZBgCIAEoCBISCgVlcnJvchgDIAEoCUgBiAEBQgoKCF9wYXlsb2FkQggKBl9lcnJvciKVAQoRU3RvcmFnZVNldFJlcXVlc3QSCwoDa2V5GAEgASgJEiwKC2VudGl0eV90eXBlGAIgASgOMhIuZ2FtZWFwLkVudGl0eVR5cGVIAIgBARIWCgllbnRpdHlfaWQYAyABKARIAYgBARIPCgdwYXlsb2FkGAQgASgMQg4KDF9lbnRpdHlfdHlwZUIMCgpfZW50aXR5X2lkIkMKElN0b3JhZ2VTZXRSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQFCCAoGX2Vycm9yIocBChRTdG9yYWdlRGVsZXRlUmVxdWVzdBILCgNrZXkYASABKAkSLAoLZW50aXR5X3R5cGUYAiABKA4yEi5nYW1lYXAuRW50aXR5VHlwZUgAiAEBEhYKCWVudGl0eV9pZBgDIAEoBEgBiAEBQg4KDF9lbnRpdHlfdHlwZUIMCgpfZW50aXR5X2lkIkYKFVN0b3JhZ2VEZWxldGVSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQFCCAoGX2Vycm9yIt4BChJTdG9yYWdlTGlzdFJlcXVlc3QSFwoKa2V5X3ByZWZpeBgBIAEoCUgAiAEBEiwKC2VudGl0eV90eXBlGAIgASgOMhIuZ2FtZWFwLkVudGl0eVR5cGVIAYgBARIWCgllbnRpdHlfaWQYAyABKARIAogBARISCgVsaW1pdBgEIAEoDUgDiAEBEhMKBm9mZnNldBgFIAEoDUgEiAEBQg0KC19rZXlfcHJlZml4Qg4KDF9lbnRpdHlfdHlwZUIMCgpfZW50aXR5X2lkQggKBl9saW1pdEIJCgdfb2Zmc2V0In8KE1N0b3JhZ2VMaXN0UmVzcG9uc2USOAoHZW50cmllcxgBIAMoCzInLmdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UuU3RvcmFnZUVudHJ5EhAKCGhhc19tb3JlGAIgASgIEhIKBWVycm9yGAMgASgJSACIAQFCCAoGX2Vycm9yIpABCgxTdG9yYWdlRW50cnkSCwoDa2V5GAEgASgJEiwKC2VudGl0eV90eXBlGAIgASgOMhIuZ2FtZWFwLkVudGl0eVR5cGVIAIgBARIWCgllbnRpdHlfaWQYAyABKARIAYgBARIPCgdwYXlsb2FkGAQgASgMQg4KDF9lbnRpdHlfdHlwZUIMCgpfZW50aXR5X2lkMqwDCg5TdG9yYWdlU2VydmljZRJiCgNHZXQSLC5nYW1lYXAucGx1Z2luLnNkay5zdG9yYWdlLlN0b3JhZ2VHZXRSZXF1ZXN0Gi0uZ2FtZWFwLnBsdWdpbi5zZGsuc3RvcmFnZS5TdG9yYWdlR2V0UmVzcG9uc2USYgoDU2V0EiwuZ2FtZWFwLnBsdWdpbi5zZGsuc3RvcmFnZS5TdG9yYWdlU2V0UmVxdWVzdBotLmdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UuU3RvcmFnZVNldFJlc3BvbnNlEmsKBkRlbGV0ZRIvLmdhbWVhcC5wbHVnaW4uc2RrLnN0b3JhZ2UuU3RvcmFnZURlbGV0ZVJlcXVlc3QaMC5nYW1lYXAucGx1Z2luLnNkay5zdG9yYWdlLlN0b3JhZ2VEZWxldGVSZXNwb25zZRJlCgRMaXN0Ei0uZ2FtZWFwLnBsdWdpbi5zZGsuc3RvcmFnZS5TdG9yYWdlTGlzdFJlcXVlc3QaLi5nYW1lYXAucGx1Z2luLnNkay5zdG9yYWdlLlN0b3JhZ2VMaXN0UmVzcG9uc2VCMVovZ2l0aHViLmNvbS9nYW1lYXAvZ2FtZWFwL3BrZy9wbHVnaW4vc2RrL3N0b3JhZ2ViBnByb3RvMw", [file_pkg_proto_entity]);
 
 /**
  * @generated from message gameap.plugin.sdk.storage.StorageGetRequest
@@ -54,6 +54,14 @@ export type StorageGetResponse = Message<"gameap.plugin.sdk.storage.StorageGetRe
    * @generated from field: bool found = 2;
    */
   found: boolean;
+
+  /**
+   * Set when the read did not happen; the panel reports a fixed message
+   * rather than the database error behind it.
+   *
+   * @generated from field: optional string error = 3;
+   */
+  error?: string | undefined;
 };
 
 /**
@@ -152,6 +160,11 @@ export type StorageDeleteResponse = Message<"gameap.plugin.sdk.storage.StorageDe
    * @generated from field: bool success = 1;
    */
   success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
 };
 
 /**
@@ -179,6 +192,19 @@ export type StorageListRequest = Message<"gameap.plugin.sdk.storage.StorageListR
    * @generated from field: optional uint64 entity_id = 3;
    */
   entityId?: bigint | undefined;
+
+  /**
+   * Page window over the matching entries, in insertion order. limit 0 (or
+   * a plugin built before these fields existed) returns every entry.
+   *
+   * @generated from field: optional uint32 limit = 4;
+   */
+  limit?: number | undefined;
+
+  /**
+   * @generated from field: optional uint32 offset = 5;
+   */
+  offset?: number | undefined;
 };
 
 /**
@@ -196,6 +222,19 @@ export type StorageListResponse = Message<"gameap.plugin.sdk.storage.StorageList
    * @generated from field: repeated gameap.plugin.sdk.storage.StorageEntry entries = 1;
    */
   entries: StorageEntry[];
+
+  /**
+   * has_more is set when a limit was given and entries remain beyond the
+   * window.
+   *
+   * @generated from field: bool has_more = 2;
+   */
+  hasMore: boolean;
+
+  /**
+   * @generated from field: optional string error = 3;
+   */
+  error?: string | undefined;
 };
 
 /**

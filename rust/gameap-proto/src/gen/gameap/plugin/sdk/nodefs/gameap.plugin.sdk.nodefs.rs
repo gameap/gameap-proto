@@ -172,6 +172,231 @@ pub struct ChmodResponse {
     #[prost(string, optional, tag="2")]
     pub error: ::core::option::Option<::prost::alloc::string::String>,
 }
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HashRequest {
+    #[prost(uint64, tag="1")]
+    pub node_id: u64,
+    #[prost(string, repeated, tag="2")]
+    pub paths: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(enumeration="HashAlgorithm", tag="3")]
+    pub algorithm: i32,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct FileHash {
+    #[prost(string, tag="1")]
+    pub path: ::prost::alloc::string::String,
+    /// Lowercase hex, empty when error is set.
+    #[prost(string, tag="2")]
+    pub hash: ::prost::alloc::string::String,
+    #[prost(uint64, tag="3")]
+    pub size: u64,
+    #[prost(string, optional, tag="4")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct HashResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(enumeration="HashAlgorithm", tag="3")]
+    pub algorithm: i32,
+    #[prost(message, repeated, tag="4")]
+    pub results: ::prost::alloc::vec::Vec<FileHash>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateArchiveRequest {
+    #[prost(uint64, tag="1")]
+    pub node_id: u64,
+    #[prost(string, tag="2")]
+    pub archive_path: ::prost::alloc::string::String,
+    #[prost(enumeration="ArchiveFormat", tag="3")]
+    pub format: i32,
+    /// Entry names are stored relative to base_path.
+    #[prost(string, tag="4")]
+    pub base_path: ::prost::alloc::string::String,
+    /// Absolute node paths, each must reside under base_path (the panel rebases
+    /// them onto base_path for the daemon and rejects sources outside it).
+    #[prost(string, repeated, tag="5")]
+    pub sources: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// Unset = format default, 0 = store, 1..9.
+    #[prost(int32, optional, tag="6")]
+    pub compression_level: ::core::option::Option<i32>,
+    #[prost(bool, tag="7")]
+    pub overwrite: bool,
+    /// 0 = panel default; both guard decompression/packing runaway.
+    #[prost(uint64, tag="8")]
+    pub max_total_bytes: u64,
+    #[prost(uint32, tag="9")]
+    pub max_files: u32,
+    /// 0 = panel default; for blocking calls this is also the wait budget and
+    /// is additionally capped by the guest call deadline.
+    #[prost(uint32, tag="10")]
+    pub timeout_seconds: u32,
+    /// Opt into HandleArchiveProgress delivery (Start* variants only).
+    #[prost(bool, tag="11")]
+    pub report_progress: bool,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ExtractArchiveRequest {
+    #[prost(uint64, tag="1")]
+    pub node_id: u64,
+    #[prost(string, tag="2")]
+    pub archive_path: ::prost::alloc::string::String,
+    #[prost(string, tag="3")]
+    pub destination: ::prost::alloc::string::String,
+    #[prost(enumeration="ArchiveFormat", tag="4")]
+    pub format: i32,
+    #[prost(bool, tag="5")]
+    pub create_destination: bool,
+    #[prost(enumeration="ArchiveConflictPolicy", tag="6")]
+    pub conflict_policy: i32,
+    #[prost(bool, tag="7")]
+    pub preserve_permissions: bool,
+    #[prost(uint64, tag="8")]
+    pub max_total_bytes: u64,
+    #[prost(uint32, tag="9")]
+    pub max_files: u32,
+    #[prost(uint32, tag="10")]
+    pub timeout_seconds: u32,
+    #[prost(bool, tag="11")]
+    pub report_progress: bool,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct StartArchiveResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, tag="3")]
+    pub operation_id: ::prost::alloc::string::String,
+}
+/// success=false: validation or start error. success=true, completed=false:
+/// the operation started but the wait budget ran out — it keeps running,
+/// poll GetArchiveOperation with operation_id. completed=true: op_success and
+/// the final fields describe the outcome.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ArchiveSyncResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, tag="3")]
+    pub operation_id: ::prost::alloc::string::String,
+    #[prost(bool, tag="4")]
+    pub completed: bool,
+    #[prost(bool, tag="5")]
+    pub op_success: bool,
+    #[prost(string, optional, tag="6")]
+    pub op_error: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(uint32, tag="7")]
+    pub files_processed: u32,
+    #[prost(uint64, tag="8")]
+    pub bytes_processed: u64,
+    #[prost(uint64, tag="9")]
+    pub archive_size: u64,
+    #[prost(uint32, tag="10")]
+    pub skipped_count: u32,
+    #[prost(enumeration="ArchiveFormat", tag="11")]
+    pub format: i32,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CancelArchiveRequest {
+    #[prost(string, tag="1")]
+    pub operation_id: ::prost::alloc::string::String,
+    #[prost(string, tag="2")]
+    pub reason: ::prost::alloc::string::String,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CancelArchiveResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetArchiveOperationRequest {
+    #[prost(string, tag="1")]
+    pub operation_id: ::prost::alloc::string::String,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetArchiveOperationResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    /// found=false: unknown here — never started by this plugin on this panel
+    /// instance, or already expired.
+    #[prost(bool, tag="3")]
+    pub found: bool,
+    #[prost(enumeration="ArchiveOperationStatus", tag="4")]
+    pub status: i32,
+    #[prost(uint32, tag="5")]
+    pub files_processed: u32,
+    #[prost(uint32, tag="6")]
+    pub files_total: u32,
+    #[prost(uint64, tag="7")]
+    pub bytes_processed: u64,
+    #[prost(uint64, tag="8")]
+    pub bytes_total: u64,
+    #[prost(string, tag="9")]
+    pub current_entry: ::prost::alloc::string::String,
+    /// Final fields, set when status is not RUNNING.
+    #[prost(bool, tag="10")]
+    pub op_success: bool,
+    #[prost(string, optional, tag="11")]
+    pub op_error: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(uint64, tag="12")]
+    pub archive_size: u64,
+    #[prost(uint32, tag="13")]
+    pub skipped_count: u32,
+    #[prost(enumeration="ArchiveFormat", tag="14")]
+    pub format: i32,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HandleArchiveProgressRequest {
+    #[prost(string, tag="1")]
+    pub operation_id: ::prost::alloc::string::String,
+    #[prost(uint64, tag="2")]
+    pub node_id: u64,
+    #[prost(uint32, tag="3")]
+    pub files_processed: u32,
+    #[prost(uint32, tag="4")]
+    pub files_total: u32,
+    #[prost(uint64, tag="5")]
+    pub bytes_processed: u64,
+    #[prost(uint64, tag="6")]
+    pub bytes_total: u64,
+    #[prost(string, tag="7")]
+    pub current_entry: ::prost::alloc::string::String,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HandleArchiveProgressResponse {
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HandleArchiveCompletedRequest {
+    #[prost(string, tag="1")]
+    pub operation_id: ::prost::alloc::string::String,
+    #[prost(uint64, tag="2")]
+    pub node_id: u64,
+    #[prost(bool, tag="3")]
+    pub success: bool,
+    #[prost(string, optional, tag="4")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(uint32, tag="5")]
+    pub files_processed: u32,
+    #[prost(uint64, tag="6")]
+    pub bytes_processed: u64,
+    #[prost(uint64, tag="7")]
+    pub archive_size: u64,
+    #[prost(uint32, tag="8")]
+    pub skipped_count: u32,
+    #[prost(enumeration="ArchiveFormat", tag="9")]
+    pub format: i32,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HandleArchiveCompletedResponse {
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum FileType {
@@ -212,6 +437,176 @@ impl FileType {
             "FILE_TYPE_NAMED_PIPE" => Some(Self::NamedPipe),
             "FILE_TYPE_SYMLINK" => Some(Self::Symlink),
             "FILE_TYPE_SOCKET" => Some(Self::Socket),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum HashAlgorithm {
+    /// Unspecified is treated as SHA256.
+    Unspecified = 0,
+    Md5 = 1,
+    Sha1 = 2,
+    Sha256 = 3,
+    Sha512 = 4,
+    Crc32 = 5,
+    Crc64 = 6,
+}
+impl HashAlgorithm {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "HASH_ALGORITHM_UNSPECIFIED",
+            Self::Md5 => "HASH_ALGORITHM_MD5",
+            Self::Sha1 => "HASH_ALGORITHM_SHA1",
+            Self::Sha256 => "HASH_ALGORITHM_SHA256",
+            Self::Sha512 => "HASH_ALGORITHM_SHA512",
+            Self::Crc32 => "HASH_ALGORITHM_CRC32",
+            Self::Crc64 => "HASH_ALGORITHM_CRC64",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "HASH_ALGORITHM_UNSPECIFIED" => Some(Self::Unspecified),
+            "HASH_ALGORITHM_MD5" => Some(Self::Md5),
+            "HASH_ALGORITHM_SHA1" => Some(Self::Sha1),
+            "HASH_ALGORITHM_SHA256" => Some(Self::Sha256),
+            "HASH_ALGORITHM_SHA512" => Some(Self::Sha512),
+            "HASH_ALGORITHM_CRC32" => Some(Self::Crc32),
+            "HASH_ALGORITHM_CRC64" => Some(Self::Crc64),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum ArchiveFormat {
+    /// Unspecified: extraction resolves the format by magic bytes or
+    /// extension, creation resolves it by the archive path extension.
+    Unspecified = 0,
+    Zip = 1,
+    Tar = 2,
+    TarGz = 3,
+    TarBz2 = 4,
+    TarXz = 5,
+    TarZstd = 6,
+    Gz = 7,
+    Bz2 = 8,
+    Xz = 9,
+    Zstd = 10,
+    /// Extraction only: requesting these for creation is rejected.
+    ArchiveFormat7z = 11,
+    Rar = 12,
+}
+impl ArchiveFormat {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "ARCHIVE_FORMAT_UNSPECIFIED",
+            Self::Zip => "ARCHIVE_FORMAT_ZIP",
+            Self::Tar => "ARCHIVE_FORMAT_TAR",
+            Self::TarGz => "ARCHIVE_FORMAT_TAR_GZ",
+            Self::TarBz2 => "ARCHIVE_FORMAT_TAR_BZ2",
+            Self::TarXz => "ARCHIVE_FORMAT_TAR_XZ",
+            Self::TarZstd => "ARCHIVE_FORMAT_TAR_ZSTD",
+            Self::Gz => "ARCHIVE_FORMAT_GZ",
+            Self::Bz2 => "ARCHIVE_FORMAT_BZ2",
+            Self::Xz => "ARCHIVE_FORMAT_XZ",
+            Self::Zstd => "ARCHIVE_FORMAT_ZSTD",
+            Self::ArchiveFormat7z => "ARCHIVE_FORMAT_7Z",
+            Self::Rar => "ARCHIVE_FORMAT_RAR",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "ARCHIVE_FORMAT_UNSPECIFIED" => Some(Self::Unspecified),
+            "ARCHIVE_FORMAT_ZIP" => Some(Self::Zip),
+            "ARCHIVE_FORMAT_TAR" => Some(Self::Tar),
+            "ARCHIVE_FORMAT_TAR_GZ" => Some(Self::TarGz),
+            "ARCHIVE_FORMAT_TAR_BZ2" => Some(Self::TarBz2),
+            "ARCHIVE_FORMAT_TAR_XZ" => Some(Self::TarXz),
+            "ARCHIVE_FORMAT_TAR_ZSTD" => Some(Self::TarZstd),
+            "ARCHIVE_FORMAT_GZ" => Some(Self::Gz),
+            "ARCHIVE_FORMAT_BZ2" => Some(Self::Bz2),
+            "ARCHIVE_FORMAT_XZ" => Some(Self::Xz),
+            "ARCHIVE_FORMAT_ZSTD" => Some(Self::Zstd),
+            "ARCHIVE_FORMAT_7Z" => Some(Self::ArchiveFormat7z),
+            "ARCHIVE_FORMAT_RAR" => Some(Self::Rar),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum ArchiveConflictPolicy {
+    /// same as ERROR
+    Unspecified = 0,
+    Error = 1,
+    Skip = 2,
+    Overwrite = 3,
+}
+impl ArchiveConflictPolicy {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "ARCHIVE_CONFLICT_POLICY_UNSPECIFIED",
+            Self::Error => "ARCHIVE_CONFLICT_POLICY_ERROR",
+            Self::Skip => "ARCHIVE_CONFLICT_POLICY_SKIP",
+            Self::Overwrite => "ARCHIVE_CONFLICT_POLICY_OVERWRITE",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "ARCHIVE_CONFLICT_POLICY_UNSPECIFIED" => Some(Self::Unspecified),
+            "ARCHIVE_CONFLICT_POLICY_ERROR" => Some(Self::Error),
+            "ARCHIVE_CONFLICT_POLICY_SKIP" => Some(Self::Skip),
+            "ARCHIVE_CONFLICT_POLICY_OVERWRITE" => Some(Self::Overwrite),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum ArchiveOperationStatus {
+    Unspecified = 0,
+    Running = 1,
+    Completed = 2,
+    /// Includes canceled operations; op_error starts with "canceled" then.
+    Error = 3,
+}
+impl ArchiveOperationStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "ARCHIVE_OPERATION_STATUS_UNSPECIFIED",
+            Self::Running => "ARCHIVE_OPERATION_STATUS_RUNNING",
+            Self::Completed => "ARCHIVE_OPERATION_STATUS_COMPLETED",
+            Self::Error => "ARCHIVE_OPERATION_STATUS_ERROR",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "ARCHIVE_OPERATION_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "ARCHIVE_OPERATION_STATUS_RUNNING" => Some(Self::Running),
+            "ARCHIVE_OPERATION_STATUS_COMPLETED" => Some(Self::Completed),
+            "ARCHIVE_OPERATION_STATUS_ERROR" => Some(Self::Error),
             _ => None,
         }
     }

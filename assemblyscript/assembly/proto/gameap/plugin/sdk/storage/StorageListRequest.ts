@@ -15,6 +15,12 @@ export class StorageListRequest {
 
     writer.uint32(24);
     writer.uint64(message.entityId);
+
+    writer.uint32(32);
+    writer.uint32(message.limit);
+
+    writer.uint32(40);
+    writer.uint32(message.offset);
   }
 
   static decode(reader: Reader, length: i32): StorageListRequest {
@@ -36,6 +42,14 @@ export class StorageListRequest {
           message.entityId = reader.uint64();
           break;
 
+        case 4:
+          message.limit = reader.uint32();
+          break;
+
+        case 5:
+          message.offset = reader.uint32();
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -48,14 +62,20 @@ export class StorageListRequest {
   keyPrefix: string;
   entityType: EntityType;
   entityId: u64;
+  limit: u32;
+  offset: u32;
 
   constructor(
     keyPrefix: string = "",
     entityType: EntityType = 0,
-    entityId: u64 = 0
+    entityId: u64 = 0,
+    limit: u32 = 0,
+    offset: u32 = 0
   ) {
     this.keyPrefix = keyPrefix;
     this.entityType = entityType;
     this.entityId = entityId;
+    this.limit = limit;
+    this.offset = offset;
   }
 }

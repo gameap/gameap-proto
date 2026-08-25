@@ -15,6 +15,10 @@ pub struct StorageGetResponse {
     pub payload: ::core::option::Option<::prost::alloc::vec::Vec<u8>>,
     #[prost(bool, tag="2")]
     pub found: bool,
+    /// Set when the read did not happen; the panel reports a fixed message
+    /// rather than the database error behind it.
+    #[prost(string, optional, tag="3")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StorageSetRequest {
@@ -43,10 +47,12 @@ pub struct StorageDeleteRequest {
     #[prost(uint64, optional, tag="3")]
     pub entity_id: ::core::option::Option<u64>,
 }
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StorageDeleteResponse {
     #[prost(bool, tag="1")]
     pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StorageListRequest {
@@ -56,11 +62,23 @@ pub struct StorageListRequest {
     pub entity_type: ::core::option::Option<i32>,
     #[prost(uint64, optional, tag="3")]
     pub entity_id: ::core::option::Option<u64>,
+    /// Page window over the matching entries, in insertion order. limit 0 (or
+    /// a plugin built before these fields existed) returns every entry.
+    #[prost(uint32, optional, tag="4")]
+    pub limit: ::core::option::Option<u32>,
+    #[prost(uint32, optional, tag="5")]
+    pub offset: ::core::option::Option<u32>,
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StorageListResponse {
     #[prost(message, repeated, tag="1")]
     pub entries: ::prost::alloc::vec::Vec<StorageEntry>,
+    /// has_more is set when a limit was given and entries remain beyond the
+    /// window.
+    #[prost(bool, tag="2")]
+    pub has_more: bool,
+    #[prost(string, optional, tag="3")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StorageEntry {

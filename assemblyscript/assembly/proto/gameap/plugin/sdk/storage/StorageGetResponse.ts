@@ -11,6 +11,9 @@ export class StorageGetResponse {
 
     writer.uint32(16);
     writer.bool(message.found);
+
+    writer.uint32(26);
+    writer.string(message.error);
   }
 
   static decode(reader: Reader, length: i32): StorageGetResponse {
@@ -28,6 +31,10 @@ export class StorageGetResponse {
           message.found = reader.bool();
           break;
 
+        case 3:
+          message.error = reader.string();
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -39,9 +46,15 @@ export class StorageGetResponse {
 
   payload: Uint8Array;
   found: bool;
+  error: string;
 
-  constructor(payload: Uint8Array = new Uint8Array(0), found: bool = false) {
+  constructor(
+    payload: Uint8Array = new Uint8Array(0),
+    found: bool = false,
+    error: string = ""
+  ) {
     this.payload = payload;
     this.found = found;
+    this.error = error;
   }
 }

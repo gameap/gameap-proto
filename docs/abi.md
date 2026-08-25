@@ -113,7 +113,7 @@ signature `(ptr: u32, size: u32) -> u64`:
 | `gameap-http` | `fetch` |
 | `gameap-storage` | `get`, `set`, `delete`, `list` |
 | `gameap-secrets` | `get`, `set`, `delete`, `list_keys` |
-| `gameap-host` | `get_grants`, `get_config`, `get_host_info`, `report_status` (open to every plugin; panels newer than 4.4.2) |
+| `gameap-host` | `get_grants`, `get_host_info` (open to every plugin; panels newer than 4.4.2). `get_config` and `report_status` are declared here but are **not on every panel that has the module** — an import the host does not export makes the whole module fail to load, so call them only against a panel known to provide them. |
 | `gameap-servercontrol` | `start_server`, `stop_server`, `restart_server`, `update_server`, `install_server`, `reinstall_server` |
 | `gameap-servers` | `find_servers`, `get_server`, `save_server`, `delete_server` |
 | `gameap-users` | `find_users`, `get_user` |
@@ -122,7 +122,7 @@ signature `(ptr: u32, size: u32) -> u64`:
 | `gameap-gamemods` | `find_game_mods`, `get_game_mod` |
 | `gameap-daemontasks` | `find_daemon_tasks`, `create_daemon_task` |
 | `gameap-serversettings` | `find_server_settings`, `save_server_setting` |
-| `gameap-nodefs` | `read_dir`, `mk_dir`, `copy`, `move`, `download`, `upload`, `remove`, `get_file_info`, `chmod` |
+| `gameap-nodefs` | `read_dir`, `mk_dir`, `copy`, `move`, `download`, `upload`, `remove`, `get_file_info`, `chmod`, `hash`, `create_archive`, `extract_archive`, `start_create_archive`, `start_extract_archive`, `cancel_archive`, `get_archive_operation` (the last seven on panels newer than 4.4.2). Reads need `files_read`, writes and archiving need `files`. `download` and `upload` carry the whole file in one message and are capped by `PLUGIN_NODEFS_MAX_INLINE` (32 MiB by default) — there is no ranged read, so a larger file is only reachable through an archive or `HTTPResponse.file`. |
 | `gameap-nodecmd` | `execute_command` |
 | `gameap-net` | `send`, `recv`, `close` |
 | `gameap-rbac` | see `proto/pkg/plugin/sdk/rbac` |
@@ -152,6 +152,15 @@ Request/response message types for each function are the RPCs of the correspondi
    unknown subscriptions and never raises them. `USER_PRE_DELETE` and
    `NODE_PRE_DELETE` are cancellable like the `SERVER_PRE_*` events.
    A response with `HTTPResponse.file` set (panels newer than 4.4.2; requires the
-   plugin's `files` grant) makes the panel stream that node file to the client
-   instead of `body`; older panels ignore the field and send an empty body.
+   plugin's `files_read` grant, which `files` includes, and an authenticated
+   client whatever the route's `requires_auth` says) makes the panel stream that
+   node file to the client instead of `body`; older panels ignore the field and
+   send an empty body. The transfer runs after the guest call returns, so neither
+   the call deadline nor the plugin's call gate bounds the file size. The panel
+   owns `Content-Disposition` (always an attachment) and re-parses `Content-Type`;
+   of the plugin's headers only `Content-Type`, `Content-Language`,
+   `Cache-Control`, `Expires`, `Pragma`, `Last-Modified`, `ETag`, `Vary` and
+   `X-Plugin*` reach the client. `..` path segments are refused, `Range` is not
+   served (`Accept-Ranges: none`, so an interrupted download restarts) and no
+   `Content-Length` is declared, so the client sees neither size nor progress.
 4. `shutdown` on unload.

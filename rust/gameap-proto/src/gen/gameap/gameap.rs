@@ -757,6 +757,9 @@ pub struct CreateArchiveParams {
     pub format: i32,
     #[prost(string, tag="3")]
     pub base_path: ::prost::alloc::string::String,
+    /// Resolved relative to base_path, unlike every other path in this file; the
+    /// source string itself becomes the entry name inside the archive. "." (or
+    /// "") stores the children of base_path without a "." entry.
     #[prost(string, repeated, tag="4")]
     pub sources: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
     /// unset = format default, 0 = store, 1..9

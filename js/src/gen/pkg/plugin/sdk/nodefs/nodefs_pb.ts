@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file pkg/plugin/sdk/nodefs/nodefs.proto.
  */
 export const file_pkg_plugin_sdk_nodefs_nodefs: GenFile = /*@__PURE__*/
-  fileDesc("CiJwa2cvcGx1Z2luL3Nkay9ub2RlZnMvbm9kZWZzLnByb3RvEhhnYW1lYXAucGx1Z2luLnNkay5ub2RlZnMihAEKCEZpbGVJbmZvEgwKBG5hbWUYASABKAkSDAoEc2l6ZRgCIAEoBBIVCg1tb2RpZmllZF90aW1lGAMgASgEEjAKBHR5cGUYBCABKA4yIi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuRmlsZVR5cGUSEwoLcGVybWlzc2lvbnMYBSABKA0iwwEKC0ZpbGVEZXRhaWxzEgwKBG5hbWUYASABKAkSDAoEbWltZRgCIAEoCRIMCgRzaXplGAMgASgEEhkKEW1vZGlmaWNhdGlvbl90aW1lGAQgASgEEhMKC2FjY2Vzc190aW1lGAUgASgEEhMKC2NyZWF0ZV90aW1lGAYgASgEEhMKC3Blcm1pc3Npb25zGAcgASgNEjAKBHR5cGUYCCABKA4yIi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuRmlsZVR5cGUiLwoOUmVhZERpclJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBIMCgRwYXRoGAIgASgJImIKD1JlYWREaXJSZXNwb25zZRIxCgVmaWxlcxgBIAMoCzIiLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5GaWxlSW5mbxISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciItCgxNa0RpclJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBIMCgRwYXRoGAIgASgJIj4KDU1rRGlyUmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciJDCgtDb3B5UmVxdWVzdBIPCgdub2RlX2lkGAEgASgEEg4KBnNvdXJjZRgCIAEoCRITCgtkZXN0aW5hdGlvbhgDIAEoCSI9CgxDb3B5UmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciJDCgtNb3ZlUmVxdWVzdBIPCgdub2RlX2lkGAEgASgEEg4KBnNvdXJjZRgCIAEoCRITCgtkZXN0aW5hdGlvbhgDIAEoCSI9CgxNb3ZlUmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciIwCg9Eb3dubG9hZFJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBIMCgRwYXRoGAIgASgJIkEKEERvd25sb2FkUmVzcG9uc2USDwoHY29udGVudBgBIAEoDBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciJUCg1VcGxvYWRSZXF1ZXN0Eg8KB25vZGVfaWQYASABKAQSDAoEcGF0aBgCIAEoCRIPCgdjb250ZW50GAMgASgMEhMKC3Blcm1pc3Npb25zGAQgASgNIj8KDlVwbG9hZFJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiQQoNUmVtb3ZlUmVxdWVzdBIPCgdub2RlX2lkGAEgASgEEgwKBHBhdGgYAiABKAkSEQoJcmVjdXJzaXZlGAMgASgIIj8KDlJlbW92ZVJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiMwoSR2V0RmlsZUluZm9SZXF1ZXN0Eg8KB25vZGVfaWQYASABKAQSDAoEcGF0aBgCIAEoCSKFAQoTR2V0RmlsZUluZm9SZXNwb25zZRI4CgRmaWxlGAEgASgLMiUuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkZpbGVEZXRhaWxzSACIAQESDQoFZm91bmQYAiABKAgSEgoFZXJyb3IYAyABKAlIAYgBAUIHCgVfZmlsZUIICgZfZXJyb3IiQgoMQ2htb2RSZXF1ZXN0Eg8KB25vZGVfaWQYASABKAQSDAoEcGF0aBgCIAEoCRITCgtwZXJtaXNzaW9ucxgDIAEoDSI+Cg1DaG1vZFJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IqwQEKCEZpbGVUeXBlEhUKEUZJTEVfVFlQRV9VTktOT1dOEAASEQoNRklMRV9UWVBFX0RJUhABEhIKDkZJTEVfVFlQRV9GSUxFEAISFAoQRklMRV9UWVBFX0RFVklDRRADEhoKFkZJTEVfVFlQRV9CTE9DS19ERVZJQ0UQBBIYChRGSUxFX1RZUEVfTkFNRURfUElQRRAFEhUKEUZJTEVfVFlQRV9TWU1MSU5LEAYSFAoQRklMRV9UWVBFX1NPQ0tFVBAHMtoGCg1Ob2RlRlNTZXJ2aWNlEl4KB1JlYWREaXISKC5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuUmVhZERpclJlcXVlc3QaKS5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuUmVhZERpclJlc3BvbnNlElgKBU1rRGlyEiYuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLk1rRGlyUmVxdWVzdBonLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5Na0RpclJlc3BvbnNlElUKBENvcHkSJS5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuQ29weVJlcXVlc3QaJi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuQ29weVJlc3BvbnNlElUKBE1vdmUSJS5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuTW92ZVJlcXVlc3QaJi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuTW92ZVJlc3BvbnNlEmEKCERvd25sb2FkEikuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkRvd25sb2FkUmVxdWVzdBoqLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5Eb3dubG9hZFJlc3BvbnNlElsKBlVwbG9hZBInLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5VcGxvYWRSZXF1ZXN0GiguZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLlVwbG9hZFJlc3BvbnNlElsKBlJlbW92ZRInLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5SZW1vdmVSZXF1ZXN0GiguZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLlJlbW92ZVJlc3BvbnNlEmoKC0dldEZpbGVJbmZvEiwuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkdldEZpbGVJbmZvUmVxdWVzdBotLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5HZXRGaWxlSW5mb1Jlc3BvbnNlElgKBUNobW9kEiYuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkNobW9kUmVxdWVzdBonLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5DaG1vZFJlc3BvbnNlQjBaLmdpdGh1Yi5jb20vZ2FtZWFwL2dhbWVhcC9wa2cvcGx1Z2luL3Nkay9ub2RlZnNiBnByb3RvMw");
+  fileDesc("CiJwa2cvcGx1Z2luL3Nkay9ub2RlZnMvbm9kZWZzLnByb3RvEhhnYW1lYXAucGx1Z2luLnNkay5ub2RlZnMihAEKCEZpbGVJbmZvEgwKBG5hbWUYASABKAkSDAoEc2l6ZRgCIAEoBBIVCg1tb2RpZmllZF90aW1lGAMgASgEEjAKBHR5cGUYBCABKA4yIi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuRmlsZVR5cGUSEwoLcGVybWlzc2lvbnMYBSABKA0iwwEKC0ZpbGVEZXRhaWxzEgwKBG5hbWUYASABKAkSDAoEbWltZRgCIAEoCRIMCgRzaXplGAMgASgEEhkKEW1vZGlmaWNhdGlvbl90aW1lGAQgASgEEhMKC2FjY2Vzc190aW1lGAUgASgEEhMKC2NyZWF0ZV90aW1lGAYgASgEEhMKC3Blcm1pc3Npb25zGAcgASgNEjAKBHR5cGUYCCABKA4yIi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuRmlsZVR5cGUiLwoOUmVhZERpclJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBIMCgRwYXRoGAIgASgJImIKD1JlYWREaXJSZXNwb25zZRIxCgVmaWxlcxgBIAMoCzIiLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5GaWxlSW5mbxISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciItCgxNa0RpclJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBIMCgRwYXRoGAIgASgJIj4KDU1rRGlyUmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciJDCgtDb3B5UmVxdWVzdBIPCgdub2RlX2lkGAEgASgEEg4KBnNvdXJjZRgCIAEoCRITCgtkZXN0aW5hdGlvbhgDIAEoCSI9CgxDb3B5UmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciJDCgtNb3ZlUmVxdWVzdBIPCgdub2RlX2lkGAEgASgEEg4KBnNvdXJjZRgCIAEoCRITCgtkZXN0aW5hdGlvbhgDIAEoCSI9CgxNb3ZlUmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciIwCg9Eb3dubG9hZFJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBIMCgRwYXRoGAIgASgJIkEKEERvd25sb2FkUmVzcG9uc2USDwoHY29udGVudBgBIAEoDBISCgVlcnJvchgCIAEoCUgAiAEBQggKBl9lcnJvciJUCg1VcGxvYWRSZXF1ZXN0Eg8KB25vZGVfaWQYASABKAQSDAoEcGF0aBgCIAEoCRIPCgdjb250ZW50GAMgASgMEhMKC3Blcm1pc3Npb25zGAQgASgNIj8KDlVwbG9hZFJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiQQoNUmVtb3ZlUmVxdWVzdBIPCgdub2RlX2lkGAEgASgEEgwKBHBhdGgYAiABKAkSEQoJcmVjdXJzaXZlGAMgASgIIj8KDlJlbW92ZVJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiMwoSR2V0RmlsZUluZm9SZXF1ZXN0Eg8KB25vZGVfaWQYASABKAQSDAoEcGF0aBgCIAEoCSKFAQoTR2V0RmlsZUluZm9SZXNwb25zZRI4CgRmaWxlGAEgASgLMiUuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkZpbGVEZXRhaWxzSACIAQESDQoFZm91bmQYAiABKAgSEgoFZXJyb3IYAyABKAlIAYgBAUIHCgVfZmlsZUIICgZfZXJyb3IiQgoMQ2htb2RSZXF1ZXN0Eg8KB25vZGVfaWQYASABKAQSDAoEcGF0aBgCIAEoCRITCgtwZXJtaXNzaW9ucxgDIAEoDSI+Cg1DaG1vZFJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiaQoLSGFzaFJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBINCgVwYXRocxgCIAMoCRI6CglhbGdvcml0aG0YAyABKA4yJy5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuSGFzaEFsZ29yaXRobSJSCghGaWxlSGFzaBIMCgRwYXRoGAEgASgJEgwKBGhhc2gYAiABKAkSDAoEc2l6ZRgDIAEoBBISCgVlcnJvchgEIAEoCUgAiAEBQggKBl9lcnJvciKuAQoMSGFzaFJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBARI6CglhbGdvcml0aG0YAyABKA4yJy5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuSGFzaEFsZ29yaXRobRIzCgdyZXN1bHRzGAQgAygLMiIuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkZpbGVIYXNoQggKBl9lcnJvciLBAgoUQ3JlYXRlQXJjaGl2ZVJlcXVlc3QSDwoHbm9kZV9pZBgBIAEoBBIUCgxhcmNoaXZlX3BhdGgYAiABKAkSNwoGZm9ybWF0GAMgASgOMicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkFyY2hpdmVGb3JtYXQSEQoJYmFzZV9wYXRoGAQgASgJEg8KB3NvdXJjZXMYBSADKAkSHgoRY29tcHJlc3Npb25fbGV2ZWwYBiABKAVIAIgBARIRCglvdmVyd3JpdGUYByABKAgSFwoPbWF4X3RvdGFsX2J5dGVzGAggASgEEhEKCW1heF9maWxlcxgJIAEoDRIXCg90aW1lb3V0X3NlY29uZHMYCiABKA0SFwoPcmVwb3J0X3Byb2dyZXNzGAsgASgIQhQKEl9jb21wcmVzc2lvbl9sZXZlbCLuAgoVRXh0cmFjdEFyY2hpdmVSZXF1ZXN0Eg8KB25vZGVfaWQYASABKAQSFAoMYXJjaGl2ZV9wYXRoGAIgASgJEhMKC2Rlc3RpbmF0aW9uGAMgASgJEjcKBmZvcm1hdBgEIAEoDjInLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5BcmNoaXZlRm9ybWF0EhoKEmNyZWF0ZV9kZXN0aW5hdGlvbhgFIAEoCBJICg9jb25mbGljdF9wb2xpY3kYBiABKA4yLy5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuQXJjaGl2ZUNvbmZsaWN0UG9saWN5EhwKFHByZXNlcnZlX3Blcm1pc3Npb25zGAcgASgIEhcKD21heF90b3RhbF9ieXRlcxgIIAEoBBIRCgltYXhfZmlsZXMYCSABKA0SFwoPdGltZW91dF9zZWNvbmRzGAogASgNEhcKD3JlcG9ydF9wcm9ncmVzcxgLIAEoCCJbChRTdGFydEFyY2hpdmVSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQESFAoMb3BlcmF0aW9uX2lkGAMgASgJQggKBl9lcnJvciK9AgoTQXJjaGl2ZVN5bmNSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEhIKBWVycm9yGAIgASgJSACIAQESFAoMb3BlcmF0aW9uX2lkGAMgASgJEhEKCWNvbXBsZXRlZBgEIAEoCBISCgpvcF9zdWNjZXNzGAUgASgIEhUKCG9wX2Vycm9yGAYgASgJSAGIAQESFwoPZmlsZXNfcHJvY2Vzc2VkGAcgASgNEhcKD2J5dGVzX3Byb2Nlc3NlZBgIIAEoBBIUCgxhcmNoaXZlX3NpemUYCSABKAQSFQoNc2tpcHBlZF9jb3VudBgKIAEoDRI3CgZmb3JtYXQYCyABKA4yJy5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuQXJjaGl2ZUZvcm1hdEIICgZfZXJyb3JCCwoJX29wX2Vycm9yIjwKFENhbmNlbEFyY2hpdmVSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIOCgZyZWFzb24YAiABKAkiRgoVQ2FuY2VsQXJjaGl2ZVJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiMgoaR2V0QXJjaGl2ZU9wZXJhdGlvblJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJIq4DChtHZXRBcmNoaXZlT3BlcmF0aW9uUmVzcG9uc2USDwoHc3VjY2VzcxgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBEg0KBWZvdW5kGAMgASgIEkAKBnN0YXR1cxgEIAEoDjIwLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5BcmNoaXZlT3BlcmF0aW9uU3RhdHVzEhcKD2ZpbGVzX3Byb2Nlc3NlZBgFIAEoDRITCgtmaWxlc190b3RhbBgGIAEoDRIXCg9ieXRlc19wcm9jZXNzZWQYByABKAQSEwoLYnl0ZXNfdG90YWwYCCABKAQSFQoNY3VycmVudF9lbnRyeRgJIAEoCRISCgpvcF9zdWNjZXNzGAogASgIEhUKCG9wX2Vycm9yGAsgASgJSAGIAQESFAoMYXJjaGl2ZV9zaXplGAwgASgEEhUKDXNraXBwZWRfY291bnQYDSABKA0SNwoGZm9ybWF0GA4gASgOMicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkFyY2hpdmVGb3JtYXRCCAoGX2Vycm9yQgsKCV9vcF9lcnJvciK4AQocSGFuZGxlQXJjaGl2ZVByb2dyZXNzUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSDwoHbm9kZV9pZBgCIAEoBBIXCg9maWxlc19wcm9jZXNzZWQYAyABKA0SEwoLZmlsZXNfdG90YWwYBCABKA0SFwoPYnl0ZXNfcHJvY2Vzc2VkGAUgASgEEhMKC2J5dGVzX3RvdGFsGAYgASgEEhUKDWN1cnJlbnRfZW50cnkYByABKAkiHwodSGFuZGxlQXJjaGl2ZVByb2dyZXNzUmVzcG9uc2UijQIKHUhhbmRsZUFyY2hpdmVDb21wbGV0ZWRSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIPCgdub2RlX2lkGAIgASgEEg8KB3N1Y2Nlc3MYAyABKAgSEgoFZXJyb3IYBCABKAlIAIgBARIXCg9maWxlc19wcm9jZXNzZWQYBSABKA0SFwoPYnl0ZXNfcHJvY2Vzc2VkGAYgASgEEhQKDGFyY2hpdmVfc2l6ZRgHIAEoBBIVCg1za2lwcGVkX2NvdW50GAggASgNEjcKBmZvcm1hdBgJIAEoDjInLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5BcmNoaXZlRm9ybWF0QggKBl9lcnJvciIgCh5IYW5kbGVBcmNoaXZlQ29tcGxldGVkUmVzcG9uc2UqwQEKCEZpbGVUeXBlEhUKEUZJTEVfVFlQRV9VTktOT1dOEAASEQoNRklMRV9UWVBFX0RJUhABEhIKDkZJTEVfVFlQRV9GSUxFEAISFAoQRklMRV9UWVBFX0RFVklDRRADEhoKFkZJTEVfVFlQRV9CTE9DS19ERVZJQ0UQBBIYChRGSUxFX1RZUEVfTkFNRURfUElQRRAFEhUKEUZJTEVfVFlQRV9TWU1MSU5LEAYSFAoQRklMRV9UWVBFX1NPQ0tFVBAHKsoBCg1IYXNoQWxnb3JpdGhtEh4KGkhBU0hfQUxHT1JJVEhNX1VOU1BFQ0lGSUVEEAASFgoSSEFTSF9BTEdPUklUSE1fTUQ1EAESFwoTSEFTSF9BTEdPUklUSE1fU0hBMRACEhkKFUhBU0hfQUxHT1JJVEhNX1NIQTI1NhADEhkKFUhBU0hfQUxHT1JJVEhNX1NIQTUxMhAEEhgKFEhBU0hfQUxHT1JJVEhNX0NSQzMyEAUSGAoUSEFTSF9BTEdPUklUSE1fQ1JDNjQQBircAgoNQXJjaGl2ZUZvcm1hdBIeChpBUkNISVZFX0ZPUk1BVF9VTlNQRUNJRklFRBAAEhYKEkFSQ0hJVkVfRk9STUFUX1pJUBABEhYKEkFSQ0hJVkVfRk9STUFUX1RBUhACEhkKFUFSQ0hJVkVfRk9STUFUX1RBUl9HWhADEhoKFkFSQ0hJVkVfRk9STUFUX1RBUl9CWjIQBBIZChVBUkNISVZFX0ZPUk1BVF9UQVJfWFoQBRIbChdBUkNISVZFX0ZPUk1BVF9UQVJfWlNURBAGEhUKEUFSQ0hJVkVfRk9STUFUX0daEAcSFgoSQVJDSElWRV9GT1JNQVRfQloyEAgSFQoRQVJDSElWRV9GT1JNQVRfWFoQCRIXChNBUkNISVZFX0ZPUk1BVF9aU1REEAoSFQoRQVJDSElWRV9GT1JNQVRfN1oQCxIWChJBUkNISVZFX0ZPUk1BVF9SQVIQDCqsAQoVQXJjaGl2ZUNvbmZsaWN0UG9saWN5EicKI0FSQ0hJVkVfQ09ORkxJQ1RfUE9MSUNZX1VOU1BFQ0lGSUVEEAASIQodQVJDSElWRV9DT05GTElDVF9QT0xJQ1lfRVJST1IQARIgChxBUkNISVZFX0NPTkZMSUNUX1BPTElDWV9TS0lQEAISJQohQVJDSElWRV9DT05GTElDVF9QT0xJQ1lfT1ZFUldSSVRFEAMqtAEKFkFyY2hpdmVPcGVyYXRpb25TdGF0dXMSKAokQVJDSElWRV9PUEVSQVRJT05fU1RBVFVTX1VOU1BFQ0lGSUVEEAASJAogQVJDSElWRV9PUEVSQVRJT05fU1RBVFVTX1JVTk5JTkcQARImCiJBUkNISVZFX09QRVJBVElPTl9TVEFUVVNfQ09NUExFVEVEEAISIgoeQVJDSElWRV9PUEVSQVRJT05fU1RBVFVTX0VSUk9SEAMy+AwKDU5vZGVGU1NlcnZpY2USXgoHUmVhZERpchIoLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5SZWFkRGlyUmVxdWVzdBopLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5SZWFkRGlyUmVzcG9uc2USWAoFTWtEaXISJi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuTWtEaXJSZXF1ZXN0GicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLk1rRGlyUmVzcG9uc2USVQoEQ29weRIlLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5Db3B5UmVxdWVzdBomLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5Db3B5UmVzcG9uc2USVQoETW92ZRIlLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5Nb3ZlUmVxdWVzdBomLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5Nb3ZlUmVzcG9uc2USYQoIRG93bmxvYWQSKS5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuRG93bmxvYWRSZXF1ZXN0GiouZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkRvd25sb2FkUmVzcG9uc2USWwoGVXBsb2FkEicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLlVwbG9hZFJlcXVlc3QaKC5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuVXBsb2FkUmVzcG9uc2USWwoGUmVtb3ZlEicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLlJlbW92ZVJlcXVlc3QaKC5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuUmVtb3ZlUmVzcG9uc2USagoLR2V0RmlsZUluZm8SLC5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuR2V0RmlsZUluZm9SZXF1ZXN0Gi0uZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkdldEZpbGVJbmZvUmVzcG9uc2USWAoFQ2htb2QSJi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuQ2htb2RSZXF1ZXN0GicuZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkNobW9kUmVzcG9uc2USVQoESGFzaBIlLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5IYXNoUmVxdWVzdBomLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5IYXNoUmVzcG9uc2USbgoNQ3JlYXRlQXJjaGl2ZRIuLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5DcmVhdGVBcmNoaXZlUmVxdWVzdBotLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5BcmNoaXZlU3luY1Jlc3BvbnNlEnAKDkV4dHJhY3RBcmNoaXZlEi8uZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkV4dHJhY3RBcmNoaXZlUmVxdWVzdBotLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5BcmNoaXZlU3luY1Jlc3BvbnNlEnQKElN0YXJ0Q3JlYXRlQXJjaGl2ZRIuLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5DcmVhdGVBcmNoaXZlUmVxdWVzdBouLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5TdGFydEFyY2hpdmVSZXNwb25zZRJ2ChNTdGFydEV4dHJhY3RBcmNoaXZlEi8uZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkV4dHJhY3RBcmNoaXZlUmVxdWVzdBouLmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5TdGFydEFyY2hpdmVSZXNwb25zZRJwCg1DYW5jZWxBcmNoaXZlEi4uZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkNhbmNlbEFyY2hpdmVSZXF1ZXN0Gi8uZ2FtZWFwLnBsdWdpbi5zZGsubm9kZWZzLkNhbmNlbEFyY2hpdmVSZXNwb25zZRKCAQoTR2V0QXJjaGl2ZU9wZXJhdGlvbhI0LmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5HZXRBcmNoaXZlT3BlcmF0aW9uUmVxdWVzdBo1LmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5HZXRBcmNoaXZlT3BlcmF0aW9uUmVzcG9uc2UyrwIKFEFyY2hpdmVFdmVudHNIYW5kbGVyEogBChVIYW5kbGVBcmNoaXZlUHJvZ3Jlc3MSNi5nYW1lYXAucGx1Z2luLnNkay5ub2RlZnMuSGFuZGxlQXJjaGl2ZVByb2dyZXNzUmVxdWVzdBo3LmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5IYW5kbGVBcmNoaXZlUHJvZ3Jlc3NSZXNwb25zZRKLAQoWSGFuZGxlQXJjaGl2ZUNvbXBsZXRlZBI3LmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5IYW5kbGVBcmNoaXZlQ29tcGxldGVkUmVxdWVzdBo4LmdhbWVhcC5wbHVnaW4uc2RrLm5vZGVmcy5IYW5kbGVBcmNoaXZlQ29tcGxldGVkUmVzcG9uc2VCMFouZ2l0aHViLmNvbS9nYW1lYXAvZ2FtZWFwL3BrZy9wbHVnaW4vc2RrL25vZGVmc2IGcHJvdG8z");
 
 /**
  * @generated from message gameap.plugin.sdk.nodefs.FileInfo
@@ -533,6 +533,624 @@ export const ChmodResponseSchema: GenMessage<ChmodResponse> = /*@__PURE__*/
   messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 19);
 
 /**
+ * @generated from message gameap.plugin.sdk.nodefs.HashRequest
+ */
+export type HashRequest = Message<"gameap.plugin.sdk.nodefs.HashRequest"> & {
+  /**
+   * @generated from field: uint64 node_id = 1;
+   */
+  nodeId: bigint;
+
+  /**
+   * @generated from field: repeated string paths = 2;
+   */
+  paths: string[];
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.HashAlgorithm algorithm = 3;
+   */
+  algorithm: HashAlgorithm;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.HashRequest.
+ * Use `create(HashRequestSchema)` to create a new message.
+ */
+export const HashRequestSchema: GenMessage<HashRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 20);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.FileHash
+ */
+export type FileHash = Message<"gameap.plugin.sdk.nodefs.FileHash"> & {
+  /**
+   * @generated from field: string path = 1;
+   */
+  path: string;
+
+  /**
+   * Lowercase hex, empty when error is set.
+   *
+   * @generated from field: string hash = 2;
+   */
+  hash: string;
+
+  /**
+   * @generated from field: uint64 size = 3;
+   */
+  size: bigint;
+
+  /**
+   * @generated from field: optional string error = 4;
+   */
+  error?: string | undefined;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.FileHash.
+ * Use `create(FileHashSchema)` to create a new message.
+ */
+export const FileHashSchema: GenMessage<FileHash> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 21);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.HashResponse
+ */
+export type HashResponse = Message<"gameap.plugin.sdk.nodefs.HashResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.HashAlgorithm algorithm = 3;
+   */
+  algorithm: HashAlgorithm;
+
+  /**
+   * @generated from field: repeated gameap.plugin.sdk.nodefs.FileHash results = 4;
+   */
+  results: FileHash[];
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.HashResponse.
+ * Use `create(HashResponseSchema)` to create a new message.
+ */
+export const HashResponseSchema: GenMessage<HashResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 22);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.CreateArchiveRequest
+ */
+export type CreateArchiveRequest = Message<"gameap.plugin.sdk.nodefs.CreateArchiveRequest"> & {
+  /**
+   * @generated from field: uint64 node_id = 1;
+   */
+  nodeId: bigint;
+
+  /**
+   * @generated from field: string archive_path = 2;
+   */
+  archivePath: string;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.ArchiveFormat format = 3;
+   */
+  format: ArchiveFormat;
+
+  /**
+   * Entry names are stored relative to base_path.
+   *
+   * @generated from field: string base_path = 4;
+   */
+  basePath: string;
+
+  /**
+   * Absolute node paths, each must reside under base_path (the panel rebases
+   * them onto base_path for the daemon and rejects sources outside it).
+   *
+   * @generated from field: repeated string sources = 5;
+   */
+  sources: string[];
+
+  /**
+   * Unset = format default, 0 = store, 1..9.
+   *
+   * @generated from field: optional int32 compression_level = 6;
+   */
+  compressionLevel?: number | undefined;
+
+  /**
+   * @generated from field: bool overwrite = 7;
+   */
+  overwrite: boolean;
+
+  /**
+   * 0 = panel default; both guard decompression/packing runaway.
+   *
+   * @generated from field: uint64 max_total_bytes = 8;
+   */
+  maxTotalBytes: bigint;
+
+  /**
+   * @generated from field: uint32 max_files = 9;
+   */
+  maxFiles: number;
+
+  /**
+   * 0 = panel default; for blocking calls this is also the wait budget and
+   * is additionally capped by the guest call deadline.
+   *
+   * @generated from field: uint32 timeout_seconds = 10;
+   */
+  timeoutSeconds: number;
+
+  /**
+   * Opt into HandleArchiveProgress delivery (Start* variants only).
+   *
+   * @generated from field: bool report_progress = 11;
+   */
+  reportProgress: boolean;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.CreateArchiveRequest.
+ * Use `create(CreateArchiveRequestSchema)` to create a new message.
+ */
+export const CreateArchiveRequestSchema: GenMessage<CreateArchiveRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 23);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.ExtractArchiveRequest
+ */
+export type ExtractArchiveRequest = Message<"gameap.plugin.sdk.nodefs.ExtractArchiveRequest"> & {
+  /**
+   * @generated from field: uint64 node_id = 1;
+   */
+  nodeId: bigint;
+
+  /**
+   * @generated from field: string archive_path = 2;
+   */
+  archivePath: string;
+
+  /**
+   * @generated from field: string destination = 3;
+   */
+  destination: string;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.ArchiveFormat format = 4;
+   */
+  format: ArchiveFormat;
+
+  /**
+   * @generated from field: bool create_destination = 5;
+   */
+  createDestination: boolean;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.ArchiveConflictPolicy conflict_policy = 6;
+   */
+  conflictPolicy: ArchiveConflictPolicy;
+
+  /**
+   * @generated from field: bool preserve_permissions = 7;
+   */
+  preservePermissions: boolean;
+
+  /**
+   * @generated from field: uint64 max_total_bytes = 8;
+   */
+  maxTotalBytes: bigint;
+
+  /**
+   * @generated from field: uint32 max_files = 9;
+   */
+  maxFiles: number;
+
+  /**
+   * @generated from field: uint32 timeout_seconds = 10;
+   */
+  timeoutSeconds: number;
+
+  /**
+   * @generated from field: bool report_progress = 11;
+   */
+  reportProgress: boolean;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.ExtractArchiveRequest.
+ * Use `create(ExtractArchiveRequestSchema)` to create a new message.
+ */
+export const ExtractArchiveRequestSchema: GenMessage<ExtractArchiveRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 24);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.StartArchiveResponse
+ */
+export type StartArchiveResponse = Message<"gameap.plugin.sdk.nodefs.StartArchiveResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+
+  /**
+   * @generated from field: string operation_id = 3;
+   */
+  operationId: string;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.StartArchiveResponse.
+ * Use `create(StartArchiveResponseSchema)` to create a new message.
+ */
+export const StartArchiveResponseSchema: GenMessage<StartArchiveResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 25);
+
+/**
+ * success=false: validation or start error. success=true, completed=false:
+ * the operation started but the wait budget ran out — it keeps running,
+ * poll GetArchiveOperation with operation_id. completed=true: op_success and
+ * the final fields describe the outcome.
+ *
+ * @generated from message gameap.plugin.sdk.nodefs.ArchiveSyncResponse
+ */
+export type ArchiveSyncResponse = Message<"gameap.plugin.sdk.nodefs.ArchiveSyncResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+
+  /**
+   * @generated from field: string operation_id = 3;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: bool completed = 4;
+   */
+  completed: boolean;
+
+  /**
+   * @generated from field: bool op_success = 5;
+   */
+  opSuccess: boolean;
+
+  /**
+   * @generated from field: optional string op_error = 6;
+   */
+  opError?: string | undefined;
+
+  /**
+   * @generated from field: uint32 files_processed = 7;
+   */
+  filesProcessed: number;
+
+  /**
+   * @generated from field: uint64 bytes_processed = 8;
+   */
+  bytesProcessed: bigint;
+
+  /**
+   * @generated from field: uint64 archive_size = 9;
+   */
+  archiveSize: bigint;
+
+  /**
+   * @generated from field: uint32 skipped_count = 10;
+   */
+  skippedCount: number;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.ArchiveFormat format = 11;
+   */
+  format: ArchiveFormat;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.ArchiveSyncResponse.
+ * Use `create(ArchiveSyncResponseSchema)` to create a new message.
+ */
+export const ArchiveSyncResponseSchema: GenMessage<ArchiveSyncResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 26);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.CancelArchiveRequest
+ */
+export type CancelArchiveRequest = Message<"gameap.plugin.sdk.nodefs.CancelArchiveRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: string reason = 2;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.CancelArchiveRequest.
+ * Use `create(CancelArchiveRequestSchema)` to create a new message.
+ */
+export const CancelArchiveRequestSchema: GenMessage<CancelArchiveRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 27);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.CancelArchiveResponse
+ */
+export type CancelArchiveResponse = Message<"gameap.plugin.sdk.nodefs.CancelArchiveResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.CancelArchiveResponse.
+ * Use `create(CancelArchiveResponseSchema)` to create a new message.
+ */
+export const CancelArchiveResponseSchema: GenMessage<CancelArchiveResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 28);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.GetArchiveOperationRequest
+ */
+export type GetArchiveOperationRequest = Message<"gameap.plugin.sdk.nodefs.GetArchiveOperationRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.GetArchiveOperationRequest.
+ * Use `create(GetArchiveOperationRequestSchema)` to create a new message.
+ */
+export const GetArchiveOperationRequestSchema: GenMessage<GetArchiveOperationRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 29);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.GetArchiveOperationResponse
+ */
+export type GetArchiveOperationResponse = Message<"gameap.plugin.sdk.nodefs.GetArchiveOperationResponse"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 2;
+   */
+  error?: string | undefined;
+
+  /**
+   * found=false: unknown here — never started by this plugin on this panel
+   * instance, or already expired.
+   *
+   * @generated from field: bool found = 3;
+   */
+  found: boolean;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.ArchiveOperationStatus status = 4;
+   */
+  status: ArchiveOperationStatus;
+
+  /**
+   * @generated from field: uint32 files_processed = 5;
+   */
+  filesProcessed: number;
+
+  /**
+   * @generated from field: uint32 files_total = 6;
+   */
+  filesTotal: number;
+
+  /**
+   * @generated from field: uint64 bytes_processed = 7;
+   */
+  bytesProcessed: bigint;
+
+  /**
+   * @generated from field: uint64 bytes_total = 8;
+   */
+  bytesTotal: bigint;
+
+  /**
+   * @generated from field: string current_entry = 9;
+   */
+  currentEntry: string;
+
+  /**
+   * Final fields, set when status is not RUNNING.
+   *
+   * @generated from field: bool op_success = 10;
+   */
+  opSuccess: boolean;
+
+  /**
+   * @generated from field: optional string op_error = 11;
+   */
+  opError?: string | undefined;
+
+  /**
+   * @generated from field: uint64 archive_size = 12;
+   */
+  archiveSize: bigint;
+
+  /**
+   * @generated from field: uint32 skipped_count = 13;
+   */
+  skippedCount: number;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.ArchiveFormat format = 14;
+   */
+  format: ArchiveFormat;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.GetArchiveOperationResponse.
+ * Use `create(GetArchiveOperationResponseSchema)` to create a new message.
+ */
+export const GetArchiveOperationResponseSchema: GenMessage<GetArchiveOperationResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 30);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.HandleArchiveProgressRequest
+ */
+export type HandleArchiveProgressRequest = Message<"gameap.plugin.sdk.nodefs.HandleArchiveProgressRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: uint64 node_id = 2;
+   */
+  nodeId: bigint;
+
+  /**
+   * @generated from field: uint32 files_processed = 3;
+   */
+  filesProcessed: number;
+
+  /**
+   * @generated from field: uint32 files_total = 4;
+   */
+  filesTotal: number;
+
+  /**
+   * @generated from field: uint64 bytes_processed = 5;
+   */
+  bytesProcessed: bigint;
+
+  /**
+   * @generated from field: uint64 bytes_total = 6;
+   */
+  bytesTotal: bigint;
+
+  /**
+   * @generated from field: string current_entry = 7;
+   */
+  currentEntry: string;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.HandleArchiveProgressRequest.
+ * Use `create(HandleArchiveProgressRequestSchema)` to create a new message.
+ */
+export const HandleArchiveProgressRequestSchema: GenMessage<HandleArchiveProgressRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 31);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.HandleArchiveProgressResponse
+ */
+export type HandleArchiveProgressResponse = Message<"gameap.plugin.sdk.nodefs.HandleArchiveProgressResponse"> & {
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.HandleArchiveProgressResponse.
+ * Use `create(HandleArchiveProgressResponseSchema)` to create a new message.
+ */
+export const HandleArchiveProgressResponseSchema: GenMessage<HandleArchiveProgressResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 32);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.HandleArchiveCompletedRequest
+ */
+export type HandleArchiveCompletedRequest = Message<"gameap.plugin.sdk.nodefs.HandleArchiveCompletedRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: uint64 node_id = 2;
+   */
+  nodeId: bigint;
+
+  /**
+   * @generated from field: bool success = 3;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: optional string error = 4;
+   */
+  error?: string | undefined;
+
+  /**
+   * @generated from field: uint32 files_processed = 5;
+   */
+  filesProcessed: number;
+
+  /**
+   * @generated from field: uint64 bytes_processed = 6;
+   */
+  bytesProcessed: bigint;
+
+  /**
+   * @generated from field: uint64 archive_size = 7;
+   */
+  archiveSize: bigint;
+
+  /**
+   * @generated from field: uint32 skipped_count = 8;
+   */
+  skippedCount: number;
+
+  /**
+   * @generated from field: gameap.plugin.sdk.nodefs.ArchiveFormat format = 9;
+   */
+  format: ArchiveFormat;
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.HandleArchiveCompletedRequest.
+ * Use `create(HandleArchiveCompletedRequestSchema)` to create a new message.
+ */
+export const HandleArchiveCompletedRequestSchema: GenMessage<HandleArchiveCompletedRequest> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 33);
+
+/**
+ * @generated from message gameap.plugin.sdk.nodefs.HandleArchiveCompletedResponse
+ */
+export type HandleArchiveCompletedResponse = Message<"gameap.plugin.sdk.nodefs.HandleArchiveCompletedResponse"> & {
+};
+
+/**
+ * Describes the message gameap.plugin.sdk.nodefs.HandleArchiveCompletedResponse.
+ * Use `create(HandleArchiveCompletedResponseSchema)` to create a new message.
+ */
+export const HandleArchiveCompletedResponseSchema: GenMessage<HandleArchiveCompletedResponse> = /*@__PURE__*/
+  messageDesc(file_pkg_plugin_sdk_nodefs_nodefs, 34);
+
+/**
  * @generated from enum gameap.plugin.sdk.nodefs.FileType
  */
 export enum FileType {
@@ -582,6 +1200,201 @@ export enum FileType {
  */
 export const FileTypeSchema: GenEnum<FileType> = /*@__PURE__*/
   enumDesc(file_pkg_plugin_sdk_nodefs_nodefs, 0);
+
+/**
+ * @generated from enum gameap.plugin.sdk.nodefs.HashAlgorithm
+ */
+export enum HashAlgorithm {
+  /**
+   * Unspecified is treated as SHA256.
+   *
+   * @generated from enum value: HASH_ALGORITHM_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_MD5 = 1;
+   */
+  MD5 = 1,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_SHA1 = 2;
+   */
+  SHA1 = 2,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_SHA256 = 3;
+   */
+  SHA256 = 3,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_SHA512 = 4;
+   */
+  SHA512 = 4,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_CRC32 = 5;
+   */
+  CRC32 = 5,
+
+  /**
+   * @generated from enum value: HASH_ALGORITHM_CRC64 = 6;
+   */
+  CRC64 = 6,
+}
+
+/**
+ * Describes the enum gameap.plugin.sdk.nodefs.HashAlgorithm.
+ */
+export const HashAlgorithmSchema: GenEnum<HashAlgorithm> = /*@__PURE__*/
+  enumDesc(file_pkg_plugin_sdk_nodefs_nodefs, 1);
+
+/**
+ * @generated from enum gameap.plugin.sdk.nodefs.ArchiveFormat
+ */
+export enum ArchiveFormat {
+  /**
+   * Unspecified: extraction resolves the format by magic bytes or
+   * extension, creation resolves it by the archive path extension.
+   *
+   * @generated from enum value: ARCHIVE_FORMAT_UNSPECIFIED = 0;
+   */
+  ARCHIVE_FORMAT_UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_ZIP = 1;
+   */
+  ARCHIVE_FORMAT_ZIP = 1,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR = 2;
+   */
+  ARCHIVE_FORMAT_TAR = 2,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_GZ = 3;
+   */
+  ARCHIVE_FORMAT_TAR_GZ = 3,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_BZ2 = 4;
+   */
+  ARCHIVE_FORMAT_TAR_BZ2 = 4,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_XZ = 5;
+   */
+  ARCHIVE_FORMAT_TAR_XZ = 5,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_TAR_ZSTD = 6;
+   */
+  ARCHIVE_FORMAT_TAR_ZSTD = 6,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_GZ = 7;
+   */
+  ARCHIVE_FORMAT_GZ = 7,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_BZ2 = 8;
+   */
+  ARCHIVE_FORMAT_BZ2 = 8,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_XZ = 9;
+   */
+  ARCHIVE_FORMAT_XZ = 9,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_ZSTD = 10;
+   */
+  ARCHIVE_FORMAT_ZSTD = 10,
+
+  /**
+   * Extraction only: requesting these for creation is rejected.
+   *
+   * @generated from enum value: ARCHIVE_FORMAT_7Z = 11;
+   */
+  ARCHIVE_FORMAT_7Z = 11,
+
+  /**
+   * @generated from enum value: ARCHIVE_FORMAT_RAR = 12;
+   */
+  ARCHIVE_FORMAT_RAR = 12,
+}
+
+/**
+ * Describes the enum gameap.plugin.sdk.nodefs.ArchiveFormat.
+ */
+export const ArchiveFormatSchema: GenEnum<ArchiveFormat> = /*@__PURE__*/
+  enumDesc(file_pkg_plugin_sdk_nodefs_nodefs, 2);
+
+/**
+ * @generated from enum gameap.plugin.sdk.nodefs.ArchiveConflictPolicy
+ */
+export enum ArchiveConflictPolicy {
+  /**
+   * same as ERROR
+   *
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_ERROR = 1;
+   */
+  ERROR = 1,
+
+  /**
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_SKIP = 2;
+   */
+  SKIP = 2,
+
+  /**
+   * @generated from enum value: ARCHIVE_CONFLICT_POLICY_OVERWRITE = 3;
+   */
+  OVERWRITE = 3,
+}
+
+/**
+ * Describes the enum gameap.plugin.sdk.nodefs.ArchiveConflictPolicy.
+ */
+export const ArchiveConflictPolicySchema: GenEnum<ArchiveConflictPolicy> = /*@__PURE__*/
+  enumDesc(file_pkg_plugin_sdk_nodefs_nodefs, 3);
+
+/**
+ * @generated from enum gameap.plugin.sdk.nodefs.ArchiveOperationStatus
+ */
+export enum ArchiveOperationStatus {
+  /**
+   * @generated from enum value: ARCHIVE_OPERATION_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ARCHIVE_OPERATION_STATUS_RUNNING = 1;
+   */
+  RUNNING = 1,
+
+  /**
+   * @generated from enum value: ARCHIVE_OPERATION_STATUS_COMPLETED = 2;
+   */
+  COMPLETED = 2,
+
+  /**
+   * Includes canceled operations; op_error starts with "canceled" then.
+   *
+   * @generated from enum value: ARCHIVE_OPERATION_STATUS_ERROR = 3;
+   */
+  ERROR = 3,
+}
+
+/**
+ * Describes the enum gameap.plugin.sdk.nodefs.ArchiveOperationStatus.
+ */
+export const ArchiveOperationStatusSchema: GenEnum<ArchiveOperationStatus> = /*@__PURE__*/
+  enumDesc(file_pkg_plugin_sdk_nodefs_nodefs, 4);
 
 /**
  * NodeFSService provides file system operations on daemon nodes
@@ -662,6 +1475,108 @@ export const NodeFSService: GenService<{
     input: typeof ChmodRequestSchema;
     output: typeof ChmodResponseSchema;
   },
+  /**
+   * Hash computes file digests. Blocking; directories yield per-file errors
+   * inside the result while the call itself succeeds.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodefs.NodeFSService.Hash
+   */
+  hash: {
+    methodKind: "unary";
+    input: typeof HashRequestSchema;
+    output: typeof HashResponseSchema;
+  },
+  /**
+   * CreateArchive/ExtractArchive block until the operation finishes or the
+   * wait budget runs out; a timed-out wait answers completed=false with the
+   * operation id so the plugin can keep polling GetArchiveOperation. No
+   * progress callbacks are delivered for blocking calls.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodefs.NodeFSService.CreateArchive
+   */
+  createArchive: {
+    methodKind: "unary";
+    input: typeof CreateArchiveRequestSchema;
+    output: typeof ArchiveSyncResponseSchema;
+  },
+  /**
+   * @generated from rpc gameap.plugin.sdk.nodefs.NodeFSService.ExtractArchive
+   */
+  extractArchive: {
+    methodKind: "unary";
+    input: typeof ExtractArchiveRequestSchema;
+    output: typeof ArchiveSyncResponseSchema;
+  },
+  /**
+   * StartCreateArchive/StartExtractArchive return an operation id
+   * immediately; progress and completion are delivered through the optional
+   * ArchiveEventsHandler service and observable via GetArchiveOperation.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodefs.NodeFSService.StartCreateArchive
+   */
+  startCreateArchive: {
+    methodKind: "unary";
+    input: typeof CreateArchiveRequestSchema;
+    output: typeof StartArchiveResponseSchema;
+  },
+  /**
+   * @generated from rpc gameap.plugin.sdk.nodefs.NodeFSService.StartExtractArchive
+   */
+  startExtractArchive: {
+    methodKind: "unary";
+    input: typeof ExtractArchiveRequestSchema;
+    output: typeof StartArchiveResponseSchema;
+  },
+  /**
+   * CancelArchive is fire-and-forget: the canceled operation still finishes
+   * with an error starting with "canceled".
+   *
+   * @generated from rpc gameap.plugin.sdk.nodefs.NodeFSService.CancelArchive
+   */
+  cancelArchive: {
+    methodKind: "unary";
+    input: typeof CancelArchiveRequestSchema;
+    output: typeof CancelArchiveResponseSchema;
+  },
+  /**
+   * GetArchiveOperation reports an operation started by this plugin on this
+   * panel instance; entries expire minutes after completion.
+   *
+   * @generated from rpc gameap.plugin.sdk.nodefs.NodeFSService.GetArchiveOperation
+   */
+  getArchiveOperation: {
+    methodKind: "unary";
+    input: typeof GetArchiveOperationRequestSchema;
+    output: typeof GetArchiveOperationResponseSchema;
+  },
 }> = /*@__PURE__*/
   serviceDesc(file_pkg_plugin_sdk_nodefs_nodefs, 0);
+
+/**
+ * ArchiveEventsHandler is implemented by plugins that start archive
+ * operations with report_progress; the panel invokes it as the operation
+ * progresses and once when it finishes
+ * go:plugin type=plugin version=1
+ *
+ * @generated from service gameap.plugin.sdk.nodefs.ArchiveEventsHandler
+ */
+export const ArchiveEventsHandler: GenService<{
+  /**
+   * @generated from rpc gameap.plugin.sdk.nodefs.ArchiveEventsHandler.HandleArchiveProgress
+   */
+  handleArchiveProgress: {
+    methodKind: "unary";
+    input: typeof HandleArchiveProgressRequestSchema;
+    output: typeof HandleArchiveProgressResponseSchema;
+  },
+  /**
+   * @generated from rpc gameap.plugin.sdk.nodefs.ArchiveEventsHandler.HandleArchiveCompleted
+   */
+  handleArchiveCompleted: {
+    methodKind: "unary";
+    input: typeof HandleArchiveCompletedRequestSchema;
+    output: typeof HandleArchiveCompletedResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_pkg_plugin_sdk_nodefs_nodefs, 1);
 
