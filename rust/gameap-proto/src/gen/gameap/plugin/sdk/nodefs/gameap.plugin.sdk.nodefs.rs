@@ -98,6 +98,17 @@ pub struct DownloadRequest {
     pub node_id: u64,
     #[prost(string, tag="2")]
     pub path: ::prost::alloc::string::String,
+    /// Byte offset to read from; 0 starts at the beginning. An offset at or past
+    /// the end of the file is not an error: the answer is empty content with
+    /// total_size set, which is how a caller paging through a file learns it is
+    /// done.
+    #[prost(uint64, tag="3")]
+    pub offset: u64,
+    /// Bytes to read; 0 means "as much as the inline limit allows". It is the
+    /// window, not the file, that has to fit the limit — a file larger than the
+    /// limit is readable one window at a time rather than refused outright.
+    #[prost(uint64, tag="4")]
+    pub length: u64,
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DownloadResponse {
@@ -105,6 +116,16 @@ pub struct DownloadResponse {
     pub content: ::prost::alloc::vec::Vec<u8>,
     #[prost(string, optional, tag="2")]
     pub error: ::core::option::Option<::prost::alloc::string::String>,
+    /// The offset the content starts at, echoed back.
+    #[prost(uint64, tag="3")]
+    pub offset: u64,
+    /// Size of the whole file, so a caller paging through one does not need a
+    /// separate GetFileInfo. Set whenever the panel had to stat the file — that
+    /// is, on every windowed read and on every panel with an inline limit
+    /// configured (the default). Zero means it was not measured, which only an
+    /// uncapped panel answering a whole-file read can produce.
+    #[prost(uint64, tag="4")]
+    pub total_size: u64,
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UploadRequest {

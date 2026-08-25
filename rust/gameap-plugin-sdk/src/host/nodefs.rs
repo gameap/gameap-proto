@@ -46,6 +46,18 @@ pub fn move_path(req: &pb::MoveRequest) -> Result<pb::MoveResponse, HostError> {
     unsafe { host_call(sys::move_, req) }
 }
 
+/// Reads a file into guest memory.
+///
+/// With `offset` and `length` left at zero this is the whole file, and a file
+/// past the panel's inline limit (`PLUGIN_NODEFS_MAX_INLINE`, 32 MiB by
+/// default) is refused rather than truncated. Naming a window reads a piece
+/// instead, so a larger file is reachable one window at a time; only the
+/// window has to fit the limit. The answer echoes the offset and carries the
+/// file's `total_size`, so paging needs no separate `get_file_info`.
+///
+/// For handing a whole large file to a *client* rather than reading it here,
+/// answer the route with `HTTPResponse.file` instead — the panel streams it and
+/// the bytes never enter guest memory.
 pub fn download(req: &pb::DownloadRequest) -> Result<pb::DownloadResponse, HostError> {
     unsafe { host_call(sys::download, req) }
 }

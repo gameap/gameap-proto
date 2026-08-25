@@ -11,6 +11,12 @@ export class DownloadRequest {
 
     writer.uint32(18);
     writer.string(message.path);
+
+    writer.uint32(24);
+    writer.uint64(message.offset);
+
+    writer.uint32(32);
+    writer.uint64(message.length);
   }
 
   static decode(reader: Reader, length: i32): DownloadRequest {
@@ -28,6 +34,14 @@ export class DownloadRequest {
           message.path = reader.string();
           break;
 
+        case 3:
+          message.offset = reader.uint64();
+          break;
+
+        case 4:
+          message.length = reader.uint64();
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -39,9 +53,18 @@ export class DownloadRequest {
 
   nodeId: u64;
   path: string;
+  offset: u64;
+  length: u64;
 
-  constructor(nodeId: u64 = 0, path: string = "") {
+  constructor(
+    nodeId: u64 = 0,
+    path: string = "",
+    offset: u64 = 0,
+    length: u64 = 0
+  ) {
     this.nodeId = nodeId;
     this.path = path;
+    this.offset = offset;
+    this.length = length;
   }
 }

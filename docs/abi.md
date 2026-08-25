@@ -122,7 +122,7 @@ signature `(ptr: u32, size: u32) -> u64`:
 | `gameap-gamemods` | `find_game_mods`, `get_game_mod` |
 | `gameap-daemontasks` | `find_daemon_tasks`, `create_daemon_task` |
 | `gameap-serversettings` | `find_server_settings`, `save_server_setting` |
-| `gameap-nodefs` | `read_dir`, `mk_dir`, `copy`, `move`, `download`, `upload`, `remove`, `get_file_info`, `chmod`, `hash`, `create_archive`, `extract_archive`, `start_create_archive`, `start_extract_archive`, `cancel_archive`, `get_archive_operation` (the last seven on panels newer than 4.4.2). Reads need `files_read`, writes and archiving need `files`. `download` and `upload` carry the whole file in one message and are capped by `PLUGIN_NODEFS_MAX_INLINE` (32 MiB by default) — there is no ranged read, so a larger file is only reachable through an archive or `HTTPResponse.file`. |
+| `gameap-nodefs` | `read_dir`, `mk_dir`, `copy`, `move`, `download`, `upload`, `remove`, `get_file_info`, `chmod`, `hash`, `create_archive`, `extract_archive`, `start_create_archive`, `start_extract_archive`, `cancel_archive`, `get_archive_operation` (the last seven on panels newer than 4.4.2). Reads need `files_read`, writes and archiving need `files`. `upload` carries the whole file in one message and is capped by `PLUGIN_NODEFS_MAX_INLINE` (32 MiB by default). `download` takes `offset`/`length`: without them the whole file, refused when it exceeds the limit; with them one window at a time, so only the window has to fit, and the answer carries `total_size` for paging. Handing a whole large file to a client is `HTTPResponse.file` instead, which never enters guest memory. |
 | `gameap-nodecmd` | `execute_command` |
 | `gameap-net` | `send`, `recv`, `close` |
 | `gameap-rbac` | see `proto/pkg/plugin/sdk/rbac` |
@@ -160,7 +160,11 @@ Request/response message types for each function are the RPCs of the correspondi
    owns `Content-Disposition` (always an attachment) and re-parses `Content-Type`;
    of the plugin's headers only `Content-Type`, `Content-Language`,
    `Cache-Control`, `Expires`, `Pragma`, `Last-Modified`, `ETag`, `Vary` and
-   `X-Plugin*` reach the client. `..` path segments are refused, `Range` is not
-   served (`Accept-Ranges: none`, so an interrupted download restarts) and no
-   `Content-Length` is declared, so the client sees neither size nor progress.
+   `X-Plugin*` reach the client. `..` path segments are refused and the path is
+   subject to the operator's node path policy. `Content-Length` is the length the
+   stat reported and the copy is bounded by it, so a file that changed underneath
+   fails the response rather than quietly disagreeing with its header. A single
+   `Range` is served (`Accept-Ranges: bytes`) — `206` with `Content-Range`, `416`
+   past the end — so an interrupted download resumes; a multi-range header is
+   ignored, and a range is not applied when the plugin named its own status.
 4. `shutdown` on unload.
