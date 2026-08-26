@@ -41,11 +41,19 @@ pub use gameap_proto as proto;
 pub use gameap_proto::{prost, prost_types};
 
 pub mod abi;
+pub mod archive_events;
 mod error;
 #[cfg(target_arch = "wasm32")]
 pub mod host;
 mod macros;
 mod plugin;
+mod protocol;
+mod scheduler;
+mod ssh_events;
 
+pub use archive_events::ArchiveEventsHandler;
 pub use error::{HostError, PluginError};
 pub use plugin::{Plugin, ok_result};
+pub use protocol::ProtocolService;
+pub use scheduler::ScheduledTaskHandler;
+pub use ssh_events::SSHExecEventsHandler;

@@ -11,6 +11,12 @@ export class DownloadResponse {
 
     writer.uint32(18);
     writer.string(message.error);
+
+    writer.uint32(24);
+    writer.uint64(message.offset);
+
+    writer.uint32(32);
+    writer.uint64(message.totalSize);
   }
 
   static decode(reader: Reader, length: i32): DownloadResponse {
@@ -28,6 +34,14 @@ export class DownloadResponse {
           message.error = reader.string();
           break;
 
+        case 3:
+          message.offset = reader.uint64();
+          break;
+
+        case 4:
+          message.totalSize = reader.uint64();
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -39,9 +53,18 @@ export class DownloadResponse {
 
   content: Uint8Array;
   error: string;
+  offset: u64;
+  totalSize: u64;
 
-  constructor(content: Uint8Array = new Uint8Array(0), error: string = "") {
+  constructor(
+    content: Uint8Array = new Uint8Array(0),
+    error: string = "",
+    offset: u64 = 0,
+    totalSize: u64 = 0
+  ) {
     this.content = content;
     this.error = error;
+    this.offset = offset;
+    this.totalSize = totalSize;
   }
 }

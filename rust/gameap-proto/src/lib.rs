@@ -38,6 +38,9 @@ pub mod gameap {
             pub mod games {
                 include!("gen/gameap/plugin/sdk/games/gameap.plugin.sdk.games.rs");
             }
+            pub mod host {
+                include!("gen/gameap/plugin/sdk/host/gameap.plugin.sdk.host.rs");
+            }
             pub mod http {
                 include!("gen/gameap/plugin/sdk/http/gameap.plugin.sdk.http.rs");
             }
@@ -65,6 +68,9 @@ pub mod gameap {
             pub mod scheduler {
                 include!("gen/gameap/plugin/sdk/scheduler/gameap.plugin.sdk.scheduler.rs");
             }
+            pub mod secrets {
+                include!("gen/gameap/plugin/sdk/secrets/gameap.plugin.sdk.secrets.rs");
+            }
             pub mod servercontrol {
                 include!("gen/gameap/plugin/sdk/servercontrol/gameap.plugin.sdk.servercontrol.rs");
             }
@@ -75,6 +81,9 @@ pub mod gameap {
                 include!(
                     "gen/gameap/plugin/sdk/serversettings/gameap.plugin.sdk.serversettings.rs"
                 );
+            }
+            pub mod ssh {
+                include!("gen/gameap/plugin/sdk/ssh/gameap.plugin.sdk.ssh.rs");
             }
             pub mod storage {
                 include!("gen/gameap/plugin/sdk/storage/gameap.plugin.sdk.storage.rs");

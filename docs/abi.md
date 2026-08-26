@@ -44,6 +44,22 @@ guest implements, `gameap.plugin.sdk.*` defines the host services the guest may 
 \* — the host tolerates the absence of `get_frontend_bundle` and `get_server_abilities`,
 but SDKs should export all of them.
 
+### Optional guest exports
+
+A plugin may export handlers for the callback services of the SDK modules it
+uses. The host detects support by the presence of the export and never delivers
+those events into a plugin without it, so a module that does not need them
+simply omits them.
+
+| Export | Signature | Purpose |
+|---|---|---|
+| `scheduled_task_handler_handle_scheduled_task` | `(u32, u32) -> u64` | `HandleScheduledTaskRequest -> HandleScheduledTaskResponse` (`gameap-scheduler`) |
+| `archive_events_handler_handle_archive_progress` | `(u32, u32) -> u64` | `HandleArchiveProgressRequest -> HandleArchiveProgressResponse` (`gameap-nodefs`) |
+| `archive_events_handler_handle_archive_completed` | `(u32, u32) -> u64` | `HandleArchiveCompletedRequest -> HandleArchiveCompletedResponse` (`gameap-nodefs`) |
+| `ssh_exec_events_handler_handle_exec_completed` | `(u32, u32) -> u64` | `HandleExecCompletedRequest -> HandleExecCompletedResponse` (`gameap-ssh`) |
+
+Each callback service also exports `<service>_api_version` returning `1`.
+
 ## Calling convention
 
 Every call passes one protobuf message in and one out.
@@ -96,16 +112,22 @@ signature `(ptr: u32, size: u32) -> u64`:
 | `gameap-crypto` | `random_uint64`, `random_string`, `argon2_hash`, `argon2_verify` |
 | `gameap-http` | `fetch` |
 | `gameap-storage` | `get`, `set`, `delete`, `list` |
+| `gameap-secrets` | `get`, `set`, `delete`, `list_keys` |
+| `gameap-host` | `get_grants`, `get_host_info` (open to every plugin; panels newer than 4.4.2). `get_config` and `report_status` are declared here but are **not on every panel that has the module** — an import the host does not export makes the whole module fail to load, so call them only against a panel known to provide them. |
 | `gameap-servercontrol` | `start_server`, `stop_server`, `restart_server`, `update_server`, `install_server`, `reinstall_server` |
 | `gameap-servers` | `find_servers`, `get_server`, `save_server`, `delete_server` |
 | `gameap-users` | `find_users`, `get_user` |
-| `gameap-nodes` | `find_nodes`, `get_node` |
+| `gameap-nodes` | `find_nodes`, `get_node`, `update_node`, `delete_node`, `create_setup_key`, `get_setup_key`, `revoke_setup_key` |
 | `gameap-games` | `find_games`, `get_game` |
 | `gameap-gamemods` | `find_game_mods`, `get_game_mod` |
 | `gameap-daemontasks` | `find_daemon_tasks`, `create_daemon_task` |
 | `gameap-serversettings` | `find_server_settings`, `save_server_setting` |
-| `gameap-nodefs` | `read_dir`, `mk_dir`, `copy`, `move`, `download`, `upload`, `remove`, `get_file_info`, `chmod` |
+| `gameap-nodefs` | `read_dir`, `mk_dir`, `copy`, `move`, `download`, `upload`, `remove`, `get_file_info`, `chmod`, `hash`, `create_archive`, `extract_archive`, `start_create_archive`, `start_extract_archive`, `cancel_archive`, `get_archive_operation` (the last seven on panels newer than 4.4.2). Reads need `files_read`, writes and archiving need `files`. `upload` carries the whole file in one message and is capped by `PLUGIN_NODEFS_MAX_INLINE` (32 MiB by default). `download` takes `offset`/`length`: without them the whole file, refused when it exceeds the limit; with them one window at a time, so only the window has to fit, and the answer carries `total_size` for paging. Handing a whole large file to a client is `HTTPResponse.file` instead, which never enters guest memory. |
 | `gameap-nodecmd` | `execute_command` |
+| `gameap-net` | `send`, `recv`, `close` |
+| `gameap-rbac` | see `proto/pkg/plugin/sdk/rbac` |
+| `gameap-scheduler` | `add_task`, `remove_task`, `list_tasks` |
+| `gameap-ssh` | `generate_key_pair`, `connect`, `disconnect`, `exec`, `start_exec`, `get_exec_operation`, `cancel_exec`, `write_file`, `read_file` |
 
 Request/response message types for each function are the RPCs of the corresponding
 `gameap.plugin.sdk.<name>` service in [`proto/pkg/plugin/sdk/`](../proto/pkg/plugin/sdk).
@@ -116,5 +138,33 @@ Request/response message types for each function are the RPCs of the correspondi
    `plugin_service_api_version`; a value other than `1` rejects the plugin.
 2. `get_info` → `initialize` → `get_subscribed_events` / `get_http_routes` /
    `get_server_abilities` / `get_frontend_bundle` as needed.
+   `PluginInfo.config_schema` (panels newer than 4.4.2) declares the keys of
+   `InitializeRequest.config`: the panel validates what operators save, renders a
+   form for it and overlays the schema defaults on the map `initialize` receives
+   (every value arrives as a string; `format: "secret"` values are stored encrypted
+   and decrypted here). Older panels ignore the field and pass only the stored
+   keys, so a plugin must still fall back to its defaults itself.
 3. `handle_event` for each subscribed event; `handle_http_request` for plugin routes.
+   `Event.context.plugin_id` names the receiving plugin. Event values 130 and above
+   (`SERVER_SETTINGS_CHANGED`, `USER_*`, `DAEMON_TASK_STARTED`, `NODE_*`,
+   `PLUGIN_*`; payloads `user_event`, `node_event`, `server_settings_event`,
+   `plugin_event`) exist on panels newer than 4.4.2 only — an older panel ignores
+   unknown subscriptions and never raises them. `USER_PRE_DELETE` and
+   `NODE_PRE_DELETE` are cancellable like the `SERVER_PRE_*` events.
+   A response with `HTTPResponse.file` set (panels newer than 4.4.2; requires the
+   plugin's `files_read` grant, which `files` includes, and an authenticated
+   client whatever the route's `requires_auth` says) makes the panel stream that
+   node file to the client instead of `body`; older panels ignore the field and
+   send an empty body. The transfer runs after the guest call returns, so neither
+   the call deadline nor the plugin's call gate bounds the file size. The panel
+   owns `Content-Disposition` (always an attachment) and re-parses `Content-Type`;
+   of the plugin's headers only `Content-Type`, `Content-Language`,
+   `Cache-Control`, `Expires`, `Pragma`, `Last-Modified`, `ETag`, `Vary` and
+   `X-Plugin*` reach the client. `..` path segments are refused and the path is
+   subject to the operator's node path policy. `Content-Length` is the length the
+   stat reported and the copy is bounded by it, so a file that changed underneath
+   fails the response rather than quietly disagreeing with its header. A single
+   `Range` is served (`Accept-Ranges: bytes`) — `206` with `Content-Range`, `416`
+   past the end — so an interrupted download resumes; a multi-range header is
+   ignored, and a range is not applied when the plugin named its own status.
 4. `shutdown` on unload.

@@ -15,6 +15,8 @@ pub struct NodeFilter {
     pub ids: ::prost::alloc::vec::Vec<u64>,
     #[prost(bool, optional, tag="2")]
     pub enabled: ::core::option::Option<bool>,
+    /// os is normalized the way the panel normalizes it elsewhere, so "ubuntu"
+    /// and "debian" both select linux nodes.
     #[prost(string, optional, tag="3")]
     pub os: ::core::option::Option<::prost::alloc::string::String>,
 }
@@ -30,11 +32,199 @@ pub struct GetNodeRequest {
     #[prost(uint64, tag="1")]
     pub id: u64,
 }
-#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GetNodeResponse {
     #[prost(message, optional, tag="1")]
     pub node: ::core::option::Option<super::super::super::Node>,
     #[prost(bool, tag="2")]
     pub found: bool,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UpdateNodeRequest {
+    #[prost(uint64, tag="1")]
+    pub id: u64,
+    #[prost(bool, optional, tag="2")]
+    pub enabled: ::core::option::Option<bool>,
+    #[prost(string, optional, tag="3")]
+    pub name: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag="4")]
+    pub location: ::core::option::Option<::prost::alloc::string::String>,
+    /// An empty provider clears the field.
+    #[prost(string, optional, tag="5")]
+    pub provider: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag="6")]
+    pub work_path: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag="7")]
+    pub steamcmd_path: ::core::option::Option<::prost::alloc::string::String>,
+    /// ips replaces the stored address list when non-empty.
+    #[prost(string, repeated, tag="8")]
+    pub ips: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// metadata is merged into the stored bag: listed keys are overwritten,
+    /// unlisted ones survive. The bag is shared with the admin UI and other
+    /// plugins, so there is no wholesale replace.
+    #[prost(map="string, string", tag="9")]
+    pub metadata: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+    /// remove_metadata_keys is applied after the merge.
+    #[prost(string, repeated, tag="10")]
+    pub remove_metadata_keys: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UpdateNodeResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(message, optional, tag="3")]
+    pub node: ::core::option::Option<super::super::super::Node>,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteNodeRequest {
+    #[prost(uint64, tag="1")]
+    pub id: u64,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteNodeResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+}
+/// NodePresets are applied to the node created when a daemon enrolls with the
+/// setup key; unset fields keep the enrollment defaults.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct NodePresets {
+    #[prost(bool, optional, tag="1")]
+    pub enabled: ::core::option::Option<bool>,
+    #[prost(string, optional, tag="2")]
+    pub name: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag="3")]
+    pub location: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag="4")]
+    pub provider: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag="5")]
+    pub work_path: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag="6")]
+    pub steamcmd_path: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(map="string, string", tag="7")]
+    pub metadata: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+}
+/// InstallScriptOptions tune the generated install script the same way the
+/// admin-facing setup endpoint does.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct InstallScriptOptions {
+    #[prost(string, optional, tag="1")]
+    pub config: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(bool, tag="2")]
+    pub github: bool,
+    #[prost(string, optional, tag="3")]
+    pub branch: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CreateSetupKeyRequest {
+    #[prost(message, optional, tag="1")]
+    pub presets: ::core::option::Option<NodePresets>,
+    /// 0 selects the panel default (1 hour); the panel caps the value.
+    #[prost(uint32, tag="2")]
+    pub ttl_seconds: u32,
+    /// connect_host is used only when the panel has no GRPC_EXTERNAL_HOST
+    /// configured; without either, the call fails rather than emitting a script
+    /// the machine cannot use.
+    #[prost(string, optional, tag="3")]
+    pub connect_host: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(uint32, optional, tag="4")]
+    pub connect_port: ::core::option::Option<u32>,
+    #[prost(message, optional, tag="5")]
+    pub install_script: ::core::option::Option<InstallScriptOptions>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateSetupKeyResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    /// setup_key is returned once; the panel keeps only its hash.
+    #[prost(string, tag="3")]
+    pub setup_key: ::prost::alloc::string::String,
+    /// ticket_id identifies the key in GetSetupKey/RevokeSetupKey and is not a
+    /// secret.
+    #[prost(string, tag="4")]
+    pub ticket_id: ::prost::alloc::string::String,
+    #[prost(string, tag="5")]
+    pub connect_url: ::prost::alloc::string::String,
+    /// install_script is the same script the admin setup link serves; pipe it
+    /// into a root shell on the target, e.g. `bash -s`.
+    #[prost(string, tag="6")]
+    pub install_script: ::prost::alloc::string::String,
+    #[prost(string, tag="7")]
+    pub install_command: ::prost::alloc::string::String,
+    /// Unix seconds.
+    #[prost(int64, tag="8")]
+    pub expires_at: i64,
+    #[prost(string, repeated, tag="9")]
+    pub warnings: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetSetupKeyRequest {
+    #[prost(string, tag="1")]
+    pub ticket_id: ::prost::alloc::string::String,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetSetupKeyResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+    /// found = false: unknown here — never issued by this plugin, or expired.
+    #[prost(bool, tag="3")]
+    pub found: bool,
+    #[prost(enumeration="SetupKeyStatus", tag="4")]
+    pub status: i32,
+    #[prost(uint64, optional, tag="5")]
+    pub node_id: ::core::option::Option<u64>,
+    #[prost(int64, tag="6")]
+    pub expires_at: i64,
+    #[prost(int64, tag="7")]
+    pub enrolled_at: i64,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RevokeSetupKeyRequest {
+    #[prost(string, tag="1")]
+    pub ticket_id: ::prost::alloc::string::String,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RevokeSetupKeyResponse {
+    #[prost(bool, tag="1")]
+    pub success: bool,
+    #[prost(string, optional, tag="2")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum SetupKeyStatus {
+    Unspecified = 0,
+    Pending = 1,
+    Enrolled = 2,
+}
+impl SetupKeyStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "SETUP_KEY_STATUS_UNSPECIFIED",
+            Self::Pending => "SETUP_KEY_STATUS_PENDING",
+            Self::Enrolled => "SETUP_KEY_STATUS_ENROLLED",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "SETUP_KEY_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "SETUP_KEY_STATUS_PENDING" => Some(Self::Pending),
+            "SETUP_KEY_STATUS_ENROLLED" => Some(Self::Enrolled),
+            _ => None,
+        }
+    }
 }
 // @@protoc_insertion_point(module)

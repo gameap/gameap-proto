@@ -14,6 +14,12 @@ export class StorageListResponse {
       StorageEntry.encode(entries[i], writer);
       writer.ldelim();
     }
+
+    writer.uint32(16);
+    writer.bool(message.hasMore);
+
+    writer.uint32(26);
+    writer.string(message.error);
   }
 
   static decode(reader: Reader, length: i32): StorageListResponse {
@@ -27,6 +33,14 @@ export class StorageListResponse {
           message.entries.push(StorageEntry.decode(reader, reader.uint32()));
           break;
 
+        case 2:
+          message.hasMore = reader.bool();
+          break;
+
+        case 3:
+          message.error = reader.string();
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -37,8 +51,16 @@ export class StorageListResponse {
   }
 
   entries: Array<StorageEntry>;
+  hasMore: bool;
+  error: string;
 
-  constructor(entries: Array<StorageEntry> = []) {
+  constructor(
+    entries: Array<StorageEntry> = [],
+    hasMore: bool = false,
+    error: string = ""
+  ) {
     this.entries = entries;
+    this.hasMore = hasMore;
+    this.error = error;
   }
 }

@@ -9,7 +9,7 @@ pub struct Event {
     pub context: ::core::option::Option<PluginContext>,
     #[prost(int64, tag="3")]
     pub timestamp: i64,
-    #[prost(oneof="event::Payload", tags="10, 11")]
+    #[prost(oneof="event::Payload", tags="10, 11, 12, 13, 14, 15")]
     pub payload: ::core::option::Option<event::Payload>,
 }
 /// Nested message and enum types in `Event`.
@@ -20,9 +20,19 @@ pub mod event {
         ServerEvent(super::ServerEventPayload),
         #[prost(message, tag="11")]
         TaskEvent(super::TaskEventPayload),
+        #[prost(message, tag="12")]
+        UserEvent(super::UserEventPayload),
+        #[prost(message, tag="13")]
+        NodeEvent(super::NodeEventPayload),
+        #[prost(message, tag="14")]
+        ServerSettingsEvent(super::ServerSettingsEventPayload),
+        #[prost(message, tag="15")]
+        PluginEvent(super::PluginEventPayload),
     }
 }
-/// PluginContext provides context for plugin calls
+/// PluginContext provides context for plugin calls. plugin_id names the
+/// receiving plugin; permissions is reserved (empty) — a plugin reads its own
+/// grants through gameap-host.
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct PluginContext {
     #[prost(string, tag="1")]
@@ -55,6 +65,50 @@ pub struct TaskEventPayload {
     pub task_type: ::prost::alloc::string::String,
     #[prost(string, tag="5")]
     pub status: ::prost::alloc::string::String,
+    #[prost(map="string, string", tag="6")]
+    pub extra_data: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+}
+/// UserEventPayload contains user-related event data
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UserEventPayload {
+    #[prost(message, optional, tag="1")]
+    pub user: ::core::option::Option<super::User>,
+    #[prost(map="string, string", tag="2")]
+    pub extra_data: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+}
+/// NodeEventPayload contains node-related event data
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct NodeEventPayload {
+    #[prost(message, optional, tag="1")]
+    pub node: ::core::option::Option<super::Node>,
+    #[prost(map="string, string", tag="2")]
+    pub extra_data: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+}
+/// ServerSettingsEventPayload lists the server settings a save changed
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ServerSettingsEventPayload {
+    #[prost(uint64, tag="1")]
+    pub server_id: u64,
+    #[prost(message, repeated, tag="2")]
+    pub settings: ::prost::alloc::vec::Vec<super::ServerSetting>,
+    #[prost(map="string, string", tag="3")]
+    pub extra_data: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
+}
+/// PluginEventPayload describes another plugin's lifecycle transition
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PluginEventPayload {
+    /// Compact database id, as the admin API reports it
+    #[prost(string, tag="1")]
+    pub plugin_id: ::prost::alloc::string::String,
+    #[prost(string, tag="2")]
+    pub name: ::prost::alloc::string::String,
+    #[prost(string, tag="3")]
+    pub version: ::prost::alloc::string::String,
+    /// active | error | unloaded | uninstalled
+    #[prost(string, tag="4")]
+    pub status: ::prost::alloc::string::String,
+    #[prost(string, optional, tag="5")]
+    pub error: ::core::option::Option<::prost::alloc::string::String>,
     #[prost(map="string, string", tag="6")]
     pub extra_data: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
 }
@@ -105,6 +159,11 @@ pub struct PluginInfo {
     pub required_permissions: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
     #[prost(string, tag="9")]
     pub api_version: ::prost::alloc::string::String,
+    /// Optional JSON Schema subset describing InitializeRequest.config (see
+    /// pkg/plugin/configschema). Empty: free-form key/value configuration.
+    /// Panels that predate this field ignore it.
+    #[prost(string, tag="10")]
+    pub config_schema: ::prost::alloc::string::String,
 }
 /// GetInfo request/response
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
@@ -208,6 +267,31 @@ pub struct HttpResponse {
     pub headers: ::std::collections::HashMap<::prost::alloc::string::String, ::prost::alloc::string::String>,
     #[prost(bytes="vec", tag="3")]
     pub body: ::prost::alloc::vec::Vec<u8>,
+    /// When set, body is ignored: the panel streams the referenced node file to
+    /// the client itself, so the bytes never pass through the plugin. Requires
+    /// the plugin's "files" grant (403 without it) and an authenticated client
+    /// (401 otherwise, whatever the route's requires_auth says). Panels that
+    /// predate this field ignore it and send an empty body.
+    #[prost(message, optional, tag="4")]
+    pub file: ::core::option::Option<FileRef>,
+}
+/// FileRef points at a file on a node for HTTPResponse.file. The panel owns
+/// Content-Length and Content-Disposition (always an attachment); of the
+/// HTTPResponse.headers only Content-Type, Content-Language, Cache-Control,
+/// Expires, Pragma, Last-Modified, ETag, Vary and the plugin metadata
+/// headers X-Plugin and X-Plugin-* reach the client. Other X-* names
+/// (X-Accel-*, X-Sendfile, X-Frame-Options, …) are dropped like the rest.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct FileRef {
+    #[prost(uint64, tag="1")]
+    pub node_id: u64,
+    /// Absolute node path, the same form gameap-nodefs accepts; ".." segments
+    /// are rejected.
+    #[prost(string, tag="2")]
+    pub path: ::prost::alloc::string::String,
+    /// Name offered to the client; empty means the base name of path.
+    #[prost(string, tag="3")]
+    pub filename: ::prost::alloc::string::String,
 }
 /// Frontend bundle request/response
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
@@ -293,10 +377,35 @@ pub enum EventType {
     ServerCreated = 120,
     ServerUpdated = 121,
     ServerDeleted = 122,
+    /// Server settings (the key/value table) were saved; payload lists the
+    /// settings that changed.
+    ServerSettingsChanged = 130,
+    /// User events. USER_PRE_DELETE is delivered synchronously and may be
+    /// cancelled; the others are asynchronous.
+    UserCreated = 200,
+    UserUpdated = 201,
+    UserPreDelete = 202,
+    UserDeleted = 203,
     /// Task events
     DaemonTaskCreated = 300,
     DaemonTaskCompleted = 301,
     DaemonTaskFailed = 302,
+    /// The daemon picked the task up (status "working"); the daemon reports no
+    /// progress percentage, so this is the only intermediate transition.
+    DaemonTaskStarted = 303,
+    /// Node events. NODE_PRE_DELETE is delivered synchronously and may be
+    /// cancelled. NODE_ONLINE / NODE_OFFLINE follow the daemon session and are
+    /// delivered on the panel instance that owns the session.
+    NodeCreated = 400,
+    NodeUpdated = 401,
+    NodePreDelete = 402,
+    NodeDeleted = 403,
+    NodeOnline = 410,
+    NodeOffline = 411,
+    /// Plugin lifecycle events, never delivered to the plugin they describe.
+    PluginLoaded = 500,
+    PluginUnloaded = 501,
+    PluginError = 502,
 }
 impl EventType {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -323,9 +432,24 @@ impl EventType {
             Self::ServerCreated => "EVENT_TYPE_SERVER_CREATED",
             Self::ServerUpdated => "EVENT_TYPE_SERVER_UPDATED",
             Self::ServerDeleted => "EVENT_TYPE_SERVER_DELETED",
+            Self::ServerSettingsChanged => "EVENT_TYPE_SERVER_SETTINGS_CHANGED",
+            Self::UserCreated => "EVENT_TYPE_USER_CREATED",
+            Self::UserUpdated => "EVENT_TYPE_USER_UPDATED",
+            Self::UserPreDelete => "EVENT_TYPE_USER_PRE_DELETE",
+            Self::UserDeleted => "EVENT_TYPE_USER_DELETED",
             Self::DaemonTaskCreated => "EVENT_TYPE_DAEMON_TASK_CREATED",
             Self::DaemonTaskCompleted => "EVENT_TYPE_DAEMON_TASK_COMPLETED",
             Self::DaemonTaskFailed => "EVENT_TYPE_DAEMON_TASK_FAILED",
+            Self::DaemonTaskStarted => "EVENT_TYPE_DAEMON_TASK_STARTED",
+            Self::NodeCreated => "EVENT_TYPE_NODE_CREATED",
+            Self::NodeUpdated => "EVENT_TYPE_NODE_UPDATED",
+            Self::NodePreDelete => "EVENT_TYPE_NODE_PRE_DELETE",
+            Self::NodeDeleted => "EVENT_TYPE_NODE_DELETED",
+            Self::NodeOnline => "EVENT_TYPE_NODE_ONLINE",
+            Self::NodeOffline => "EVENT_TYPE_NODE_OFFLINE",
+            Self::PluginLoaded => "EVENT_TYPE_PLUGIN_LOADED",
+            Self::PluginUnloaded => "EVENT_TYPE_PLUGIN_UNLOADED",
+            Self::PluginError => "EVENT_TYPE_PLUGIN_ERROR",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -349,9 +473,24 @@ impl EventType {
             "EVENT_TYPE_SERVER_CREATED" => Some(Self::ServerCreated),
             "EVENT_TYPE_SERVER_UPDATED" => Some(Self::ServerUpdated),
             "EVENT_TYPE_SERVER_DELETED" => Some(Self::ServerDeleted),
+            "EVENT_TYPE_SERVER_SETTINGS_CHANGED" => Some(Self::ServerSettingsChanged),
+            "EVENT_TYPE_USER_CREATED" => Some(Self::UserCreated),
+            "EVENT_TYPE_USER_UPDATED" => Some(Self::UserUpdated),
+            "EVENT_TYPE_USER_PRE_DELETE" => Some(Self::UserPreDelete),
+            "EVENT_TYPE_USER_DELETED" => Some(Self::UserDeleted),
             "EVENT_TYPE_DAEMON_TASK_CREATED" => Some(Self::DaemonTaskCreated),
             "EVENT_TYPE_DAEMON_TASK_COMPLETED" => Some(Self::DaemonTaskCompleted),
             "EVENT_TYPE_DAEMON_TASK_FAILED" => Some(Self::DaemonTaskFailed),
+            "EVENT_TYPE_DAEMON_TASK_STARTED" => Some(Self::DaemonTaskStarted),
+            "EVENT_TYPE_NODE_CREATED" => Some(Self::NodeCreated),
+            "EVENT_TYPE_NODE_UPDATED" => Some(Self::NodeUpdated),
+            "EVENT_TYPE_NODE_PRE_DELETE" => Some(Self::NodePreDelete),
+            "EVENT_TYPE_NODE_DELETED" => Some(Self::NodeDeleted),
+            "EVENT_TYPE_NODE_ONLINE" => Some(Self::NodeOnline),
+            "EVENT_TYPE_NODE_OFFLINE" => Some(Self::NodeOffline),
+            "EVENT_TYPE_PLUGIN_LOADED" => Some(Self::PluginLoaded),
+            "EVENT_TYPE_PLUGIN_UNLOADED" => Some(Self::PluginUnloaded),
+            "EVENT_TYPE_PLUGIN_ERROR" => Some(Self::PluginError),
             _ => None,
         }
     }

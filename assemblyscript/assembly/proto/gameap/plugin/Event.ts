@@ -6,6 +6,10 @@ import { Writer, Reader } from "as-proto/assembly";
 import { PluginContext } from "./PluginContext";
 import { ServerEventPayload } from "./ServerEventPayload";
 import { TaskEventPayload } from "./TaskEventPayload";
+import { UserEventPayload } from "./UserEventPayload";
+import { NodeEventPayload } from "./NodeEventPayload";
+import { ServerSettingsEventPayload } from "./ServerSettingsEventPayload";
+import { PluginEventPayload } from "./PluginEventPayload";
 import { EventType } from "./EventType";
 
 export class Event {
@@ -37,6 +41,38 @@ export class Event {
       writer.uint32(90);
       writer.fork();
       TaskEventPayload.encode(taskEvent, writer);
+      writer.ldelim();
+    }
+
+    const userEvent = message.userEvent;
+    if (userEvent !== null) {
+      writer.uint32(98);
+      writer.fork();
+      UserEventPayload.encode(userEvent, writer);
+      writer.ldelim();
+    }
+
+    const nodeEvent = message.nodeEvent;
+    if (nodeEvent !== null) {
+      writer.uint32(106);
+      writer.fork();
+      NodeEventPayload.encode(nodeEvent, writer);
+      writer.ldelim();
+    }
+
+    const serverSettingsEvent = message.serverSettingsEvent;
+    if (serverSettingsEvent !== null) {
+      writer.uint32(114);
+      writer.fork();
+      ServerSettingsEventPayload.encode(serverSettingsEvent, writer);
+      writer.ldelim();
+    }
+
+    const pluginEvent = message.pluginEvent;
+    if (pluginEvent !== null) {
+      writer.uint32(122);
+      writer.fork();
+      PluginEventPayload.encode(pluginEvent, writer);
       writer.ldelim();
     }
   }
@@ -71,6 +107,28 @@ export class Event {
           message.taskEvent = TaskEventPayload.decode(reader, reader.uint32());
           break;
 
+        case 12:
+          message.userEvent = UserEventPayload.decode(reader, reader.uint32());
+          break;
+
+        case 13:
+          message.nodeEvent = NodeEventPayload.decode(reader, reader.uint32());
+          break;
+
+        case 14:
+          message.serverSettingsEvent = ServerSettingsEventPayload.decode(
+            reader,
+            reader.uint32()
+          );
+          break;
+
+        case 15:
+          message.pluginEvent = PluginEventPayload.decode(
+            reader,
+            reader.uint32()
+          );
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -85,18 +143,30 @@ export class Event {
   timestamp: i64;
   serverEvent: ServerEventPayload | null;
   taskEvent: TaskEventPayload | null;
+  userEvent: UserEventPayload | null;
+  nodeEvent: NodeEventPayload | null;
+  serverSettingsEvent: ServerSettingsEventPayload | null;
+  pluginEvent: PluginEventPayload | null;
 
   constructor(
     type: EventType = 0,
     context: PluginContext | null = null,
     timestamp: i64 = 0,
     serverEvent: ServerEventPayload | null = null,
-    taskEvent: TaskEventPayload | null = null
+    taskEvent: TaskEventPayload | null = null,
+    userEvent: UserEventPayload | null = null,
+    nodeEvent: NodeEventPayload | null = null,
+    serverSettingsEvent: ServerSettingsEventPayload | null = null,
+    pluginEvent: PluginEventPayload | null = null
   ) {
     this.type = type;
     this.context = context;
     this.timestamp = timestamp;
     this.serverEvent = serverEvent;
     this.taskEvent = taskEvent;
+    this.userEvent = userEvent;
+    this.nodeEvent = nodeEvent;
+    this.serverSettingsEvent = serverSettingsEvent;
+    this.pluginEvent = pluginEvent;
   }
 }

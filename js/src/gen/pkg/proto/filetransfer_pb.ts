@@ -951,6 +951,10 @@ export type CreateArchiveParams = Message<"gameap.CreateArchiveParams"> & {
   basePath: string;
 
   /**
+   * Resolved relative to base_path, unlike every other path in this file; the
+   * source string itself becomes the entry name inside the archive. "." (or
+   * "") stores the children of base_path without a "." entry.
+   *
    * @generated from field: repeated string sources = 4;
    */
   sources: string[];

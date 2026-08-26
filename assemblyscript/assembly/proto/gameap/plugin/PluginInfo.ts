@@ -37,6 +37,9 @@ export class PluginInfo {
 
     writer.uint32(74);
     writer.string(message.apiVersion);
+
+    writer.uint32(82);
+    writer.string(message.configSchema);
   }
 
   static decode(reader: Reader, length: i32): PluginInfo {
@@ -82,6 +85,10 @@ export class PluginInfo {
           message.apiVersion = reader.string();
           break;
 
+        case 10:
+          message.configSchema = reader.string();
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -100,6 +107,7 @@ export class PluginInfo {
   homepage: string;
   requiredPermissions: Array<string>;
   apiVersion: string;
+  configSchema: string;
 
   constructor(
     id: string = "",
@@ -110,7 +118,8 @@ export class PluginInfo {
     license: string = "",
     homepage: string = "",
     requiredPermissions: Array<string> = [],
-    apiVersion: string = ""
+    apiVersion: string = "",
+    configSchema: string = ""
   ) {
     this.id = id;
     this.name = name;
@@ -121,5 +130,6 @@ export class PluginInfo {
     this.homepage = homepage;
     this.requiredPermissions = requiredPermissions;
     this.apiVersion = apiVersion;
+    this.configSchema = configSchema;
   }
 }

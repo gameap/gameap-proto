@@ -8,6 +8,9 @@ export class StorageDeleteResponse {
   static encode(message: StorageDeleteResponse, writer: Writer): void {
     writer.uint32(8);
     writer.bool(message.success);
+
+    writer.uint32(18);
+    writer.string(message.error);
   }
 
   static decode(reader: Reader, length: i32): StorageDeleteResponse {
@@ -21,6 +24,10 @@ export class StorageDeleteResponse {
           message.success = reader.bool();
           break;
 
+        case 2:
+          message.error = reader.string();
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -31,8 +38,10 @@ export class StorageDeleteResponse {
   }
 
   success: bool;
+  error: string;
 
-  constructor(success: bool = false) {
+  constructor(success: bool = false, error: string = "") {
     this.success = success;
+    this.error = error;
   }
 }

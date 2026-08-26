@@ -46,6 +46,21 @@ export class Node {
 
     writer.uint32(96);
     writer.int64(message.updatedAt);
+
+    const metadata = message.metadata;
+    if (metadata !== null) {
+      const metadataKeys = metadata.keys();
+      for (let i: i32 = 0; i < metadataKeys.length; ++i) {
+        const metadataKey = metadataKeys[i];
+        writer.uint32(106);
+        writer.fork();
+        writer.uint32(10);
+        writer.string(metadataKey);
+        writer.uint32(18);
+        writer.string(metadata.get(metadataKey));
+        writer.ldelim();
+      }
+    }
   }
 
   static decode(reader: Reader, length: i32): Node {
@@ -103,6 +118,42 @@ export class Node {
           message.updatedAt = reader.int64();
           break;
 
+        case 13:
+          let metadataKey: string = "";
+          let metadataValue: string = "";
+          let metadataHasKey: bool = false;
+          let metadataHasValue: bool = false;
+          for (
+            const end: usize = reader.ptr + reader.uint32();
+            reader.ptr < end;
+
+          ) {
+            const tag = reader.uint32();
+            switch (tag >>> 3) {
+              case 1:
+                metadataKey = reader.string();
+                metadataHasKey = true;
+                break;
+
+              case 2:
+                metadataValue = reader.string();
+                metadataHasValue = true;
+                break;
+
+              default:
+                reader.skipType(tag & 7);
+                break;
+            }
+            if (message.metadata === null) {
+              message.metadata = new Map<string, string>();
+            }
+            const metadata = message.metadata;
+            if (metadata !== null && metadataHasKey && metadataHasValue) {
+              metadata.set(metadataKey, metadataValue);
+            }
+          }
+          break;
+
         default:
           reader.skipType(tag & 7);
           break;
@@ -124,6 +175,7 @@ export class Node {
   gdaemonPort: i32;
   createdAt: i64;
   updatedAt: i64;
+  metadata: Map<string, string>;
 
   constructor(
     id: u64 = 0,
@@ -137,7 +189,8 @@ export class Node {
     gdaemonHost: string = "",
     gdaemonPort: i32 = 0,
     createdAt: i64 = 0,
-    updatedAt: i64 = 0
+    updatedAt: i64 = 0,
+    metadata: Map<string, string> = new Map()
   ) {
     this.id = id;
     this.enabled = enabled;
@@ -151,5 +204,6 @@ export class Node {
     this.gdaemonPort = gdaemonPort;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
+    this.metadata = metadata;
   }
 }
